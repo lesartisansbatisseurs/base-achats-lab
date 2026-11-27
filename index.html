@@ -771,9 +771,9 @@
       <div class="duo"><label class="champ"><span>Téléphone</span><input id="f-c2-tel" /></label><label class="champ"><span>Email</span><input id="f-c2-email" /></label></div>
       <datalist id="roles-contact"><option value="Gérant / Patron"><option value="Directeur général"><option value="Commercial(e)"><option value="Secrétaire"><option value="Assistant(e) administratif(ve)"><option value="Conducteur de travaux"><option value="Chef de chantier"><option value="Ingénieur études"><option value="Comptable"></datalist>
     </div>
-    <label class="champ"><span id="lbl-adresse">Adresse</span><input id="f-adresse" /></label>
+    <label class="champ"><span id="lbl-adresse">Adresse</span><input id="f-adresse" onblur="this.value=formaterAdresse(this.value)" /></label>
     <label class="champ"><span>Site web</span><input id="f-siteweb" placeholder="ex : entreprise.fr" /></label>
-    <label class="champ"><span>SIRET</span><input id="f-siret" /></label>
+    <label class="champ"><span>SIRET</span><input id="f-siret" inputmode="numeric" placeholder="ex : 123 456 789 00012" onblur="this.value=formaterSiret(this.value)" /></label>
     <div class="bloc-fin" id="champ-finances"><div class="titre-bloc">Données financières</div>
       <div class="fin-actions"><button type="button" class="btn" onclick="recupererFinances()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Récupérer avec le SIRET</button><span id="fin-info">Source : annuaire officiel des entreprises (data.gouv). Sinon, saisis à la main.</span></div>
       <div class="duo"><label class="champ"><span>Chiffre d'affaires (€ HT)</span><input id="f-ca" inputmode="decimal" placeholder="ex : 1 250 000 ou 1,25 M" oninput="finManuel()" /></label>
@@ -895,7 +895,7 @@ function aNotes(t){ return t==='soustraitants'||t==='bureauxetudes'; }
 /* ===== FOURNISSEURS : ACHAT / LOCATION =====
    Champ "offre" sur la fiche fournisseur : 'achat' (défaut si absent), 'location' ou 'les2'.
    Un fournisseur 'les2' apparaît dans les deux sous-onglets. */
-const VERSION='v38'; // à incrémenter à chaque mise en ligne
+const VERSION='v39'; // à incrémenter à chaque mise en ligne
 let sousOngletF='achat';
 const LIB_OFFRE={achat:'Achat',location:'Location',les2:'Achat et location'};
 function offreDe(e){ return (e&&(e.offre==='location'||e.offre==='les2'))?e.offre:'achat'; }
@@ -1174,6 +1174,12 @@ function chercherDoublons(raison,siret,idExclu){ const n=normNom(raison), sr=Str
     const memeNom=n&&normNom(e.raisonSociale)===n, memeSiret=sr.length>=9&&String(e.siret||'').replace(/\D/g,'')===sr;
     if(memeNom||memeSiret) res.push(`• ${e.raisonSociale} (${libType(t).toLowerCase()}${memeSiret?', même SIRET':''})${suffixe}`); })));
   return res; }
+// Mise en forme automatique à l'enregistrement : adresse en MAJUSCULES, SIRET « 123 456 789 00012 »
+function formaterAdresse(v){ return String(v||'').replace(/\s+/g,' ').trim().toLocaleUpperCase('fr-FR'); }
+function formaterSiret(v){ const brut=String(v||'').trim(), d=brut.replace(/\D/g,'');
+  if(d.length===14) return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/,'$1 $2 $3 $4');
+  if(d.length===9) return d.replace(/^(\d{3})(\d{3})(\d{3})$/,'$1 $2 $3');
+  return brut; }
 function emailValide(v){ return !v||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v); }
 function telValide(v){ if(!v) return true; const d=v.replace(/[\s.\-()]/g,''); return /^(0[1-9]\d{8}|\+33[1-9]\d{8}|0033[1-9]\d{8})$/.test(d); }
 // ===== Export complet de la base (sauvegarde) =====
@@ -1456,7 +1462,7 @@ function enregistrerFiche(){
   if(doublons.length&&!confirm(`Attention, cette entreprise semble déjà exister :\n${doublons.join('\n')}\n\nEnregistrer quand même ?`)) return;
   const fiche={ raisonSociale:raison, lotId:document.getElementById('f-lot').value, contact:document.getElementById('f-contact').value.trim(),
     tel:document.getElementById('f-tel').value.trim(), email:document.getElementById('f-email').value.trim(),
-    adresse:document.getElementById('f-adresse').value.trim(), siret:document.getElementById('f-siret').value.trim(),
+    adresse:formaterAdresse(document.getElementById('f-adresse').value), siret:formaterSiret(document.getElementById('f-siret').value),
     finances:(()=>{ const ca=lireMontant(document.getElementById('f-ca').value), an=(document.getElementById('f-ca-annee').value.match(/\d{4}/)||[''])[0], ef=document.getElementById('f-effectif').value.trim();
       if(ca==null&&!ef) return null; return { ca, annee:an||null, effectif:ef||null, source:document.getElementById('f-fin-source').value||'manuel', majLe:new Date().toISOString() }; })(), siteweb:document.getElementById('f-siteweb').value.trim(), notes:document.getElementById('f-notes').value.trim() };
   const ids=lotsTries(typeCible).map(l=>l.id).filter(id=>lotsCochesForm().includes(id));
