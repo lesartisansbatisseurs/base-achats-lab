@@ -635,7 +635,7 @@
       <div class="sb-item" onclick="exporterCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Exporter CSV</span></div>
       <div class="sb-item" onclick="exporterExcel()" title="Toute la base dans un fichier Excel : fournisseurs, sous-traitants et évaluations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span id="txt-excel">Exporter Excel</span></div>
     </div>
-    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v42</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
+    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v43</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
   </aside>
 
   <div class="main">
@@ -655,7 +655,7 @@
     <div class="content">
       <div class="hero">
         <span class="coin c-tl"></span><span class="coin c-tr"></span><span class="coin c-bl"></span><span class="coin c-br"></span>
-        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v42</span><br>DOC. INTERNE</div>
+        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v43</span><br>DOC. INTERNE</div>
         <div class="surtitre">PILOTAGE ACHATS</div>
         <div class="bonjour">Bonjour 👋</div>
         <div class="date" id="date-jour"></div>
@@ -916,7 +916,7 @@ function estPresta(t){ return t==='prestataires'; }
 /* ===== FOURNISSEURS : ACHAT / LOCATION =====
    Champ "offre" sur la fiche fournisseur : 'achat' (défaut si absent), 'location' ou 'les2'.
    Un fournisseur 'les2' apparaît dans les deux sous-onglets. */
-const VERSION='v42'; // à incrémenter à chaque mise en ligne
+const VERSION='v43'; // à incrémenter à chaque mise en ligne
 let sousOngletF='achat';
 const LIB_OFFRE={achat:'Achat',location:'Location',les2:'Achat et location'};
 function offreDe(e){ return (e&&(e.offre==='location'||e.offre==='les2'))?e.offre:'achat'; }
@@ -1953,7 +1953,7 @@ function basculerIA(){
 function accueilIA(){ const u=auth&&auth.currentUser, prenom=u&&u.displayName?' '+u.displayName.split(' ')[0]:'';
   return { texte:`Salut${prenom} 👋 Dis-moi ce qu'il te faut, comme tu le dirais à un collègue. Tu peux aussi parler avec le micro 🎤`,
     exemples:(accesBE()&&(estEtudes()||estBE(ongletActif)))?["BE structure","Le meilleur BE fluides","Un acousticien","Numéro de…","Géotechnicien","Un plombier"]
-      :["Un plombier","Peintre milieu occupé","Le meilleur électricien","Numéro de…","Nettoyage de chantier","Location nacelle",...(accesBE()?["BE structure"]:["Sous-traitants qui font les études"])] }; }
+      :["Un plombier","Peintre milieu occupé","Le meilleur électricien","Numéro de…","Nettoyage de chantier","Loc nacelle",...(accesBE()?["BE structure"]:["Sous-traitants qui font les études"])] }; }
 function nouvelleConversation(){ iaContexte=null; const z=document.getElementById('ia-msgs'); z.innerHTML=''; msgBot(accueilIA()); }
 function msgMoi(t){ const d=document.createElement('div'); d.className='msg moi'; d.textContent=t; ajoutMsg(d); }
 function ajoutMsg(el){ const z=document.getElementById('ia-msgs'); z.appendChild(el); z.scrollTop=z.scrollHeight; }
@@ -1994,49 +1994,66 @@ async function envoyerIA(){ const input=document.getElementById('ia-input'), q=i
 
 /* --- Compréhension de la question --- */
 function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[’']/g,' '); }
-const IA_STOP=new Set(('un une des les le la de du d l a au aux en et ou pour sur sous dans par avec sans qui que quoi quel quelle quels quelles est sont il elle ils on je j tu me m moi nous vous ton ta tes mon ma mes ses son sa leur leurs ce c cet cette ces ca y ai as a avez ont faut peux peut pouvez pourrais pourrait donne donnes donner trouve trouves trouver cherche cherches chercher besoin veux voudrais aimerais svp stp merci bonjour salut hello coucou liste lister montre montrer affiche afficher recherche rechercher quelqu entreprise entreprises boite boites societe societes gars mec type personne quelqu contact contacts coordonnees coordonnee infos info information informations dispo disponible disponibles bon bonne bons bonnes chantier chantiers lot lots urgent urgence vite rapide rapidement asap ici tout tous toutes quelque chose truc plus moins tres bien fait font faire qu n ne pas oui non num nums numero numeros tel tels telephone portable portables coordonnees chez dispo dispos dispon cherche cherches trouve trouves trouver besoin faut il me moi stp svp sil plait merci bonjour salut bjr slt yo hello qqn quelqu quelqun quelquun mec gars type types boite boites societe societes entreprise entreprises artisan mail email mails emails courriel appeler joindre joignable mobile adresse siret fiche fiches aussi encore maintenant aujourd hui demain alors voila connais connait as tu il y').split(' '));
+const IA_STOP=new Set(('un une des les le la de du d l a au aux en et ou pour sur sous dans par avec sans qui que quoi quel quelle quels quelles est sont il elle ils on je j tu me m moi nous vous ton ta tes mon ma mes ses son sa leur leurs ce c cet cette ces ca y ai as a avez ont faut peux peut pouvez pourrais pourrait donne donnes donner trouve trouves trouver cherche cherches chercher besoin veux voudrais aimerais svp stp merci bonjour salut hello coucou liste lister montre montrer affiche afficher recherche rechercher quelqu entreprise entreprises boite boites societe societes gars mec type personne quelqu contact contacts coordonnees coordonnee infos info information informations dispo disponible disponibles bon bonne bons bonnes chantier chantiers lot lots urgent urgence vite rapide rapidement asap ici tout tous toutes quelque chose truc plus moins tres bien fait font faire qu n ne pas oui non num nums numero numeros tel tels telephone portable portables coordonnees chez dispo dispos dispon cherche cherches trouve trouves trouver besoin faut il me moi stp svp sil plait merci bonjour salut bjr slt yo hello qqn quelqu quelqun quelquun mec gars type types boite boites societe societes entreprise entreprises artisan mail email mails emails courriel appeler joindre joignable mobile adresse siret fiche fiches aussi encore maintenant aujourd hui demain alors voila connais connait as tu il y qq qq1 qqn qqun qlq quelq pls plz pr pk pq pke tkt jsp dsl mtn auj ajd dmn wsh wesh frr fr frero chef boss patron cc re bsr cv jai jveux jvx veut faut faudrait dois doit donne donnez envoie envoi balance sors sort file go2 vt vtf rapido svpl merc mrc thx ty des gens mecs ste sarl sas eurl').split(' '));
 const IA_METIERS=[
+ // Chaque entrée : [nom affiché, mots et abréviations reconnus (sans accents, en minuscules), mots-clés cherchés dans les noms de lots]
  // --- Bureaux d'études (corps d'état) ---
- ['structure',['structure','structures','beton arme'],['structure']],
- ['fluides',['fluides','fluide','genie climatique'],['fluides']],
- ['thermique',['thermique','thermicien','thermiciens','re2020','rt2012','energie','energetique'],['thermique','energie']],
- ['acoustique',['acoustique','acousticien','acousticiens','bruit'],['acoustique']],
- ['géotechnique',['geotechnique','geotechnicien','geotechniciens','etude de sol','etudes de sol','sondage','sondages'],['geotechnique']],
- ['économie de la construction',['economiste','economistes','economie','metreur','metreurs'],['economie']],
+ ['structure',['structure','structures','beton arme','calcul structure','ingenieur structure'],['structure']],
+ ['fluides',['fluides','fluide','genie climatique','be fluides','bet fluides'],['fluides']],
+ ['thermique',['thermique','thermicien','thermiciens','re2020','rt2012','energie','energetique','dpe','etude thermique','bilan thermique'],['thermique','energie']],
+ ['acoustique',['acoustique','acousticien','acousticiens','bruit','isolation phonique','phonique'],['=acoustique']],
+ ['géotechnique',['geotechnique','geotechnicien','geotechniciens','geotech','g2','g2 pro','g2 avp','etude de sol','etudes de sol','sondage','sondages'],['geotechnique']],
+ ['économie de la construction',['economiste','economistes','economie','metreur','metreurs','eco'],['economie']],
  ['OPC',['opc','pilotage','ordonnancement'],['opc']],
- ['SPS',['sps','csps','coordonnateur sps','coordination sps'],['sps']],
- ['contrôle technique',['controle technique','controleur technique','bureau de controle'],['controle']],
- ['sécurité incendie',['ssi','incendie','securite incendie','desenfumage'],['incendie','ssi']],
+ ['SPS',['sps','csps','coordonnateur sps','coordination sps','ppsps','pgc'],['sps']],
+ ['contrôle technique',['controle technique','controleur technique','bureau de controle','socotec','apave','veritas','qualiconsult'],['controle']],
+ ['sécurité incendie',['ssi','incendie','securite incendie','desenfumage','extincteur','extincteurs','baes','baeh','ria','bloc secours','blocs secours','detection incendie','dai','signaletique','plan evacuation','plans evacuation','sprinkler'],['incendie','ssi','signaletique']],
  ['environnement',['hqe','environnement','environnemental','breeam'],['environnement','hqe']],
- ['façades / ravalement',['facade','facades','facadier','facadiers','ravalement','ravaleur','enveloppe','bardage','bardeur','enduit facade','crepi','nettoyage facade'],['facades','enveloppe','ravalement','bardage']],
- ['diagnostics',['diagnostic','diagnostics','diagnostiqueur','reperage amiante'],['diagnostics']],
- ['géomètre',['geometre','geometres','topographie','topographe','bornage'],['geometre','topographie']],
- ['cuisine professionnelle',['cuisine','cuisines','cuisiniste'],['cuisine']],
- ['plomberie',['plombier','plombiers','plomberie','plombie','sanitaire','sanitaires','chauffagiste','chauffage','chaudiere','cvc','clim','climatisation','ventilation','vmc','pac','ballon','cumulus','fuite','radiateur'],['plomberie','cvc','sanitaire']],
- ['électricité',['electricien','electriciens','electricite','electricites','elec','elecs','electrique','cfo','cfa','courant','courant fort','courant faible','eclairage','luminaire','luminaires','prise','prises','tableau electrique','fibre','vdi','reseau','videophone','interphone','controle d acces','alarme','domotique','borne de recharge','irve','photovoltaique','panneaux solaires'],['electricite']],
- ['peinture',['peintre','peintres','peinture','peintures','peindre','papier peint','tapisserie','tapissier','toile de verre','revetement mural','revetements muraux','droguerie','enduit','enduits','lasure','vernis','sol resine','resine'],['peinture']],
- ['gros œuvre',['macon','macons','maconnerie','maconneries','gros oeuvre','go','beton','betons','ciment','dalle','dalles','fondation','fondations','agglo','agglos','parpaing','parpaings','brique','briques','coffrage','coffreur','ferraillage','ferrailleur','banche','banches','voile','voiles','linteau','reprise en sous oeuvre'],['gros','maconnerie','beton','agglos']],
- ['démolition',['demolition','demolir','demolisseur','curage','cureur','desamiantage','desamianteur','amiante','deplombage','plomb','depose'],['demolition','desamiantage','curage']],
- ['échafaudage',['echafaudage','echafaudages','echafaudeur','echafaudeurs','echaf','echafs','pied de biche'],['echafaudage']],
- ['nettoyage',['nettoyage','nettoyeur','menage','fin de chantier','nettoyage de fin de chantier','vitrerie','remise en etat'],['nettoyage','remise']],
- ['gardiennage',['gardiennage','gardien','gardiens','vigile','vigiles','surveillance','telesurveillance','maitre chien'],['gardiennage','surveillance']],
- ['déchets / gravats',['dechets','dechet','gravats','gravat','evacuation','evacuation dechets'],['dechets','gravats']],
- ['huissier',['huissier','huissiers','constat','refere preventif','commissaire de justice'],['huissier','refere']],
- ['signalisation',['signalisation','balisage','panneaux de chantier'],['signalisation','balisage']],
- ['menuiserie',['menuisier','menuisiers','menuiserie','menuiseries','fenetre','fenetres','porte','portes','bloc porte','blocs portes','volet','volets','volet roulant','volets roulants','fermeture','fermetures','placard','placards','huisserie','pvc','alu','aluminium','baie','baies','baie vitree','vitrage','double vitrage','store','stores','escalier','escaliers','plinthe','plinthes'],['menuiseries','menuiserie']],
- ['sols / carrelage',['carreleur','carreleurs','carrelleur','carrelage','faience','sol','sols','chape','parquet','sol souple','lino','moquette'],['carrelage','sols']],
- ['serrurerie',['serrurier','serrurerie','metallerie','metallier','garde corps','rampe','grille','portail'],['serrurerie','metallerie']],
- ['couverture',['couvreur','couvreurs','couverture','toiture','toit','tuile','tuiles','zinguerie','zingueur','gouttiere','etancheite','etancheur','terrasse'],['couverture','etancheite']],
- ['terrassement / VRD',['terrassement','terrassier','vrd','voirie','reseaux','assainissement','tranchee','enrobe'],['terrassement','vrd']],
- ['charpente',['charpentier','charpente','structure','ossature','bois'],['charpente','bois','structure']],
- ['ascenseurs',['ascenseur','ascenseurs','ascensoriste','elevateur'],['ascenseurs']],
- ['plâtrerie',['platrier','platriers','plaquiste','plaquistes','platrerie','placo','platre','cloison','cloisons','doublage','doublages','faux plafond','faux plafonds','plafond'],['platre','placo','cloisons','platrerie']],
- ['isolation',['isolation','isolant','isolants','ite','iti','isolation exterieure','isolation interieure','isolation thermique','laine de verre','laine de roche','polystyrene','soufflage','calorifugeage'],['isolation']],
- ['quincaillerie',['quincaillerie','visserie','vis','cheville','chevilles','boulon'],['quincaillerie','visserie']],
- ['outillage / EPI',['outillage','outil','outils','epi','casque','gants','chaussures de securite'],['outillage','epi']],
- ['location matériel',['location','louer','loue','nacelle','nacelles','benne','bennes','base vie','bungalow','wc chantier','manitou','telescopique','chariot','engin','engins','mini pelle','minipelle','pelle','grue','compacteur','groupe electrogene','materiel'],['location']],
- ['espaces verts',['paysagiste','paysagistes','espaces verts','jardin','jardinier','amenagement exterieur','cloture','clotures','gazon','plantation','elagage'],['espaces','verts']],
+ ['façades / ravalement',['facade','facades','facadier','facadiers','ravalement','ravaleur','enveloppe','bardage','bardeur','enduit facade','crepi','monocouche','nettoyage facade','ite enduit'],['facades','facade','enveloppe','ravalement','bardage','enduits']],
+ ['diagnostics',['diagnostic','diagnostics','diagnostiqueur','reperage amiante','rat','diag','diags','diag amiante','diag plomb'],['diagnostics']],
+ ['géomètre',['geometre','geometres','topographie','topographe','topo','bornage','releve','releves'],['geometre','topographie']],
+ ['cuisine professionnelle',['cuisine','cuisines','cuisiniste','cuisine pro'],['cuisine']],
+ // --- Corps d'état / matériaux ---
+ ['plomberie',['plombier','plombiers','plomberie','plombie','plb','plomb cvc','sanitaire','sanitaires','chauffagiste','chauffage','chaudiere','cvc','clim','climatisation','clime','ventilation','vmc','pac','ballon','cumulus','chauffe eau','ecs','fuite','radiateur','radiateurs','sdb','salle de bain','salles de bain','wc','lavabo','douche','baignoire','evier','robinetterie','robinet','cuivre','per','multicouche'],['plomberie','cvc','sanitaire']],
+ ['électricité',['electricien','electriciens','electricite','electricites','elec','elecs','elek','elect','electrique','cfo','cfa','courant','courant fort','courant faible','eclairage','luminaire','luminaires','spot','spots','prise','prises','interrupteur','tableau electrique','tgbt','ddr','disjoncteur','cable','cables','cablage','gaine','gaines','fibre','vdi','reseau','videophone','interphone','controle d acces','alarme','domotique','borne de recharge','irve','photovoltaique','panneaux solaires','consuel'],['electricite']],
+ ['peinture',['peintre','peintres','peinture','peintures','peindre','peint','pnt','papier peint','tapisserie','tapissier','toile de verre','revetement mural','revetements muraux','droguerie','enduit','enduits','lasure','vernis','sol resine','resine','impression','sous couche','lessivage'],['peinture']],
+ ['gros œuvre',['macon','macons','mac','maconnerie','maconneries','gros oeuvre','go','beton','betons','ciment','mortier','dalle','dalles','fondation','fondations','semelle','semelles','radier','poteau','poteaux','poutre','poutres','chainage','agglo','agglos','parpaing','parpaings','brique','briques','bloc beton','coffrage','coffreur','banche','banches','voile','voiles','linteau','reprise en sous oeuvre','rso','tremie','tremies'],['gros','maconnerie','beton','agglos']],
+ ['aciers / ferraillage',['acier','aciers','ferraillage','ferrailleur','ferrailleurs','fer a beton','fers a beton','tor','treillis','treillis soude','treillis soudes','ts','armature','armatures','hea','heb','ipe','ipn','upn','poutrelle','poutrelles','profile','profiles'],['aciers','ferraillage','treillis']],
+ ['béton prêt à l’emploi',['bpe','beton pret','beton pret a l emploi','toupie','toupies','centrale a beton','centrale beton','pompe a beton','pompe beton','camion toupie','m3 de beton'],['bpe','pret']],
+ ['granulats',['granulat','granulats','sable','sables','gravier','graviers','gravillon','gravillons','gnt','grave','grave ciment','tout venant','ballast','concasse','cailloux','remblai','sable fin','sable a lancer','sable de riviere'],['granulats','sables','graviers']],
+ ['démolition / désamiantage',['demolition','demolitions','demolir','demolisseur','demol','curage','cureur','desamiantage','desamianteur','desamiant','amiante','ss3','ss4','sous section 3','sous section 4','deplombage','depose'],['demolition','desamiantage','curage']],
+ ['échafaudage / étaiement',['echafaudage','echafaudages','echafaudeur','echafaudeurs','echaf','echafs','pied de biche','etai','etais','etaiement','etaiements','tour d etaiement','tours d etaiement','etayage'],['echafaudage','etaiement']],
+ ['nettoyage',['nettoyage','nettoyeur','nettoyeurs','netto','menage','fin de chantier','nettoyage de fin de chantier','vitrerie','remise en etat','mise en propre'],['nettoyage','remise']],
+ ['gardiennage',['gardiennage','gardien','gardiens','vigile','vigiles','surveillance','telesurveillance','maitre chien','securite chantier'],['gardiennage','surveillance']],
+ ['déchets / gravats',['dechets','dechet','gravats','gravat','evacuation','evacuation dechets','tri des dechets','bsd','dib','ddt'],['dechets','gravats']],
+ ['huissier',['huissier','huissiers','constat','refere preventif','refere','commissaire de justice'],['huissier','refere']],
+ ['signalisation',['signalisation','balisage','panneaux de chantier','cone','cones','feux de chantier','alternat'],['signalisation','balisage']],
+ ['transport / livraison',['transport','transporteur','livraison','livreur','coursier','messagerie','grutage livraison'],['transport','livraison']],
+ ['déménagement',['demenagement','demenageur','demenageurs','garde meuble','garde meubles','stockage meubles'],['demenagement','meubles']],
+ ['menuiserie',['menuisier','menuisiers','menuiserie','menuiseries','menuis','menuiz','men ext','men int','mext','mint','fenetre','fenetres','porte','portes','porte fenetre','portes fenetres','bloc porte','blocs portes','bp','volet','volets','volet roulant','volets roulants','vr','fermeture','fermetures','placard','placards','huisserie','huisseries','pvc','alu','aluminium','baie','baies','baie vitree','chassis','vitrage','double vitrage','store','stores','escalier','escaliers','plinthe','plinthes','velux','porte palliere','portes pallieres'],['menuiseries','menuiserie']],
+ ['sols / carrelage',['carreleur','carreleurs','carrelleur','carrel','carrelage','faience','fayence','sol','sols','sol dur','sols durs','sol souple','sols souples','chape','chapiste','ragreage','parquet','parquets','parqueteur','lino','linoleum','moquette','pvc sol','lames pvc','gres','gres cerame','plinthe carrelage'],['carrelage','sols','parquets']],
+ ['serrurerie / métallerie',['serrurier','serruriers','serrurerie','serru','serrur','metallerie','metallier','metalliers','metal','garde corps','gc','rampe','rampes','main courante','grille','grilles','portail','portails','portillon','escalier metallique','passerelle','rideau metallique','rideaux metalliques'],['serrurerie','metallerie']],
+ ['couverture / étanchéité',['couvreur','couvreurs','couverture','couv','toiture','toitures','toit','tuile','tuiles','ardoise','ardoises','zinguerie','zingueur','zinc','gouttiere','gouttieres','bac acier','etancheite','etanch','etancheur','etancheurs','terrasse','toiture terrasse','membrane','epdm','bitume'],['couverture','etancheite']],
+ ['terrassement / VRD',['terrassement','terrassier','terrass','tp','travaux publics','vrd','voirie','reseaux','assainissement','canalisation','canalisations','regard','regards','tuyau','tuyaux','fourreau','fourreaux','tpc','caniveau','caniveaux','avaloir','tranchee','tranchees','enrobe','enrobes','bordure','bordures','pavage','pave','paves'],['terrassement','vrd','canalisations','assainissement']],
+ ['charpente',['charpentier','charpentiers','charpente','charp','ossature','ossature bois','bois','lamelle colle','clt','solivage','solive','solives','chevron','chevrons'],['charpente','bois','structure']],
+ ['ascenseurs',['ascenseur','ascenseurs','ascensoriste','asc','elevateur','monte personne','pmr elevateur','otis','schindler','kone'],['ascenseurs']],
+ ['plâtrerie / plaques',['platrier','platriers','plaquiste','plaquistes','platrerie','placo','placoplatre','platre','ba13','ba 13','ba18','ba 18','cloison','cloisons','doublage','doublages','plafond','plafonds','bandes','bandeur','jointoyeur','joints placo','rail','rails','staff','staffeur'],['platre','placo','cloisons','platrerie']],
+ ['faux plafonds',['faux plafond','faux plafonds','plafond suspendu','plafonds suspendus','dalle de plafond','dalles de plafond','plafond acoustique','plafonds acoustiques','armstrong','ecophon'],['plafonds','platrerie']],
+ ['isolation',['isolation','isol','isolant','isolants','ite','iti','isolation exterieure','isolation interieure','isolation thermique','laine de verre','ldv','laine de roche','ldr','laine minerale','polystyrene','pse','polyurethane','soufflage','calorifugeage','calorifuge'],['isolation']],
+ ['quincaillerie',['quincaillerie','quinc','quincaille','visserie','vis','cheville','chevilles','boulon','boulons','scellement','colle','silicone','mastic'],['quincaillerie','visserie']],
+ ['outillage / EPI',['outillage','outil','outils','epi','casque','casques','gants','chaussures de securite','gilet','gilets','harnais','lunettes','bouchons d oreille','masque','masques','ffp3'],['epi','outillage']],
+ ['espaces verts',['paysagiste','paysagistes','paysag','espaces verts','ev','jardin','jardinier','amenagement exterieur','gazon','plantation','plantations','elagage','haie','haies','arrosage'],['espaces','verts']],
+ // --- Location (fournisseurs) : les entrées précises passent avant le mot « location » tout seul ---
+ ['location bases vie / modulaires',['base vie','bases vie','bungalow','bungalows','modulaire','modulaires','cabane de chantier','wc chantier','wc de chantier','toilettes chantier','refectoire','vestiaire','vestiaires','conteneur','container'],['bases vie','base vie','modulaires']],
+ ['location bennes',['benne','bennes','big bag','big bags','bigbag','bigbags','ampliroll','polybenne'],['bennes','dechets']],
+ ['location clôtures / barriérage',['heras','barriere','barrieres','barriere heras','barrierage','cloture chantier','clotures chantier','cloture de chantier','palissade','palissades','gbs','glissiere','glissieres'],['clotures','barrierage']],
+ ['location levage / nacelles',['nacelle','nacelles','pemp','ciseaux','nacelle ciseaux','araignee','nacelle araignee','grue','grues','grutier','grue mobile','manitou','telescopique','telesco','chariot','chariot elevateur','monte charge','monte materiaux','palan','levage'],['levage','nacelles','grues']],
+ ['location engins',['engin','engins','mini pelle','minipelle','mini pelles','pelle','pelleteuse','tracto','tractopelle','chargeuse','mini chargeuse','bobcat','dumper','compacteur','rouleau','rouleau compacteur','bulldozer','niveleuse','tp engin'],['engins']],
+ ['location petit matériel',['petit materiel','meuleuse','disqueuse','perfo','perforateur','marteau piqueur','burineur','carotteuse','carottage','groupe electrogene','compresseur','betonniere','aspirateur chantier','deshumidificateur','chauffage chantier','canon a chaleur','plaque vibrante','pilonneuse','scie','scie sol','tronconneuse','nettoyeur haute pression','karcher','eclairage chantier'],['petit materiel']],
+ ['location véhicules',['camion','camions','fourgon','fourgons','utilitaire','utilitaires','vl','vul','camionnette','plateau','camion plateau','porte engin','camion benne','vehicule','vehicules','voiture'],['vehicules','utilitaires']],
+ ['location',['location','locations','louer','loue','loueur','loueurs','loc'],['location']],
 ];
+const TOUS_TERMES=new Set(IA_METIERS.flatMap(([,t])=>t.filter(x=>!x.includes(' '))));
 function distance(a,b){ if(Math.abs(a.length-b.length)>2) return 9; const d=Array.from({length:a.length+1},(_,i)=>[i]);
   for(let j=1;j<=b.length;j++) d[0][j]=j;
   for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++){ d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
@@ -2047,7 +2064,7 @@ function contientMot(txt,terme){ return (' '+txt+' ').includes(' '+terme+' '); }
 // Comparaison tolérante aux pluriels / singuliers (« ascenseurs » ↔ lot « Ascenseur »)
 function racine(w){ w=String(w||''); if(w.length>4) w=w.replace(/(eaux|aux)$/,'al').replace(/[sx]$/,''); return w; }
 function motsLibelle(lib){ return norm(lib).split(/[^a-z0-9]+/).filter(Boolean); }
-function libelleContient(lib,k){ const n=norm(lib), r=racine(k); if(n.includes(k)||n.includes(r)) return true; return motsLibelle(lib).some(x=>racine(x)===r); }
+function libelleContient(lib,k){ if(k[0]==='=') return motsLibelle(lib).join(' ')===k.slice(1); if(k.includes(' ')) return motsLibelle(lib).join(' ').includes(k); const r=racine(k); return motsLibelle(lib).some(x=>x===k||racine(x)===r); }
 function lotsParMots(c,mots){ let ok=false; mots.forEach(w=>{ if(w.length<3) return; const rw=racine(w);
     TYPES.forEach(ty=>lotsTries(ty).forEach(l=>{ if(motsLibelle(l.libelle).some(x=>{ const rx=racine(x); return x.length>=3&&(rx===rw||(rw.length>=4&&rx.length>=4&&(motProche(rw,rx)||rx.startsWith(rw)||rw.startsWith(rx)))); })){ c.lots[ty].add(l.id); ok=true; if(!c.metiers.includes(l.libelle)) c.metiers.push(l.libelle); } })); });
   return ok; }
@@ -2056,37 +2073,45 @@ function analyserQuestion(q){
   const brut=norm(q).replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(w=>w.length>1&&!IA_STOP.has(w));
   const c={ brutTexte:q, brut, type:null, lots:{fournisseurs:new Set(),soustraitants:new Set(),prestataires:new Set(),bureauxetudes:new Set()}, metiers:[], filtres:[], f:{}, noteMin:0, tri:null, combien:false, veutEvites:false, tokens:[], infoVoulue:null };
   const prendre=(re,cb)=>{ const m=n.match(re); if(m){ cb(m); n=n.replace(re,' '); return true; } return false; };
-  prendre(/\bcombien\b/,()=>c.combien=true);
-  prendre(/\b(fournisseurs?|negoce|negociant|grossiste|magasin|acheter|commander|approvisionn\w*)\b/g,()=>c.type='fournisseurs');
-  prendre(/\b(sous ?traitants?|sous ?traitance|sst|artisans?|poseurs?|entreprises? de pose)\b/g,()=>c.type='soustraitants');
-  prendre(/\b(prestataires?|prestations? de services?|prestations?)\b/g,()=>c.type='prestataires');
+  prendre(/\b(combien|cmb|cbien|nombre de|nb de)\b/,()=>c.combien=true);
+  prendre(/\b(fournisseurs?|fourn|fourns|frs|fss|fournis|negoce|negociant|grossiste|magasin|acheter|achat|commander|appro|approvisionn\w*)\b/g,()=>c.type='fournisseurs');
+  prendre(/\b(sous ?traitants?|sous ?traitance|ss ?traitants?|sstt?|stt|artisans?|poseurs?|entreprises? de pose)\b/g,()=>c.type='soustraitants');
+  prendre(/\b(prestataires?|prestas?|prestations? de services?|prestations?)\b/g,()=>c.type='prestataires');
   prendre(/\b(a eviter|eviter|blacklist\w*|ne plus (consulter|prendre|travailler)|interdits?|bannis?)\b/g,()=>c.veutEvites=true);
-  prendre(/\b(favoris?|preferes?|habituels?)\b/g,()=>{ c.f.favori=true; c.filtres.push('⭐ Favoris'); });
-  prendre(/\b(mieux notes?|meilleurs?|meilleures?|top|recommand\w*|conseill\w*|fiables?|serieux|serieuses?|le plus fiable|la plus fiable)\b/g,()=>c.tri='note');
+  prendre(/\b(favoris?|favs?|preferes?|habituels?)\b/g,()=>{ c.f.favori=true; c.filtres.push('⭐ Favoris'); });
+  prendre(/\b(mieux notes?|mieux not\w*|meilleurs?|meilleures?|meilleur\w*|top|best|recommand\w*|conseill\w*|fiables?|serieux|serieuses?|le plus fiable|la plus fiable|bons?|bonnes?)\b/g,()=>c.tri='note');
   prendre(/\b([1-5])(?: ?[,.]5)? ?(etoiles?|\/ ?5|sur 5)( minimum| mini| et plus| ou plus)?\b/,m=>{ c.noteMin=Number(m[1]); c.filtres.push('≥ '+m[1]+'★'); });
-  prendre(/\b(milieu occupe|site occupe|occupe|occupes|habite|logements? occupes?|en presence des? (locataires|occupants|habitants))\b/g,()=>{ c.f.occupe=true; c.filtres.push('Milieu occupé'); });
+  prendre(/\b(milieu occupe|site occupe|occupe|occupes|occ|site occ|habite|logements? occupes?|en presence des? (locataires|occupants|habitants))\b/g,()=>{ c.f.occupe=true; c.filtres.push('Milieu occupé'); });
   if(accesBE()) prendre(/\b(bureaux? d etudes?( techniques?)?|bet|be|ingenierie|ingenieurs?)\b/g,()=>c.type='bureauxetudes');
-  prendre(/\b(bureau d etudes?|etudes?|dimensionnement|note de calcul|plans? d execution|conception)\b/g,()=>{ c.f.etudes=true; c.filtres.push('Fait les études'); });
+  prendre(/\b(bureau d etudes?|etudes?|dimensionnement|note de calcul|notes de calcul|ndc|plans? d execution|plans? exe|exe|conception)\b/g,()=>{ c.f.etudes=true; c.filtres.push('Fait les études'); });
   prendre(/\b(petits? chantiers?|maisons?|pavillons?|individuels?|particuliers?)\b/g,()=>{ c.f.taille='petits'; c.filtres.push('Petits chantiers'); });
   prendre(/\b(moyens? chantiers?|petits? ensembles?|petits? collectifs?)\b/g,()=>{ c.f.taille='moyens'; c.filtres.push('Moyens chantiers'); });
   prendre(/\b(grands? chantiers?|gros chantiers?|gros ensembles?|grands? ensembles?|collectifs?|logements? sociaux|bailleurs?|\d{2,3} (logements|lgts))\b/g,()=>{ c.f.taille='grands'; c.filtres.push('Grands chantiers'); });
   prendre(/\b(neuf|neuve|construction neuve)\b/g,()=>{ c.f.travaux='neuf'; c.filtres.push('Neuf'); });
-  prendre(/\b(rehab\w*)\b/g,()=>{ c.f.travaux='rehab'; c.filtres.push('Réhabilitation'); });
+  prendre(/\b(rehab\w*|reha)\b/g,()=>{ c.f.travaux='rehab'; c.filtres.push('Réhabilitation'); });
   prendre(/\b(reno|renov\w*)\b/g,()=>{ c.f.travaux='reno'; c.filtres.push('Rénovation'); });
   prendre(/\b(luxe|haut de gamme|prestige|standing|hotels?|villas?)\b/g,()=>{ c.f.luxe=true; c.filtres.push('Chantiers luxe'); });
-  prendre(/\b(service commercial|appels? d offres?|ao|consultations?|consulter)\b/g,()=>{ c.f.ao=true; c.filtres.push('Service Commercial'); });
+  prendre(/\b(service commercial|serv com|s com|appels? d offres?|ao|aos|consultations?|consult|consulter)\b/g,()=>{ c.f.ao=true; c.filtres.push('Service Commercial'); });
   prendre(/\b(fourniture et pose|fourni pose|f ?p)\b/g,()=>{ c.f.interv='fp'; c.filtres.push('Fourniture et pose'); });
   prendre(/\b(pose seule|main d oeuvre seule|mo seule)\b/g,()=>{ c.f.interv='ps'; c.filtres.push('Pose seule'); });
   prendre(/\b(fourniture seule)\b/g,()=>{ c.f.interv='fs'; c.filtres.push('Fourniture seule'); });
-  if(/\b(e ?mail|mail|mails|courriel|adresse mail)\b/.test(n)) c.infoVoulue='email';
-  if(/\b(tel|telephone|numero|num|portable|mobile|appeler|joindre|joignable|coordonnees?)\b/.test(n)) c.infoVoulue=c.infoVoulue||'tel';
+  if(/\b(e ?mail|e ?mails|mail|mails|mel|courriel|adresse mail|adr mail)\b/.test(n)) c.infoVoulue='email';
+  if(/\b(tel|tels|telephone|tph|numero|numeros|num|nums|nmr|portable|port|mobile|appeler|appel|joindre|joignable|coordonnees?|coord|coords|coordo)\b/.test(n)) c.infoVoulue=c.infoVoulue||'tel';
   if(/\bsiret\b/.test(n)) c.infoVoulue='siret';
   if(/\badresse\b/.test(n)&&c.infoVoulue!=='email') c.infoVoulue=c.infoVoulue||'adresse';
   // Métiers (synonymes + fautes de frappe)
-  IA_METIERS.forEach(([nom,termes,cles])=>{ let ok=false;
-    termes.forEach(t=>{ if(t.includes(' ')){ if(contientMot(n.trim(),t)){ ok=true; n=n.replace(' '+t+' ',' '); } } });
-    n.trim().split(' ').forEach(w=>{ if(termes.some(t=>!t.includes(' ')&&motProche(w,t))){ ok=true; n=(' '+n+' ').replace(' '+w+' ',' '); } });
-    if(ok){ c.metiers.push(nom); TYPES.forEach(ty=>lotsTries(ty).forEach(l=>{ if(cles.some(k=>libelleContient(l.libelle,k))) c.lots[ty].add(l.id); })); } });
+  // (un mot qui est EXACTEMENT un terme connu n'est jamais rapproché d'un autre par tolérance aux fautes : « cable » ne devient pas « sable »)
+  const trouves=[];
+  const vus=new Set(), ajout=(nom,cles)=>{ if(!vus.has(nom)){ vus.add(nom); trouves.push([nom,cles]); } };
+  // a) expressions en plusieurs mots, les plus longues d'abord (« dalle de plafond » avant « dalle »)
+  IA_METIERS.flatMap(([nom,termes,cles])=>termes.filter(t=>t.includes(' ')).map(t=>[t,nom,cles])).sort((a,b)=>b[0].length-a[0].length)
+    .forEach(([t,nom,cles])=>{ if(contientMot(n.trim(),t)){ n=(' '+n+' ').replace(' '+t+' ',' '); ajout(nom,cles); } });
+  // b) mots seuls (et fautes de frappe)
+  IA_METIERS.forEach(([nom,termes,cles])=>{
+    n.trim().split(' ').forEach(w=>{ if(w&&termes.some(t=>!t.includes(' ')&&(t===w||(!TOUS_TERMES.has(w)&&motProche(w,t))))){ ajout(nom,cles); n=(' '+n+' ').replace(' '+w+' ',' '); } }); });
+  const locPrecise=trouves.some(([nom])=>nom.startsWith('location ')||nom.startsWith('échafaudage'));
+  trouves.forEach(([nom,cles])=>{ if(nom==='location'&&locPrecise) return;
+    c.metiers.push(nom); TYPES.forEach(ty=>lotsTries(ty).forEach(l=>{ if(cles.some(k=>libelleContient(l.libelle,k))) c.lots[ty].add(l.id); })); });
   // Métier reconnu mais aucun lot trouvé avec ses mots-clés : on compare directement les mots tapés aux noms des lots
   if(c.metiers.length&&!aDesLots(c)) lotsParMots(c,brut);
   // Mots restants : comparés aux libellés de lots (lots ajoutés à la main compris)
@@ -2194,7 +2219,7 @@ function rechercheLocale(q){
   if(/^(sans les criteres|reset|recommence|nouvelle recherche|on recommence)/.test(n)){ if(iaContexte){ const c=iaContexte.c; c.f={}; c.filtres=[]; c.noteMin=0; return repondre(c); } }
   if(/^voir les .*eviter/.test(n)&&iaContexte){ const c=iaContexte.c; c.veutEvites=true; return repondre(c); }
   if(n&&n.split(/\s+/).every(w=>/^(merci|mercii+|ok|okay|okk+|super|parfait|top|nickel|genial|cool|bien|tres|beaucoup|thanks|thx|ca marche|impec|impeccable|nikel|parfait)$/.test(w))) return { texte:"Avec plaisir 👍 Autre chose ?" };
-  if(/^(aide|help|que sais tu faire|tu sais faire quoi|comment ca marche)/.test(n)) return { texte:`Tu peux me demander :\n• un métier : « un couvreur », « plaquiste »\n• un prestataire : « nettoyage de chantier », « gardiennage »\n• un nom : « numéro de Lider Sols », « mail de Serhat »\n• avec des critères : « peintre milieu occupé », « électricien 4 étoiles », « maçon grands chantiers »\n• le classement : « le meilleur carreleur »\n• un comptage : « combien de sous-traitants en peinture »\n${accesBE()?'• un bureau d’études : « BE structure », « le meilleur BE fluides », « un acousticien »\n':''}• puis affiner : « et avec email », « et en réhab »`, exemples:["Un plombier","Le meilleur peintre"] };
+  if(/^(aide|help|que sais tu faire|tu sais faire quoi|comment ca marche)/.test(n)) return { texte:`Tu peux me demander :\n• un métier : « un couvreur », « plaquiste »\n• un prestataire : « nettoyage de chantier », « gardiennage »\n• un nom : « numéro de Lider Sols », « mail de Serhat »\n• avec des critères : « peintre milieu occupé », « électricien 4 étoiles », « maçon grands chantiers »\n• le classement : « le meilleur carreleur »\n• un comptage : « combien de sous-traitants en peinture »\n${accesBE()?'• un bureau d’études : « BE structure », « le meilleur BE fluides », « un acousticien »\n':''}• en abrégé, comme sur le chantier : « plb », « elec », « ba13 », « loc nacelle », « num ferrailleur », « bpe dispo », « sst peint occ »\n• puis affiner : « et avec email », « et en réhab »`, exemples:["Un plombier","Le meilleur peintre"] };
   const c=analyserQuestion(q);
   const relance=iaContexte&&(/^(et|mais|plutot|seulement|uniquement|juste|que|parmi eux|parmi)\b/.test(n)||(!aDesLots(c)&&!c.type&&!c.tokens.length&&(Object.keys(c.f).length||c.tri||c.noteMin||c.infoVoulue)));
   if(relance){ const m=fusionner(iaContexte.c,c); if(c.infoVoulue==='email') m.f.email=true; return repondre(m); }
