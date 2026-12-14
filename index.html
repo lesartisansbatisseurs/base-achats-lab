@@ -635,7 +635,7 @@
       <div class="sb-item" onclick="exporterCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Exporter CSV</span></div>
       <div class="sb-item" onclick="exporterExcel()" title="Toute la base dans un fichier Excel : fournisseurs, sous-traitants et évaluations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span id="txt-excel">Exporter Excel</span></div>
     </div>
-    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v41</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
+    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v42</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
   </aside>
 
   <div class="main">
@@ -655,7 +655,7 @@
     <div class="content">
       <div class="hero">
         <span class="coin c-tl"></span><span class="coin c-tr"></span><span class="coin c-bl"></span><span class="coin c-br"></span>
-        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v41</span><br>DOC. INTERNE</div>
+        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v42</span><br>DOC. INTERNE</div>
         <div class="surtitre">PILOTAGE ACHATS</div>
         <div class="bonjour">Bonjour 👋</div>
         <div class="date" id="date-jour"></div>
@@ -916,7 +916,7 @@ function estPresta(t){ return t==='prestataires'; }
 /* ===== FOURNISSEURS : ACHAT / LOCATION =====
    Champ "offre" sur la fiche fournisseur : 'achat' (défaut si absent), 'location' ou 'les2'.
    Un fournisseur 'les2' apparaît dans les deux sous-onglets. */
-const VERSION='v41'; // à incrémenter à chaque mise en ligne
+const VERSION='v42'; // à incrémenter à chaque mise en ligne
 let sousOngletF='achat';
 const LIB_OFFRE={achat:'Achat',location:'Location',les2:'Achat et location'};
 function offreDe(e){ return (e&&(e.offre==='location'||e.offre==='les2'))?e.offre:'achat'; }
@@ -1006,7 +1006,11 @@ function brancher(){
   // Prestataires : erreur de lecture = simple avertissement (on ne déconnecte pas si les règles Firebase ne sont pas encore publiées)
   db.ref('prestataires').on('value',s=>{ repartirCorbeille('prestataires',s.val()); majKpis(); rendre(); },err=>{ console.warn('prestataires',err); toast('Prestataires : accès refusé par Firebase — publie les règles du nœud « prestataires ».'); });
 }
-function semer(type,liste){ const m={}; liste.forEach(l=>{ m[db.ref('lots/'+type).push().key]=l; }); db.ref('lots/'+type).update(m); }
+// Remplit une liste de lots vide UNE SEULE FOIS par session (si Firebase refuse l'écriture, on n'insiste pas : évite une boucle infinie)
+const _semeFait=new Set();
+function semer(type,liste){ if(_semeFait.has(type)) return; _semeFait.add(type);
+  const m={}; liste.forEach(l=>{ m[db.ref('lots/'+type).push().key]=l; });
+  db.ref('lots/'+type).update(m).catch(err=>console.warn('Lots '+type+' : écriture refusée par Firebase (règles à publier ?)',err)); }
 
 function majKpis(){
   const nf=Object.keys(entreprises.fournisseurs).length, ns=Object.keys(entreprises.soustraitants).length, np=Object.keys(entreprises.prestataires||{}).length;
