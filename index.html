@@ -4,11 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#1b2430" />
+<meta name="color-scheme" content="light" />
+<meta name="format-detection" content="telephone=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Base Achats LAB" />
 <title>Base Achats & Commercial — Fournisseurs & Sous-traitants · LAB</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -495,6 +499,37 @@
   .toast button { background:none; border:none; color:#7cc0ff; font-weight:700; font-size:13.5px; cursor:pointer; padding:4px 6px; font-family:inherit; }
   .toast button:empty { display:none; }
 
+  /* ===== Chantiers ===== */
+  .ch-chip { display:inline-block; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+  .ch-chip.encours { background:#e7f6ee; color:#15803d; } .ch-chip.avenir { background:var(--bleu-clair); color:var(--accent); } .ch-chip.termine { background:#eef0f3; color:#4b5563; }
+  .ch-carte h3 { font-size:16px; line-height:1.3; }
+  .ch-haut { display:flex; align-items:flex-start; gap:10px; justify-content:space-between; }
+  .ch-avance { margin-top:13px; font-size:12.5px; color:var(--gris); }
+  .ch-piste { height:6px; border-radius:6px; background:#eef0f3; overflow:hidden; margin-top:6px; } .ch-piste div { height:100%; background:var(--accent); border-radius:6px; }
+  .ch-piste.complet div { background:#16a34a; }
+  .ch-tete { background:var(--card); border:1px solid var(--bord); border-radius:14px; padding:20px 22px; margin-bottom:18px; }
+  .ch-tete h2 { font-size:21px; font-weight:700; letter-spacing:-.01em; line-height:1.25; }
+  .ch-barre { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  .ch-infos { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px 22px; margin-top:16px; }
+  .ch-infos .l { font-size:12px; color:var(--gris); margin-bottom:3px; } .ch-infos .v { font-size:14px; font-weight:500; line-height:1.4; } .ch-infos a { color:var(--accent); text-decoration:none; }
+  .ch-notes { margin-top:16px; padding-top:13px; border-top:1px solid #f1f2f4; font-size:13.5px; line-height:1.5; white-space:pre-line; color:#374151; }
+  .ch-section { display:flex; align-items:center; gap:10px; margin:0 0 11px; font-size:15.5px; font-weight:600; } .ch-section .btn { margin-left:auto; }
+  .ch-lots { background:var(--card); border:1px solid var(--bord); border-radius:14px; overflow:hidden; }
+  .ch-lot { display:grid; grid-template-columns:minmax(120px,1fr) minmax(160px,1.5fr) minmax(0,320px); gap:16px; align-items:center; padding:13px 18px; border-bottom:1px solid #f1f2f4; }
+  .ch-lot:last-child { border-bottom:none; }
+  .ch-lot .lot { font-size:13.5px; font-weight:600; color:#374151; } .ch-lot .ent { font-size:14.5px; font-weight:600; background:none; border:none; padding:0; text-align:left; font-family:inherit; color:var(--ink); cursor:pointer; }
+  .ch-lot .ent:hover { color:var(--accent); } .ch-lot .meta { font-size:12.5px; color:var(--gris); margin-top:3px; line-height:1.4; }
+  .ch-lot.vacant { background:#fffaf2; } .ch-lot.vacant .rien { font-size:13.5px; font-weight:600; color:var(--ambre); }
+  .ch-act { display:flex; gap:6px; align-items:center; justify-content:flex-end; flex-wrap:wrap; } .ch-act .btn { padding:8px 12px; font-size:13px; font-family:inherit; text-decoration:none; white-space:nowrap; }
+  .ch-act .appel { background:#15803d; border-color:#15803d; color:#fff; } .ch-act .appel:hover { background:#166534; }
+  .ch-bandeau { background:#fff7ed; border:1px solid #fed7aa; color:#92400e; border-radius:11px; padding:11px 15px; font-size:13.5px; margin-bottom:14px; line-height:1.45; }
+  .ch-prevus { display:flex; flex-wrap:wrap; gap:7px; max-height:220px; overflow-y:auto; }
+  .ch-prevus label { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; padding:6px 11px; border:1px solid var(--bord); border-radius:8px; cursor:pointer; background:#fff; }
+  .ch-prevus input { accent-color:var(--accent); margin:0; }
+  .ch-vide { padding:34px 20px; text-align:center; color:var(--gris); font-size:14px; line-height:1.5; }
+  .hero.masque { display:none; }
+  @media (max-width:700px){ .ch-lot { grid-template-columns:1fr; gap:7px; padding:14px; } .ch-act { justify-content:flex-start; margin-top:4px; } .ch-act .btn { padding:11px 14px; font-size:14px; } .ch-act .appel { flex:1; justify-content:center; } .ch-tete { padding:16px; } }
+
   /* ===== Tablette & téléphone ===== */
   .burger, .sb-voile { display:none; }
   @media (hover:none){ /* écrans tactiles : actions toujours visibles, zones de clic plus grandes */
@@ -582,13 +617,75 @@
     .ex { font-size:13.5px; padding:8px 13px; }
     .msg { font-size:14.5px; }
   }
+
+  .sb-logo .mark { background:#fff; border-radius:9px; padding:4px; }
+  .login-logo svg { height:52px; width:52px; }
+  /* Verrouillage Face ID / empreinte */
+  .verrou { position:fixed; inset:0; z-index:130; background:#fff; display:none; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:24px; text-align:center; }
+  .verrou.ouvert { display:flex; } .verrou svg { height:112px; width:112px; margin-bottom:8px; } .verrou b { font-size:20px; } .verrou .mut { font-size:14.5px; color:var(--gris); }
+  .verrou .btn { min-height:50px; font-size:16px; padding:0 26px; margin-top:20px; justify-content:center; } .verrou .lien { background:none; border:none; color:var(--accent); font-size:15px; min-height:44px; cursor:pointer; font-family:inherit; } .verrou .err { color:#b91c1c; font-size:14px; min-height:20px; }
+
+  /* ===== Conducteurs : iPhone, Samsung, iPad (v45) ===== */
+  :root { color-scheme:light; }
+  .carte-act, .f-actions { display:none; }
+  .nb { white-space:nowrap; }
+  .f-ligne .val a { color:var(--accent); text-decoration:none; }
+  /* Tablette et fenêtre étroite : menu en tiroir, avec les noms des onglets */
+  @media (max-width:1024px){
+    .burger { display:flex; align-items:center; justify-content:center; height:44px; width:44px; flex-shrink:0; border:1px solid var(--bord); background:#fff; border-radius:10px; color:var(--ink); cursor:pointer; }
+    .sidebar { width:272px; transform:translateX(-100%); visibility:hidden; transition:transform .22s ease,visibility .22s; z-index:70; padding-top:env(safe-area-inset-top,0px); padding-left:env(safe-area-inset-left,0px); }
+    .sidebar.ouvert { transform:none; visibility:visible; box-shadow:10px 0 40px rgba(0,0,0,.35); }
+    .sidebar .sb-logo .txt, .sidebar .sb-item span:not(.badge), .sidebar .sb-section, .sidebar .sb-foot { display:block !important; }
+    .sidebar .sb-item { justify-content:flex-start !important; padding:13px 12px; font-size:15px; }
+    .sb-voile { position:fixed; inset:0; background:rgba(15,23,32,.5); z-index:69; } .sb-voile.ouvert { display:block; }
+    .main { margin-left:0 !important; }
+    .topbar { padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); }
+    .content { padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); }
+  }
+  @media (max-width:700px){
+    .topbar { padding-left:14px; padding-right:14px; } .content { padding-left:14px; padding-right:14px; }
+    .ch-infos { grid-template-columns:1fr 1fr; gap:12px 14px; margin-top:12px; } .ch-infos > div:first-child { grid-column:1 / -1; }
+    .res-actions { flex-wrap:wrap; } .res-actions .act.appel { flex:1 1 100%; }
+    .ch-tete { margin-bottom:14px; } .ch-tete h2 { font-size:19px; }
+    .f-entete { flex-wrap:wrap; gap:10px; padding-bottom:12px; } .f-entete .type { margin-left:0; font-size:11px; padding:5px 10px; } .f-entete .mark { height:34px; width:34px; }
+    .f-titre { margin:16px 0; gap:12px; } .f-avatar { height:46px; width:46px; font-size:17px; }
+    .f-pied { flex-direction:column; }
+  }
+  /* Écran tactile, quelle que soit la taille : boutons faciles à toucher, texte plus grand */
+  @media (pointer:coarse), (max-width:700px){
+    body:not([data-onglet="dashboard"]) .hero { display:none; }
+    .login-card input, .rg input, .filtre-recherche input, select.filtre, .ia-saisie input { font-size:16px !important; min-height:44px; }
+    .btn, .vue-toggle button, .sous-onglets button, .crit-n { min-height:44px; } .crit-n { min-width:40px; }
+    .ico-btn { min-height:44px; min-width:44px; align-items:center; justify-content:center; } .ico-carre { height:44px; width:44px; }
+    body.lecture-seule .ico-btn.fav { min-width:0; min-height:0; padding:4px; } .ico-btn.fav svg { width:20px; height:20px; flex-shrink:0; }
+    .sb-item { min-height:46px; } .sb-logout { min-height:36px; font-size:13px; }
+    .ia-haut button { height:44px; width:44px; align-items:center; justify-content:center; }
+    .ex { font-size:14px; min-height:40px; padding:9px 14px; } .res-actions .act { min-height:46px; font-size:14px; }
+    .res-ia .meta { font-size:13px; } .carte-act { display:flex; gap:8px; margin-top:13px; }
+    .carte-act a { flex:1; display:flex; align-items:center; justify-content:center; min-height:46px; border-radius:10px; border:1px solid var(--bord); color:var(--ink); background:#fff; font-size:15px; font-weight:600; text-decoration:none; }
+    .carte-act a.appel, .f-actions a.appel { flex:2; background:#15803d; border-color:#15803d; color:#fff; }
+    .f-actions { display:flex; gap:8px; margin:0 0 16px; } .f-actions a { flex:1; display:flex; align-items:center; justify-content:center; min-height:48px; border-radius:10px; border:1px solid var(--bord); color:var(--ink); font-size:15.5px; font-weight:600; text-decoration:none; }
+    .infos { font-size:14px; gap:9px; } .info .mono { font-size:14px; } .note { font-size:13px; }
+    .ch-lot .lot { font-size:14px; } .ch-lot .ent { font-size:16px; min-height:32px; } .ch-lot .meta { font-size:14px; } .ch-act .btn { font-size:14.5px; padding:10px 15px; }
+    .ch-infos .l { font-size:13px; } .ch-infos .v { font-size:15px; } .ch-infos a { display:inline-block; padding:8px 0; } .ch-avance { font-size:13.5px; } .ch-notes { font-size:14.5px; }
+    .toast button { min-height:40px; }
+  }
+  /* Ordinateur portable : tableaux entiers à l'écran (email et intervention restent sur la fiche), menu visible sans défiler */
+  @media (min-width:1025px) and (max-width:1560px){
+    table.tbl { font-size:13px; } table.tbl td { padding:10px 7px; } table.tbl th { padding:11px 7px !important; } table.tbl th:first-child, table.tbl td:first-child { padding-left:14px !important; }
+    .tbl .ico-btn { padding:4px; } .tbl-adr { max-width:170px; }
+    body[data-onglet="soustraitants"] .tbl th:nth-child(3), body[data-onglet="soustraitants"] .tbl td:nth-child(3), body[data-onglet="soustraitants"] .tbl th:nth-child(6), body[data-onglet="soustraitants"] .tbl td:nth-child(6) { display:none; }
+  }
+  @media (min-width:1025px) and (max-height:820px){ .sb-item { padding:7px 12px; margin-top:1px; margin-bottom:1px; } .sb-section { padding-top:9px; padding-bottom:4px; } .sb-logo { padding:14px 20px 12px; } .sb-foot { padding:10px 22px; line-height:1.35; } }
+  @media print { .f-actions { display:none !important; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg1" gradientUnits="userSpaceOnUse" x1="230" y1="634" x2="345" y2="749"><stop offset="0" stop-color="#453f3b"/><stop offset="1" stop-color="#787270"/></linearGradient><linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="746" y1="634" x2="631" y2="749"><stop offset="0" stop-color="#454545"/><stop offset="1" stop-color="#727072"/></linearGradient><symbol id="logo-lab" viewBox="30 40 916 916"><path fill="#787270" d="M488 55 930 497 881 548 488 156 95 548 46 497Z"/><path fill="url(#lg1)" d="M205 658 254 609 488 843V941Z"/><path fill="url(#lg2)" d="M771 658 722 609 488 843V941Z"/><path fill="#1b9dd9" d="M488 273 873 658H771L722 609 488 376 254 609 205 658H103Z"/></symbol></defs></svg>
 <div id="login-overlay" class="login-overlay">
   <div class="login-card">
     <div class="login-logo">
-      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 24 20 12l14 12" stroke="#2b82d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 31 20 19l14 12" stroke="#c7ced8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg role="img" aria-label="Les Artisans Bâtisseurs"><use href="#logo-lab"/></svg>
       <div><div class="org">Les Artisans Bâtisseurs</div><div class="sub">Base Achats & Commercial</div></div>
     </div>
     <h2>Connexion</h2>
@@ -600,15 +697,14 @@
     <div style="text-align:center;margin-top:12px"><a href="#" onclick="motDePasseOublie();return false" style="font-size:12.5px;color:var(--accent);text-decoration:none">Mot de passe oublié ?</a></div>
   </div>
 </div>
+<div class="verrou" id="verrou"><svg role="img" aria-label="Les Artisans Bâtisseurs"><use href="#logo-lab"/></svg><b>Base Achats LAB</b><div class="mut" id="verrou-mail"></div>
+  <button class="btn btn-primaire" id="verrou-btn" onclick="deverrouiller()">Déverrouiller</button><div class="err" id="verrou-err" role="status"></div>
+  <button class="lien" onclick="seDeconnecter()">Utiliser mon mot de passe</button></div>
 <div class="app">
   <div class="sb-voile" id="sb-voile" onclick="fermerMenu()"></div>
   <aside class="sidebar" id="sidebar">
-    <!-- LOGO : remplace le <svg class="mark"> par <img class="mark" src="logo.png" alt="LAB"> pour ton vrai logo -->
     <div class="sb-logo">
-      <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 24 20 12l14 12" stroke="#2b82d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M6 31 20 19l14 12" stroke="#e6e8ec" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <svg class="mark" role="img" aria-label="Les Artisans Bâtisseurs"><use href="#logo-lab"/></svg>
       <div class="txt"><div class="t1">Les Artisans<br>Bâtisseurs</div><div class="t2">ACHATS & COMMERCIAL</div></div>
     </div>
     <div class="sb-nav">
@@ -616,6 +712,9 @@
       <div class="sb-item actif" data-tab="dashboard" onclick="changerOnglet('dashboard')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
         <span>Tableau de bord</span></div>
+      <div class="sb-item" data-tab="chantiers" onclick="changerOnglet('chantiers')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20v-5a8 8 0 0 1 16 0v5M9 8V4h6v4M12 4v7"/></svg>
+        <span>Chantiers</span><span class="badge" id="badge-chantiers" title="Chantiers en cours">0</span></div>
       <div class="sb-section">Portefeuille</div>
       <div class="sb-item" data-tab="fournisseurs" onclick="changerOnglet('fournisseurs')" ondragover="survolDepot(event,'fournisseurs')" ondragleave="this.classList.remove('cible')" ondrop="deposer(event,'fournisseurs')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V7l7-4 7 4v14M9 21v-5h4v5"/></svg>
@@ -634,8 +733,10 @@
       <div class="sb-item reserve-achats" onclick="ouvrirCorbeille()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Corbeille</span><span class="badge" id="badge-corbeille" style="display:none">0</span></div>
       <div class="sb-item" onclick="exporterCSV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Exporter CSV</span></div>
       <div class="sb-item" onclick="exporterExcel()" title="Toute la base dans un fichier Excel : fournisseurs, sous-traitants et évaluations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span id="txt-excel">Exporter Excel</span></div>
+      <div class="sb-item" id="sb-verrou" style="display:none" onclick="reglerVerrou()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="txt-verrou">Verrouillage</span></div>
+      <div class="sb-item" id="sb-installer" onclick="installerApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg><span>Installer l'application</span></div>
     </div>
-    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v44</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
+    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v45</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
   </aside>
 
   <div class="main">
@@ -655,7 +756,7 @@
     <div class="content">
       <div class="hero">
         <span class="coin c-tl"></span><span class="coin c-tr"></span><span class="coin c-bl"></span><span class="coin c-br"></span>
-        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v44</span><br>DOC. INTERNE</div>
+        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v45</span><br>DOC. INTERNE</div>
         <div class="surtitre">PILOTAGE ACHATS</div>
         <div class="bonjour">Bonjour 👋</div>
         <div class="date" id="date-jour"></div>
@@ -703,6 +804,14 @@
         <button class="btn btn-primaire reserve-achats" style="margin-left:auto" onclick="ouvrirFiche()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg><span id="txt-ajouter">Ajouter un fournisseur</span></button>
       </div>
 
+      <div class="toolbar" id="toolbar-ch" style="display:none">
+        <div class="filtre-recherche">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="ch-recherche" placeholder="Chantier, ville, conducteur, sous-traitant…" oninput="rendreDiffere()" enterkeyhint="search" autocomplete="off" />
+        </div>
+        <select class="filtre" id="ch-filtre" onchange="rendre()" title="Statut du chantier"><option value="actifs">En cours et à venir</option><option value="encours">En cours</option><option value="avenir">À venir</option><option value="termine">Terminés</option><option value="tous">Tous les chantiers</option></select>
+        <button class="btn btn-primaire reserve-achats" style="margin-left:auto" onclick="editerChantier()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg><span>Ajouter un chantier</span></button>
+      </div>
       <main id="contenu"></main>
     </div>
   </div>
@@ -807,11 +916,71 @@
   <div class="modale-bas"><span class="mut" id="cs-total" style="margin-right:auto;font-size:13px"></span><button class="btn" onclick="copierMailsConsultation()">Copier les emails</button><button class="btn btn-primaire" onclick="mailConsultation()">Écrire aux sélectionnés</button></div>
 </div></div>
 
+<!-- Modale chantier -->
+<div class="overlay" id="overlay-chantier"><div class="modale">
+  <div class="modale-haut"><h2 id="ch-titre">Nouveau chantier</h2><button class="ico-btn" onclick="fermer('overlay-chantier')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modale-corps">
+    <input type="hidden" id="ch-id" />
+    <label class="champ"><span>Nom du chantier *</span><input id="ch-nom" maxlength="200" placeholder="Ex : Chatou – rue Ribot" /></label>
+    <label class="champ"><span>Adresse</span><input id="ch-adresse" placeholder="N°, rue, code postal, ville" onblur="this.value=formaterAdresse(this.value)" /></label>
+    <div class="duo"><label class="champ"><span>Statut</span><select id="ch-statut"><option value="encours">En cours</option><option value="avenir">À venir</option><option value="termine">Terminé</option></select></label>
+      <label class="champ"><span>Nombre de logements</span><input id="ch-logements" inputmode="numeric" placeholder="Ex : 33" /></label></div>
+    <div class="duo"><label class="champ"><span>Conducteur de travaux</span><input id="ch-conduc" /></label>
+      <label class="champ"><span>Téléphone du conducteur</span><input id="ch-conduc-tel" inputmode="tel" /></label></div>
+    <div class="duo"><label class="champ"><span>Début</span><input id="ch-debut" placeholder="Ex : 01/2027" /></label>
+      <label class="champ"><span>Fin prévue</span><input id="ch-fin" placeholder="Ex : 12/2027" /></label></div>
+    <div class="champ"><span class="champ-lab">Lots sous-traités sur ce chantier</span><div class="ch-prevus" id="ch-prevus"></div>
+      <div class="mut" style="font-size:12px;margin-top:7px">Coche les lots prévus : ils s’affichent « à attribuer » tant qu’aucune entreprise n’est choisie. Un lot déjà attribué se retire depuis la fiche du chantier.</div></div>
+    <label class="champ"><span>Notes</span><textarea id="ch-notes" rows="3" placeholder="Accès, horaires, code portail…"></textarea></label>
+  </div>
+  <div class="modale-bas"><button class="btn" onclick="fermer('overlay-chantier')">Annuler</button><button class="btn btn-primaire" onclick="enregistrerChantier()">Enregistrer</button></div>
+</div></div>
+
+<!-- Modale sous-traitant d'un chantier -->
+<div class="overlay" id="overlay-affect"><div class="modale">
+  <div class="modale-haut"><h2 id="af-titre">Ajouter un sous-traitant</h2><button class="ico-btn" onclick="fermer('overlay-affect')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modale-corps">
+    <label class="champ"><span>Lot *</span><select id="af-lot" onchange="remplirAffectSst()"></select></label>
+    <label class="champ"><span>Entreprise</span><select id="af-sst"></select></label>
+    <div class="duo"><label class="champ"><span>Contact sur ce chantier (facultatif)</span><input id="af-contact" placeholder="Ex : chef d’équipe" /></label>
+      <label class="champ"><span>Son téléphone</span><input id="af-tel" inputmode="tel" /></label></div>
+    <div class="mut" style="font-size:12px;margin-top:-6px">Laissé vide, c’est le contact de la fiche entreprise qui s’affiche.</div>
+    <label class="champ"><span>Remarque</span><input id="af-rem" placeholder="Ex : bâtiment A seulement" /></label>
+  </div>
+  <div class="modale-bas"><button class="btn" onclick="fermer('overlay-affect')">Annuler</button><button class="btn btn-primaire" onclick="enregistrerAffect()">Enregistrer</button></div>
+</div></div>
+
+<!-- Modale évaluation depuis un chantier -->
+<div class="overlay" id="overlay-eval"><div class="modale">
+  <div class="modale-haut"><h2 id="ev-titre">Noter</h2><button class="ico-btn" onclick="fermer('overlay-eval')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modale-corps">
+    <div class="mut" id="ev-sous" style="font-size:13px"></div>
+    <div id="ev-crit"></div><div class="crit-moy" id="ev-moy"></div>
+    <div class="duo"><label class="champ"><span>Montant HT du marché</span><input id="ev-montant" inputmode="decimal" placeholder="Ex : 85 000" /></label>
+      <label class="champ"><span>Date / période</span><input id="ev-date" placeholder="Ex : 06/2027" /></label></div>
+    <label class="champ"><span>Commentaire</span><textarea id="ev-com" rows="2"></textarea></label>
+  </div>
+  <div class="modale-bas"><button class="btn" onclick="fermer('overlay-eval')">Annuler</button><button class="btn btn-primaire" onclick="enregistrerEval()">Enregistrer la note</button></div>
+</div></div>
+
+<!-- Modale installation -->
+<div class="overlay" id="overlay-installer"><div class="modale">
+  <div class="modale-haut"><h2>Installer l'application</h2><button class="ico-btn" aria-label="Fermer" onclick="fermer('overlay-installer')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modale-corps" id="installer-corps" style="font-size:15px;line-height:1.55"></div>
+  <div class="modale-bas"><button class="btn btn-primaire" onclick="fermer('overlay-installer')">Compris</button></div>
+</div></div>
+
+<!-- Modale verrouillage -->
+<div class="overlay" id="overlay-verrou"><div class="modale" style="max-width:420px;height:auto;margin:auto;border-radius:16px">
+  <div class="modale-corps" style="font-size:15px;line-height:1.5;padding-top:24px"><h2 style="font-size:18px" id="verrou-titre"></h2><div>L’application se déverrouillera avec la sécurité de ton téléphone. Ton mot de passe reste utilisable à tout moment.</div></div>
+  <div class="modale-bas"><button class="btn" onclick="refuserVerrou()">Plus tard</button><button class="btn btn-primaire" onclick="activerVerrou()">Activer</button></div>
+</div></div>
+
 <!-- Modale corbeille -->
 <div class="overlay" id="overlay-corbeille"><div class="modale">
   <div class="modale-haut"><h2>Corbeille</h2><button class="ico-btn" onclick="fermer('overlay-corbeille')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="modale-corps">
-    <div class="mut" style="font-size:12.5px;line-height:1.5">Les entreprises supprimées restent ici <b>30 jours</b>, puis sont effacées définitivement. Tu peux les restaurer à tout moment d'ici là.</div>
+    <div class="mut" style="font-size:12.5px;line-height:1.5">Les fiches supprimées restent ici <b>30 jours</b>, puis sont effacées définitivement. Tu peux les restaurer à tout moment d'ici là.</div>
     <div id="liste-corbeille"></div>
   </div>
   <div class="modale-bas"><button class="btn" id="btn-vider-corbeille" onclick="viderCorbeille()" style="color:#b91c1c;margin-right:auto">Vider la corbeille</button><button class="btn" onclick="fermer('overlay-corbeille')">Fermer</button></div>
@@ -906,7 +1075,7 @@ const LOTS_BE = [
    fournisseurs / soustraitants : saisis par le service Achats, visibles par tous.
    bureauxetudes : saisis par le service Études, visibles uniquement par Études + Achats (cf. règles Firebase). */
 const TYPES=['fournisseurs','soustraitants','prestataires','bureauxetudes'];
-const LIB_TYPE={fournisseurs:['Fournisseur','Fournisseurs'],soustraitants:['Sous-traitant','Sous-traitants'],prestataires:['Prestataire','Prestataires'],bureauxetudes:["Bureau d'études","Bureaux d'études"]};
+const LIB_TYPE={fournisseurs:['Fournisseur','Fournisseurs'],soustraitants:['Sous-traitant','Sous-traitants'],prestataires:['Prestataire','Prestataires'],bureauxetudes:["Bureau d'études","Bureaux d'études"],chantiers:['Chantier','Chantiers']};
 function libType(t,pluriel){ return (LIB_TYPE[t]||LIB_TYPE.fournisseurs)[pluriel?1:0]; }
 function estBE(t){ return t==='bureauxetudes'; }
 function aNotes(t){ return t==='soustraitants'||t==='bureauxetudes'||t==='prestataires'; }
@@ -916,7 +1085,7 @@ function estPresta(t){ return t==='prestataires'; }
 /* ===== FOURNISSEURS : ACHAT / LOCATION =====
    Champ "offre" sur la fiche fournisseur : 'achat' (défaut si absent), 'location' ou 'les2'.
    Un fournisseur 'les2' apparaît dans les deux sous-onglets. */
-const VERSION='v44'; // à incrémenter à chaque mise en ligne
+const VERSION='v45'; // à incrémenter à chaque mise en ligne
 let sousOngletF='achat';
 const LIB_OFFRE={achat:'Achat',location:'Location',les2:'Achat et location'};
 function offreDe(e){ return (e&&(e.offre==='location'||e.offre==='les2'))?e.offre:'achat'; }
@@ -946,15 +1115,18 @@ const MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','
 (function(){ const d=new Date(); document.getElementById('date-jour').textContent=`${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`; })();
 
 function seedLocal(liste){ const o={}; liste.forEach((l,i)=>o['seed'+i]=l); return o; }
-let auth=null, brancheFait=false;
+let auth=null, brancheFait=false, connexionManuelle=false, deverrouille=false;
 try {
   firebase.initializeApp(firebaseConfig); db=firebase.database(); auth=firebase.auth();
   auth.onAuthStateChanged(u=>{
     if(u){
       document.getElementById('login-overlay').style.display='none';
       document.getElementById('user-mail').textContent=u.email||'';
-      if(!brancheFait){ brancher(); brancheFait=true; }
+      if(connexionManuelle){ connexionManuelle=false; deverrouille=true; }
+      if(verrouActif()&&!deverrouille){ afficherVerrou(true); return; } // aucune donnée n'est chargée avant le déverrouillage
+      demarrer();
     } else {
+      deverrouille=false; document.getElementById('verrou').classList.remove('ouvert');
       debrancher();
       document.getElementById('login-overlay').style.display='flex';
     }
@@ -973,8 +1145,8 @@ function seConnecter(){
   const mail=document.getElementById('login-mail').value.trim(), pwd=document.getElementById('login-pwd').value, err=document.getElementById('login-err'); err.textContent='';
   if(!mail||!pwd){ err.textContent='Renseigne ton email et ton mot de passe.'; return; }
   if(!auth){ err.textContent='Service d\u2019authentification indisponible.'; return; }
-  accesRefuse=false;
-  auth.signInWithEmailAndPassword(mail,pwd).catch(e=>{
+  accesRefuse=false; connexionManuelle=true;
+  auth.signInWithEmailAndPassword(mail,pwd).catch(e=>{ connexionManuelle=false;
     const m={'auth/invalid-email':'Email invalide.','auth/user-not-found':'Compte introuvable.','auth/wrong-password':'Mot de passe incorrect.','auth/invalid-credential':'Identifiants incorrects.','auth/too-many-requests':'Trop de tentatives — réessaie plus tard.'};
     err.textContent=m[e.code]||('Erreur : '+e.message);
   });
@@ -984,13 +1156,15 @@ function seDeconnecter(){ if(auth) auth.signOut(); }
 let accesRefuse=false;
 function refusAcces(err){ console.warn('Accès refusé',err); if(accesRefuse) return; accesRefuse=true; debrancher(); if(auth) auth.signOut();
   setTimeout(()=>{ document.getElementById('login-err').textContent='Ce compte n\u2019est pas autorisé à accéder à la base. Contacte l\u2019administrateur.'; },50); }
-function debrancher(){ if(!db) return; ['lots','fournisseurs','soustraitants','prestataires','bureauxetudes','achats/relation'].forEach(k=>db.ref(k).off()); document.getElementById('sb-be').style.display='none'; brancheFait=false; relations={};
+function debrancher(){ if(!db) return; ['lots','fournisseurs','soustraitants','prestataires','bureauxetudes','chantiers','achats/relation'].forEach(k=>db.ref(k).off()); document.getElementById('sb-be').style.display='none'; brancheFait=false; relations={};
   entreprises={fournisseurs:{},soustraitants:{},prestataires:{},bureauxetudes:{}}; corbeille={fournisseurs:{},soustraitants:{},prestataires:{},bureauxetudes:{}}; lots={fournisseurs:{},soustraitants:{},prestataires:{},bureauxetudes:{}}; try{ rendre(); majKpis(); }catch(e){} }
 function brancher(){
   relations={}; majVisibiliteAchats();
   document.getElementById('sb-be').style.display=accesBE()?'':'none';
   if(accesBE()) db.ref('bureauxetudes').on('value',s=>{ repartirCorbeille('bureauxetudes',s.val()); majKpis(); rendre(); },err=>console.warn('bureauxetudes',err));
   if(estAchats()) db.ref('achats/relation').on('value',s=>{ relations=s.val()||{}; rendre(); },err=>console.warn('achats/relation',err));
+  // Chantiers : erreur de lecture = simple avertissement (règles pas encore publiées)
+  db.ref('chantiers').on('value',s=>{ repartirCorbeille('chantiers',s.val()); majKpis(); rendre(); },err=>{ console.warn('chantiers',err); toast('Chantiers : accès refusé par Firebase — publie les nouvelles règles.'); });
   db.ref('lots').on('value',s=>{
     lots=s.val()||{}; lots.fournisseurs=lots.fournisseurs||{}; lots.soustraitants=lots.soustraitants||{}; lots.prestataires=lots.prestataires||{}; lots.bureauxetudes=lots.bureauxetudes||{};
     if(!Object.keys(lots.fournisseurs).length) semer('fournisseurs',LOTS_FOURNISSEURS);
@@ -1021,17 +1195,22 @@ function majKpis(){
   document.getElementById('kpi-p').textContent=np;
   document.getElementById('kpi-t').textContent=nf+ns+np+nb;
   document.getElementById('badge-fournisseurs').textContent=nf; document.getElementById('badge-soustraitants').textContent=ns; document.getElementById('badge-prestataires').textContent=np;
+  document.getElementById('badge-chantiers').textContent=listeChantiers().filter(c=>statutCh(c)==='encours').length;
   document.getElementById('badge-bureauxetudes').textContent=Object.keys(entreprises.bureauxetudes).length;
 }
 
 /* ===== NAV / VUE ===== */
 function changerOnglet(t){
   if(estBE(t)&&!accesBE()) t='dashboard';
-  ongletActif=t;
+  ongletActif=t; chantierOuvert=null; document.body.dataset.onglet=t;
+  document.querySelector('.hero').classList.toggle('masque',t==='chantiers');
   document.querySelectorAll('.sb-item[data-tab]').forEach(o=>o.classList.toggle('actif',o.dataset.tab===t));
   const dash=(t==='dashboard'), f=(t==='fournisseurs');
   document.getElementById('tb-dash').style.display='none';
-  document.querySelector('.toolbar').style.display=dash?'none':'';
+  document.querySelector('.toolbar').style.display=(dash||t==='chantiers')?'none':'';
+  document.getElementById('toolbar-ch').style.display=(t==='chantiers')?'':'none';
+  if(t==='chantiers'){ document.getElementById('titre-section').textContent='Chantiers';
+    document.getElementById('soustitre-section').textContent='Qui intervient sur quel chantier, lot par lot'; majVisibiliteAchats(); rendre(); return; }
   if(dash){ document.getElementById('titre-section').textContent='Tableau de bord';
     document.getElementById('soustitre-section').textContent="Vue d'ensemble Achats & Commercial"; rendre(); return; }
   const be=estBE(t), pr=estPresta(t);
@@ -1043,7 +1222,7 @@ function changerOnglet(t){
   document.getElementById('tb-titre').textContent=be?"Répartition des bureaux d'études par corps d'état":(pr?'Répartition des prestataires par prestation':(f?'Répartition des fournisseurs par lot':'Répartition des sous-traitants par lot'));
   remplirFiltreLot(); document.getElementById('filtre-lot').value='tous';
   // Vue par défaut à l'ouverture de l'onglet : Tableau (fournisseurs et sous-traitants)
-  changerVue('tableau');
+  changerVue(estTablette()?'cartes':'tableau'); // tablette : cartes, le tableau dépasse de l'écran
 }
 function changerVue(v){ vueActive=v; document.querySelectorAll('.vue-toggle button').forEach(b=>b.classList.toggle('actif',b.dataset.vue===v)); rendre(); }
 
@@ -1215,6 +1394,7 @@ function telValide(v){ if(!v) return true; const d=v.replace(/[\s.\-()]/g,''); r
 function exporterBase(){
   const data={ exporteLe:new Date().toISOString(), exportePar:utilisateurCourant(), lots, fournisseurs:Object.assign({},entreprises.fournisseurs,corbeille.fournisseurs), soustraitants:Object.assign({},entreprises.soustraitants,corbeille.soustraitants) };
   data.prestataires=Object.assign({},entreprises.prestataires,corbeille.prestataires);
+  data.chantiers=Object.assign({},entreprises.chantiers,corbeille.chantiers);
   if(accesBE()) data.bureauxetudes=Object.assign({},entreprises.bureauxetudes,corbeille.bureauxetudes);
   const nb=Object.keys(data.fournisseurs||{}).length+Object.keys(data.soustraitants||{}).length+Object.keys(data.prestataires||{}).length+Object.keys(data.bureauxetudes||{}).length;
   if(!nb&&!confirm('La base semble vide. Exporter quand même ?')) return;
@@ -1319,6 +1499,7 @@ function toggleFiltreFavori(){ filtreFavori=!filtreFavori; document.getElementBy
 function rendre(){
   majCompteursRel(); majSousOnglets();
   if(ongletActif==='dashboard'){ rendreDashboard(); return; }
+  if(ongletActif==='chantiers'){ rendreChantiers(); return; }
   majDashboard();
   const liste=listeFiltree();
   if(vueActive==='tableau'&&!estMobile()) return rendreTableau(liste);
@@ -1360,6 +1541,7 @@ function rendreDashboard(){
       <div style="margin-top:12px;font-size:13px;color:var(--gris)">Total : <strong style="color:var(--ink)">${total}</strong> contacts</div></div>
     <div class="panneau"><div class="panneau-titre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Derniers ajouts</div>
       ${derniers.length?derniers.map(rowEnt).join(''):'<div class="d-vide">Aucun contact enregistré.</div>'}</div>
+    ${panneauChantiers()}
     <div class="panneau"><div class="panneau-titre">${ico}Top sous-traitants</div>
       ${tops.length?tops.map(rowEnt).join(''):'<div class="d-vide">Aucun sous-traitant noté pour l\'instant.</div>'}</div>
     ${be?`<div class="panneau"><div class="panneau-titre">${ico}Top bureaux d’études</div>
@@ -1375,6 +1557,8 @@ function rendreDashboard(){
 }
 function ajouterPourLot(type,lotId){ changerOnglet(type); ouvrirFiche(); document.getElementById('f-lot').value=lotId; cocherLotsForm([lotId]); }
 
+function boutonsContact(e,cls){ const t=String(e.tel||'').replace(/[^\d+]/g,''); if(!t&&!e.email) return '';
+  return `<div class="${cls}">${t?`<a class="appel" href="tel:${esc(t)}">Appeler</a>`:''}${e.email?`<a href="mailto:${esc(e.email)}">Mail</a>`:''}</div>`; }
 function carte(e){
   const st=ongletActif==='soustraitants', nt=aNotes(ongletActif), cls=estBE(ongletActif)?'b':(estPresta(ongletActif)?'p':(st?'s':'f')), label=libType(ongletActif), a=avatar(e.raisonSociale);
   return `<div class="carte cliquable${estEvite(e)?' evite':''}" id="carte-${e.id}" onclick="clicFiche(event,'${e.id}')" title="Voir la fiche"${peutDeplacer(ongletActif)?` draggable="true" ondragstart="debutGlisser(event,'${e.id}')" ondragend="finGlisser()"`:''}><div class="carte-haut">
@@ -1396,6 +1580,7 @@ function carte(e){
       ${ongletActif==='fournisseurs'&&(infosLoc(e).materiel||texteLivraison(e)||infosLoc(e).delai)?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>${esc([infosLoc(e).materiel?'Loue : '+infosLoc(e).materiel:'',texteLivraison(e)?'Livraison chantier : '+texteLivraison(e).toLowerCase():'',infosLoc(e).delai?'Délai : '+infosLoc(e).delai:''].filter(Boolean).join(' · '))}</span></div>`:''}
       ${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}
     </div>
+    ${boutonsContact(e,'carte-act')}
     ${st?`<div class="carte-ao">${estAchats()?`<div style="margin-bottom:9px">${pastilleRel(e)}</div>`:''}${caseAO(e,true)}<div style="height:7px"></div>${caseLuxe(e,true)}</div>`:''}</div>`;
 }
 
@@ -1507,7 +1692,7 @@ function enregistrerFiche(){
     tel:document.getElementById('f-c2-tel').value.trim(), email:document.getElementById('f-c2-email').value.trim() };
   fiche.contact2=(c2.nom||c2.role||c2.tel||c2.email)?c2:null;
   if(aNotes(typeCible)){
-    const obj={}; interventionsForm.forEach(i=>{ const k=i.id||('iv'+Math.random().toString(36).slice(2,9)); obj[k]={chantier:i.chantier||'',date:i.date||'',commentaire:i.commentaire||'',note:Number(i.note)||0}; if(i.criteres&&Object.keys(i.criteres).length) obj[k].criteres=i.criteres; if(Number(i.montant)>0) obj[k].montant=Number(i.montant); if(i.lotId) obj[k].lotId=i.lotId; });
+    const obj={}; interventionsForm.forEach(i=>{ const k=i.id||('iv'+Math.random().toString(36).slice(2,9)); obj[k]={chantier:i.chantier||'',date:i.date||'',commentaire:i.commentaire||'',note:Number(i.note)||0}; if(i.criteres&&Object.keys(i.criteres).length) obj[k].criteres=i.criteres; if(Number(i.montant)>0) obj[k].montant=Number(i.montant); if(i.lotId) obj[k].lotId=i.lotId; if(i.chantierId) obj[k].chantierId=i.chantierId; });
     fiche.interventions=obj;
     fiche.qualites=typeCible==='soustraitants'?lireQualitesForm():null;
     const ns=interventionsForm.map(i=>Number(i.note)||0).filter(n=>n>0);
@@ -1515,10 +1700,11 @@ function enregistrerFiche(){
   } else { fiche.interventions=null; fiche.note=0; fiche.qualites=null; }
   fiche.statut=statut||null; fiche.motifEvite=statut?motif:null;
   Object.assign(fiche,horodatage());
-  if(id){ if(typeCible!==ongletActif){ const ancien=entreprises[ongletActif][id]||{}; db.ref(ongletActif+'/'+id).remove(); db.ref(typeCible).push(Object.assign({},ancien,fiche,{consultAO:typeCible==='soustraitants'?(ancien.consultAO||null):null,chantiersLuxe:typeCible==='soustraitants'?(ancien.chantiersLuxe||null):null})); }
+  if(id){ if(typeCible!==ongletActif){ const ancien=entreprises[ongletActif][id]||{}; // même identifiant : les chantiers et le statut « nouveau » restent rattachés à la fiche
+      db.ref().update({[ongletActif+'/'+id]:null,[typeCible+'/'+id]:Object.assign({},ancien,fiche,{consultAO:typeCible==='soustraitants'?(ancien.consultAO||null):null,chantiersLuxe:typeCible==='soustraitants'?(ancien.chantiersLuxe||null):null})}).catch(err=>{ console.warn(err); alert('Changement de type refusé par la base : '+err.message); }); }
     else db.ref(ongletActif+'/'+id).update(fiche); }
   else { fiche.creePar=fiche.modifiePar; fiche.creeLe=fiche.modifieLe; const ref=db.ref(typeCible).push(fiche); if(typeCible==='soustraitants') majRelationApresEnreg(ref.key); }
-  if(id&&typeCible==='soustraitants'&&typeCible===ongletActif) majRelationApresEnreg(id);
+  if(id&&typeCible==='soustraitants') majRelationApresEnreg(id);
   // La fiche enregistrée reste visible : on bascule sur son sous-onglet si besoin
   if(typeCible==='fournisseurs'&&ongletActif==='fournisseurs'&&!dansSousOnglet(fiche)){ sousOngletF=offreDe(fiche)==='location'?'location':'achat'; rendre(); }
   fermer('overlay-fiche');
@@ -1542,11 +1728,11 @@ function deplacerFiche(src,id,dst,silencieux){ const e=entreprises[src]&&entrepr
   if(!aNotes(dst)){ /* les chantiers sont gardés en base mais ne s'affichent pas chez les fournisseurs */ }
   if(dst==='bureauxetudes'||dst==='prestataires') fiche.typeIntervention=null;
   const m={}; m[src+'/'+id]=null; m[dst+'/'+id]=fiche;
-  if(src==='soustraitants'&&estAchats()&&relations[id]) m['achats/relation/'+id]=null;
+  // achats/relation/{id} est conservé : si la fiche revient en sous-traitant, elle retrouve son statut « nouveau »
   db.ref().update(m).then(()=>{
     const perdus=lotsIds(avant).length-lots.length;
     toast(`« ${e.raisonSociale} » déplacé vers ${libType(dst,true)}${lots.length?'':' — sans lot'}${perdus>0&&lots.length?' ('+perdus+' lot'+(perdus>1?'s':'')+' à revoir)':''}`,'Annuler',()=>{
-      const r={}; r[dst+'/'+id]=null; r[src+'/'+id]=avant; if(m['achats/relation/'+id]===null) r['achats/relation/'+id]='nouveau';
+      const r={}; r[dst+'/'+id]=null; r[src+'/'+id]=avant;
       db.ref().update(r).then(()=>toast('Déplacement annulé')).catch(err=>{ console.warn(err); alert('Annulation impossible : '+err.message); }); });
     if(!lots.length||perdus>0) setTimeout(()=>{ if(confirm(`« ${e.raisonSociale} » est maintenant dans ${libType(dst,true)}.\n\n${lots.length?'Certains lots n’existent pas dans cet onglet.':'Aucun de ses lots n’existe dans cet onglet.'} Ouvrir sa fiche pour choisir ${lots.length?'les lots manquants':'son lot'} ?`)){ changerOnglet(dst); setTimeout(()=>ouvrirFiche({id}),150); } },300);
   }).catch(err=>{ console.warn(err); alert('Déplacement refusé par la base : '+err.message+'\nVérifie que les règles Firebase sont à jour.'); });
@@ -1576,7 +1762,8 @@ function repartirCorbeille(type,val){ const actifs={}, corb={}; Object.entries(v
   if(document.getElementById('overlay-corbeille').classList.contains('ouvert')) rendreCorbeille(); }
 function joursRestants(e){ const t=Date.parse(e.supprimeLe||''); if(isNaN(t)) return CORBEILLE_JOURS; return Math.ceil(CORBEILLE_JOURS-(Date.now()-t)/86400000); }
 function purgerCorbeille(type){ if(!db) return; Object.entries(corbeille[type]).forEach(([id,e])=>{ if(joursRestants(e)<=0&&!_purgeFaite.has(id)){ _purgeFaite.add(id); db.ref(type+'/'+id).remove(); } }); }
-function typesModifiables(){ return TYPES.filter(t=>peutModifier(t)); }
+function nomDe(e){ return (e&&(e.raisonSociale||e.nom))||'Sans nom'; }
+function typesModifiables(){ return [...TYPES,'chantiers'].filter(t=>peutModifier(t)); }
 function nbCorbeille(){ return typesModifiables().reduce((n,t)=>n+Object.keys(corbeille[t]||{}).length,0); }
 function majBadgeCorbeille(){ const b=document.getElementById('badge-corbeille'), n=nbCorbeille(); if(!b) return; b.textContent=n; b.style.display=n?'':'none'; }
 function supprimer(id){ const type=ongletActif, e=entreprises[type]&&entreprises[type][id]; if(!e) return;
@@ -1586,22 +1773,22 @@ function supprimer(id){ const type=ongletActif, e=entreprises[type]&&entreprises
   toast(`« ${e.raisonSociale} » mise à la corbeille`,'Annuler',()=>restaurer(type,id)); }
 function restaurer(type,id){ if(!db) return; const e=corbeille[type]&&corbeille[type][id];
   db.ref(type+'/'+id).update(Object.assign({supprime:null, supprimeLe:null, supprimePar:null},horodatage()));
-  toast(`« ${e?e.raisonSociale:'Entreprise'} » restaurée`); }
+  toast(`« ${nomDe(e)} » : fiche restaurée`); }
 function supprimerDefinitivement(type,id){ const e=corbeille[type]&&corbeille[type][id]; if(!e||!db) return;
-  if(!confirm(`Supprimer DÉFINITIVEMENT « ${e.raisonSociale} » ?\n\nCette action est irréversible.`)) return;
+  if(!confirm(`Supprimer DÉFINITIVEMENT « ${nomDe(e)} » ?\n\nCette action est irréversible.`)) return;
   db.ref(type+'/'+id).remove(); }
 function viderCorbeille(){ const n=nbCorbeille(); if(!n||!db) return;
-  if(!confirm(`Supprimer DÉFINITIVEMENT les ${n} entreprise${n>1?'s':''} de la corbeille ?\n\nCette action est irréversible.`)) return;
-  typesModifiables().forEach(t=>{ const m={}; Object.keys(corbeille[t]).forEach(id=>m[id]=null); if(Object.keys(m).length) db.ref(t).update(m); }); }
+  if(!confirm(`Supprimer DÉFINITIVEMENT les ${n} fiche${n>1?'s':''} de la corbeille ?\n\nCette action est irréversible.`)) return;
+  typesModifiables().forEach(t=>{ const m={}; Object.keys(corbeille[t]||{}).forEach(id=>m[id]=null); if(Object.keys(m).length) db.ref(t).update(m); }); }
 function ouvrirCorbeille(){ rendreCorbeille(); document.getElementById('overlay-corbeille').classList.add('ouvert'); }
 function rendreCorbeille(){
-  const liste=[]; typesModifiables().forEach(t=>Object.entries(corbeille[t]).forEach(([id,e])=>liste.push({id,type:t,...e})));
+  const liste=[]; typesModifiables().forEach(t=>Object.entries(corbeille[t]||{}).forEach(([id,e])=>liste.push({id,type:t,...e})));
   liste.sort((a,b)=>String(b.supprimeLe||'').localeCompare(String(a.supprimeLe||'')));
   document.getElementById('btn-vider-corbeille').style.display=liste.length?'':'none';
-  document.getElementById('liste-corbeille').innerHTML=liste.length?liste.map(e=>{ const a=avatar(e.raisonSociale), j=Math.max(0,joursRestants(e));
+  document.getElementById('liste-corbeille').innerHTML=liste.length?liste.map(e=>{ const a=avatar(nomDe(e)), j=Math.max(0,joursRestants(e));
     return `<div class="ligne-corb"><div class="av" style="background:${a.coul}">${esc(a.init)}</div><div style="min-width:0">
-      <div class="nom">${esc(e.raisonSociale)}</div>
-      <div class="meta">${libType(e.type)} · supprimée le ${esc(dateFr(e.supprimeLe))}${e.supprimePar?' par '+esc(e.supprimePar):''}</div>
+      <div class="nom">${esc(nomDe(e))}</div>
+      <div class="meta">${libType(e.type)} · fiche supprimée le ${esc(dateFr(e.supprimeLe))}${e.supprimePar?' par '+esc(e.supprimePar):''}</div>
       <div class="reste${j<=5?' urgent':''}">Effacement définitif dans ${j} jour${j>1?'s':''}</div></div>
       <div class="btns"><button class="btn btn-primaire" onclick="restaurer('${e.type}','${e.id}')">Restaurer</button><button class="btn" title="Supprimer définitivement" onclick="supprimerDefinitivement('${e.type}','${e.id}')">Effacer</button></div></div>`; }).join('')
     :'<div class="corb-vide">🗑️ La corbeille est vide.</div>'; }
@@ -1638,7 +1825,7 @@ function majMsLots(){ const type=document.getElementById('f-type').value, ids=lo
 function retirerLotForm(id){ cocherLotsForm(lotsCochesForm().filter(x=>x!==id)); }
 document.addEventListener('click',e=>{ if(!e.target.isConnected) return; const m=document.getElementById('ms-lots'); if(m&&m.classList.contains('ouvert')&&!e.target.closest('#ms-lots')) basculerMsLots(false); });
 function ouvrirLots(){
-  if(ongletActif==='dashboard'){ alert('Ouvre d\u2019abord l\u2019onglet concerné (Fournisseurs, Sous-traitants ou Bureaux d\u2019études) pour gérer ses lots.'); return; }
+  if(ongletActif==='dashboard'||ongletActif==='chantiers'){ alert('Ouvre d\u2019abord l\u2019onglet concerné (Fournisseurs, Sous-traitants ou Bureaux d\u2019études) pour gérer ses lots.'); return; }
   document.getElementById('lots-modal-titre').textContent=(estBE(ongletActif)?'Gérer les corps d\u2019état — ':'Gérer les lots — ')+libType(ongletActif,true);
   rendreListeLots();
   document.getElementById('overlay-lots').classList.add('ouvert');
@@ -1675,9 +1862,175 @@ function renommerLot(id){ const l=lots[ongletActif][id]; if(!l) return; const li
 function supprimerLot(id){ if(!confirm('Supprimer ce lot ? Les entreprises rattachées resteront sans lot.')) return;
   db.ref('lots/'+ongletActif+'/'+id).remove(); Object.entries(entreprises[ongletActif]).forEach(([k,e])=>{ const ids=lotsIds(e); if(ids.includes(id)){ const reste=ids.filter(x=>x!==id); db.ref(ongletActif+'/'+k).update({lotId:reste[0]||'', lotIds:reste.length?reste:null}); } }); setTimeout(rendreListeLots,200); }
 
+/* ===== CHANTIERS =====
+   chantiers/{id} = { nom, adresse, statut:'encours'|'avenir'|'termine', conducteur:{nom,tel}, logements, debut, fin, notes,
+                      affectations:{ k:{ lotId, lotNom, sstId, sstNom, contactNom, contactTel, remarque, ivId } } }
+   Une affectation sans sstId = lot encore à attribuer. La fiche ne recopie pas l'entreprise : elle pointe vers elle (sstId).
+   ivId = évaluation enregistrée dans l'historique de l'entreprise (interventions/{ivId}).
+   Modifiable par le service Achats uniquement (cf. règles Firebase), visible par tous. */
+const LIB_STATUT_CH={encours:'En cours',avenir:'À venir',termine:'Terminé'}, ORDRE_CH=['encours','avenir','termine'];
+let chantierOuvert=null, evalCible=null, evalCrit={}, affectCle=null;
+function chantiers(){ return entreprises.chantiers||{}; }
+function statutCh(c){ return LIB_STATUT_CH[c&&c.statut]?c.statut:'encours'; }
+function chipCh(c){ return `<span class="ch-chip ${statutCh(c)}">${LIB_STATUT_CH[statutCh(c)]}</span>`; }
+function listeChantiers(){ return Object.entries(chantiers()).map(([id,c])=>({id,...c})).sort((a,b)=>ORDRE_CH.indexOf(statutCh(a))-ORDRE_CH.indexOf(statutCh(b))||String(a.nom||'').localeCompare(String(b.nom||''),'fr',{sensitivity:'base',numeric:true})); }
+function entParId(id){ if(!id) return null; for(const t of ['soustraitants',...TYPES]){ const e=(entreprises[t]||{})[id]; if(e) return {id,type:t,...e}; } return null; }
+function lotCh(a){ const l=lotDe('soustraitants',a.lotId); return l?l.libelle:(a.lotNom||'Lot supprimé'); }
+function affects(c){ return Object.entries((c&&c.affectations)||{}).map(([k,a])=>({k,...a})).sort((a,b)=>lotCh(a).localeCompare(lotCh(b),'fr',{sensitivity:'base',numeric:true})||String(a.sstNom||'').localeCompare(String(b.sstNom||''),'fr')); }
+function nomAffect(a){ const e=entParId(a.sstId); return e?e.raisonSociale:(a.sstNom||'Entreprise'); }
+function texteCh(c){ const cd=c.conducteur||{}; return norm([c.nom,c.adresse,cd.nom,...affects(c).flatMap(a=>[lotCh(a),a.sstId?nomAffect(a):''])].filter(Boolean).join(' ')); }
+function evalAffect(a){ const e=entParId(a.sstId); return e&&a.ivId&&e.interventions&&e.interventions[a.ivId]||null; }
+function avancement(c){ const l=affects(c), lots=new Set(l.map(a=>a.lotId)), ok=new Set(l.filter(a=>a.sstId).map(a=>a.lotId)); return {total:lots.size,ok:ok.size}; }
+function lienTel(t){ return String(t||'').replace(/[^\d+]/g,''); }
+function lienCarte(adr){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(adr); }
+function chEditable(){ if(!peutModifier('chantiers')){ refusLecture('chantiers'); return false; } if(!db){ alert('Firebase non connecté.'); return false; } return true; }
+function erreurCh(err){ console.warn(err); alert('Enregistrement refusé par la base : '+err.message+'\nVérifie que les nouvelles règles Firebase (chantiers) sont publiées.'); }
+
+function ouvrirChantier(id){ document.getElementById('dropdown-globale').classList.remove('ouvert'); document.getElementById('recherche-globale').value='';
+  if(ongletActif!=='chantiers') changerOnglet('chantiers'); chantierOuvert=id; rendre(); window.scrollTo(0,0); }
+function fermerChantier(){ chantierOuvert=null; rendre(); }
+
+function rendreChantiers(){
+  const zone=document.getElementById('contenu'), c=chantierOuvert&&chantiers()[chantierOuvert];
+  if(chantierOuvert&&!c) chantierOuvert=null;
+  document.getElementById('toolbar-ch').style.display=c?'none':'';
+  if(c){ zone.innerHTML=ficheChantierHTML({id:chantierOuvert,...c}); return; }
+  const q=norm(document.getElementById('ch-recherche').value).trim(), f=document.getElementById('ch-filtre').value, tous=listeChantiers();
+  const liste=tous.filter(x=>(f==='tous'||(f==='actifs'?statutCh(x)!=='termine':statutCh(x)===f))&&(!q||q.split(/\s+/).every(m=>texteCh(x).includes(m))));
+  if(!liste.length){ zone.innerHTML=`<div class="ch-lots"><div class="ch-vide">${tous.length?'Aucun chantier ne correspond à cette recherche.':(peutModifier('chantiers')?'Aucun chantier pour l’instant.<br>Ajoute le premier avec le bouton « Ajouter un chantier ».':'Aucun chantier enregistré pour l’instant.')}</div></div>`; return; }
+  zone.innerHTML=ORDRE_CH.map(s=>{ const g=liste.filter(x=>statutCh(x)===s); if(!g.length) return '';
+    return `<div class="lot-groupe"><div class="lot-titre"><span class="lot-nom">${s==='termine'?'Terminés':LIB_STATUT_CH[s]}</span><span class="lot-compte">${g.length}</span></div><div class="grille">${g.map(carteChantier).join('')}</div></div>`; }).join(''); }
+function carteChantier(c){ const av=avancement(c), cd=c.conducteur||{};
+  return `<div class="carte cliquable ch-carte" onclick="if(!event.target.closest('a'))ouvrirChantier('${c.id}')">
+    <div class="ch-haut"><h3>${esc(c.nom)}</h3>${chipCh(c)}</div>
+    <div class="infos">${c.adresse?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${esc(c.adresse)}</div>`:''}
+      ${cd.nom?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>${esc(cd.nom)}</div>`:''}</div>
+    <div class="ch-avance">${av.total?`${av.ok} lot${av.ok>1?'s':''} attribué${av.ok>1?'s':''} sur ${av.total}<div class="ch-piste${av.ok===av.total?' complet':''}"><div style="width:${av.ok/av.total*100}%"></div></div>`:'Aucun lot renseigné'}</div></div>`; }
+
+function ficheChantierHTML(c){
+  const m=peutModifier('chantiers'), l=affects(c), cd=c.conducteur||{}, av=avancement(c), fini=statutCh(c)==='termine';
+  const aNoter=l.filter(a=>entParId(a.sstId)&&aNotes(entParId(a.sstId).type)&&!evalAffect(a)).length;
+  const info=(lab,v)=>v?`<div><div class="l">${lab}</div><div class="v">${v}</div></div>`:'';
+  return `<div class="ch-barre"><button class="btn" onclick="fermerChantier()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Tous les chantiers</button>
+      <button class="btn" style="margin-left:auto" onclick="imprimerChantier('${c.id}')">Imprimer la liste</button>${m?`<button class="btn" onclick="editerChantier('${c.id}')">Modifier</button><button class="btn" style="color:#b91c1c" onclick="supprimerChantier('${c.id}')">Supprimer</button>`:''}</div>
+    <div class="ch-tete"><div class="ch-haut"><h2>${esc(c.nom)}</h2>${chipCh(c)}</div>
+      <div class="ch-infos">${info('Adresse',c.adresse?`${esc(c.adresse)}<br><a href="${lienCarte(c.adresse)}" target="_blank" rel="noopener">Voir sur la carte</a>`:'')}
+        ${info('Conducteur de travaux',cd.nom||cd.tel?`${esc(cd.nom||'')}${cd.tel?`${cd.nom?'<br>':''}<a href="tel:${esc(lienTel(cd.tel))}">${esc(cd.tel)}</a>`:''}`:'')}
+        ${info('Dates',[c.debut?'Début '+esc(c.debut):'',c.fin?'Fin '+esc(c.fin):''].filter(Boolean).join('<br>'))}${info('Logements',esc(c.logements||''))}</div>
+      ${c.notes?`<div class="ch-notes">${esc(c.notes)}</div>`:''}</div>
+    ${fini&&aNoter&&m?`<div class="ch-bandeau">Chantier terminé : ${aNoter>1?`${aNoter} entreprises restent à noter`:'1 entreprise reste à noter'}. La note s’ajoute directement à leur historique.</div>`:''}
+    <div class="ch-section">Sous-traitants${av.total?` <span class="lot-compte">${av.ok} lot${av.ok>1?'s':''} attribué${av.ok>1?'s':''} sur ${av.total}</span>`:''}${m?`<button class="btn btn-primaire" onclick="editerAffect('${c.id}')">Ajouter</button>`:''}</div>
+    <div class="ch-lots">${l.length?l.map(a=>ligneAffect(c,a,m)).join(''):`<div class="ch-vide">Aucun lot renseigné sur ce chantier.${m?'<br>Coche les lots prévus avec « Modifier », ou ajoute directement un sous-traitant.':''}</div>`}</div>`; }
+function ligneAffect(c,a,m){
+  const crayon='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>', croix='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  const retirer=m?`<button class="ico-btn suppr" title="Retirer du chantier" aria-label="Retirer du chantier" onclick="retirerAffect('${c.id}','${a.k}')">${croix}</button>`:'';
+  if(!a.sstId) return `<div class="ch-lot vacant"><div class="lot">${esc(lotCh(a))}</div><div><div class="rien">À attribuer</div>${a.remarque?`<div class="meta">${esc(a.remarque)}</div>`:''}</div><div class="ch-act">${m?`<button class="btn" onclick="editerAffect('${c.id}','${a.k}')">Choisir l’entreprise</button>`:''}${retirer}</div></div>`;
+  const e=entParId(a.sstId), iv=evalAffect(a), tel=a.contactTel||(a.contactNom?'':(e&&e.tel))||'', nom=a.contactNom||(e&&e.contact)||'', telSoc=a.contactNom&&!a.contactTel&&e&&e.tel;
+  return `<div class="ch-lot"><div class="lot">${esc(lotCh(a))}</div>
+    <div>${e?`<button class="ent" title="Voir la fiche" onclick="ouvrirConsultation('${e.id}','${e.type}')">${esc(e.raisonSociale)}</button> ${badgeStatut(e)}`:`<span class="ent" style="cursor:default">${esc(a.sstNom||'Entreprise')}</span> <span class="mut" style="font-size:12px">(fiche supprimée)</span>`}
+      <div class="meta">${[esc(nom),tel||telSoc?`<span class="nb">${esc(tel||'Société : '+e.tel)}</span>`:'',esc(a.remarque||'')].filter(Boolean).join(' · ')||'Pas de contact renseigné'}</div>
+      ${iv?`<div class="meta">${etoiles(Math.round(iv.note))} ${iv.note?String(iv.note).replace('.',',')+'/5 sur ce chantier':''}</div>`:''}</div>
+    <div class="ch-act">${tel||telSoc?`<a class="btn appel" href="tel:${esc(lienTel(tel||telSoc))}">Appeler</a>`:''}${e&&e.email?`<a class="btn" href="mailto:${esc(e.email)}?subject=${encodeURIComponent('Chantier '+c.nom+' – '+lotCh(a))}">Mail</a>`:''}
+      ${m?`${e&&aNotes(e.type)&&statutCh(c)!=='avenir'?`<button class="btn" onclick="noterAffect('${c.id}','${a.k}')">${iv?'Revoir la note':'Noter'}</button>`:''}<button class="ico-btn" title="Modifier" aria-label="Modifier" onclick="editerAffect('${c.id}','${a.k}')">${crayon}</button>${retirer}`:''}</div></div>`; }
+
+/* --- Création / modification --- */
+function editerChantier(id){ if(!chEditable()) return; const c=id?chantiers()[id]:{}; if(!c) return; const cd=c.conducteur||{}, v=(k,x)=>document.getElementById(k).value=x||'';
+  document.getElementById('ch-titre').textContent=id?'Modifier le chantier':'Nouveau chantier';
+  v('ch-id',id); v('ch-nom',c.nom); v('ch-adresse',c.adresse); v('ch-statut',statutCh(c)); v('ch-logements',c.logements); v('ch-conduc',cd.nom); v('ch-conduc-tel',cd.tel); v('ch-debut',c.debut); v('ch-fin',c.fin); v('ch-notes',c.notes);
+  const l=affects(c), pris=new Set(l.filter(a=>a.sstId).map(a=>a.lotId)), prevus=new Set(l.map(a=>a.lotId));
+  document.getElementById('ch-prevus').innerHTML=lotsTries('soustraitants').map(x=>`<label${pris.has(x.id)?' title="Déjà attribué"':''}><input type="checkbox" value="${x.id}"${prevus.has(x.id)?' checked':''}${pris.has(x.id)?' disabled':''} />${esc(x.libelle)}</label>`).join('');
+  document.getElementById('overlay-chantier').classList.add('ouvert'); if(!id) document.getElementById('ch-nom').focus(); }
+function enregistrerChantier(){ if(!chEditable()) return; const g=k=>document.getElementById(k).value.trim(), id=g('ch-id'), nom=g('ch-nom');
+  if(!nom){ alert('Le nom du chantier est obligatoire.'); document.getElementById('ch-nom').focus(); return; }
+  if(!telValide(g('ch-conduc-tel'))&&!confirm(`Numéro inhabituel : ${g('ch-conduc-tel')}\nEnregistrer quand même ?`)) return;
+  const double=listeChantiers().find(c=>c.id!==id&&normNom(c.nom)===normNom(nom)); if(double&&!confirm(`Le chantier « ${double.nom} » existe déjà.\nEnregistrer quand même ?`)) return;
+  const cle=id||db.ref('chantiers').push().key, avant=id?(chantiers()[id]||{}):{}, b='chantiers/'+cle+'/', m={}, h=horodatage();
+  const f={ nom, adresse:formaterAdresse(g('ch-adresse'))||null, statut:g('ch-statut'), logements:g('ch-logements')||null, conducteur:(g('ch-conduc')||g('ch-conduc-tel'))?{nom:g('ch-conduc')||null,tel:g('ch-conduc-tel')||null}:null, debut:g('ch-debut')||null, fin:g('ch-fin')||null, notes:g('ch-notes')||null, ...h };
+  if(!id){ f.creePar=h.modifiePar; f.creeLe=h.modifieLe; }
+  Object.entries(f).forEach(([k,v])=>m[b+k]=v);
+  const l=affects(avant), coches=new Set([...document.querySelectorAll('#ch-prevus input:checked')].map(i=>i.value));
+  coches.forEach(lotId=>{ if(!l.some(a=>a.lotId===lotId)) m[b+'affectations/'+db.ref('chantiers').push().key]={lotId,lotNom:lotCh({lotId})}; });
+  const connus=new Set(lotsTries('soustraitants').map(x=>x.id)); l.forEach(a=>{ if(!a.sstId&&connus.has(a.lotId)&&!coches.has(a.lotId)) m[b+'affectations/'+a.k]=null; });
+  db.ref().update(m).then(()=>{ fermer('overlay-chantier'); toast(`« ${nom} » enregistré`); ouvrirChantier(cle); }).catch(erreurCh); }
+function supprimerChantier(id){ if(!chEditable()) return; const c=chantiers()[id]; if(!c) return;
+  if(!confirm(`Mettre le chantier « ${c.nom} » à la corbeille ?\n\nTu pourras le restaurer pendant ${CORBEILLE_JOURS} jours. Les notes déjà données aux entreprises sont conservées.`)) return;
+  db.ref('chantiers/'+id).update({supprime:true,supprimeLe:new Date().toISOString(),supprimePar:utilisateurCourant()}).then(()=>{ chantierOuvert=null; rendre(); toast(`« ${c.nom} » mis à la corbeille`,'Annuler',()=>restaurer('chantiers',id)); }).catch(erreurCh); }
+
+/* --- Sous-traitants du chantier --- */
+let affectChantier=null;
+function editerAffect(chId,k){ if(!chEditable()) return; const c=chantiers()[chId]; if(!c) return; const a=(k&&(c.affectations||{})[k])||{}; affectChantier=chId; affectCle=k||null;
+  document.getElementById('af-titre').textContent=a.sstId?'Modifier le sous-traitant':'Ajouter un sous-traitant';
+  document.getElementById('af-lot').innerHTML='<option value="">— Choisir un lot —</option>'+lotsTries('soustraitants').map(l=>`<option value="${l.id}">${esc(l.libelle)}</option>`).join('');
+  document.getElementById('af-lot').value=lotDe('soustraitants',a.lotId)?a.lotId:''; remplirAffectSst(a.sstId||'');
+  document.getElementById('af-contact').value=a.contactNom||''; document.getElementById('af-tel').value=a.contactTel||''; document.getElementById('af-rem').value=a.remarque||'';
+  document.getElementById('overlay-affect').classList.add('ouvert'); }
+function remplirAffectSst(val){ const s=document.getElementById('af-sst'), lot=document.getElementById('af-lot').value, garde=val!==undefined?val:s.value;
+  const l=Object.entries(entreprises.soustraitants||{}).map(([id,e])=>({id,...e})).sort(triNom), o=e=>`<option value="${e.id}">${esc(e.raisonSociale)}${estEvite(e)?' (à éviter)':''}</option>`;
+  const du=l.filter(e=>lot&&lotsIds(e).includes(lot)), autres=l.filter(e=>!du.includes(e)), ext=garde&&!l.some(e=>e.id===garde)?entParId(garde):null;
+  s.innerHTML='<option value="">À attribuer plus tard</option>'+(ext?o(ext):'')+(du.length?`<optgroup label="Sur ce lot (${du.length})">${du.map(o).join('')}</optgroup>`:'')+`<optgroup label="${lot?'Autres sous-traitants':'Tous les sous-traitants'}">${autres.map(o).join('')}</optgroup>`; s.value=garde; if(s.selectedIndex<0) s.value=''; }
+function enregistrerAffect(){ if(!chEditable()) return; const g=k=>document.getElementById(k).value.trim(), c=chantiers()[affectChantier]; if(!c) return;
+  const lotId=g('af-lot'), sstId=g('af-sst'), e=entParId(sstId), l=affects(c), avant=l.find(a=>a.k===affectCle)||{};
+  if(!lotId){ alert('Choisis le lot.'); return; }
+  if(sstId&&l.some(a=>a.k!==affectCle&&a.lotId===lotId&&a.sstId===sstId)){ alert('Cette entreprise est déjà sur ce lot.'); return; }
+  if(e&&estEvite(e)&&sstId!==avant.sstId&&!confirm(`« ${e.raisonSociale} » est marquée « à éviter »${e.motifEvite?' ('+e.motifEvite+')':''}.\nL’ajouter quand même ?`)) return;
+  if(!telValide(g('af-tel'))&&!confirm(`Numéro inhabituel : ${g('af-tel')}\nEnregistrer quand même ?`)) return;
+  // Un lot « à attribuer » est rempli plutôt que doublé
+  const libre=!affectCle&&l.find(a=>a.lotId===lotId&&!a.sstId), cle=affectCle||(libre&&libre.k)||db.ref('chantiers').push().key, b='chantiers/'+affectChantier+'/', h=horodatage();
+  const a={lotId,lotNom:lotCh({lotId}),sstId:sstId||null,sstNom:e?e.raisonSociale:null,contactNom:g('af-contact')||null,contactTel:g('af-tel')||null,remarque:g('af-rem')||null,ivId:(sstId&&sstId===avant.sstId&&lotId===avant.lotId)?(avant.ivId||null):null};
+  db.ref().update({[b+'affectations/'+cle]:a,[b+'modifiePar']:h.modifiePar,[b+'modifieLe']:h.modifieLe}).then(()=>fermer('overlay-affect')).catch(erreurCh); }
+function retirerAffect(chId,k){ if(!chEditable()) return; const c=chantiers()[chId], a=c&&(c.affectations||{})[k]; if(!a) return;
+  if(!confirm(a.sstId?`Retirer « ${nomAffect(a)} » de ce chantier (${lotCh(a)}) ?\n\nSa fiche et ses notes sont conservées.`:`Retirer le lot « ${lotCh(a)} » de ce chantier ?`)) return;
+  const copie=JSON.parse(JSON.stringify(a)), ref=db.ref('chantiers/'+chId+'/affectations/'+k); ref.remove().then(()=>toast('Retiré du chantier','Annuler',()=>ref.set(copie).catch(erreurCh))).catch(erreurCh); }
+
+/* --- Note de fin de chantier : écrite dans l'historique de l'entreprise --- */
+function noterAffect(chId,k){ if(!chEditable()) return; const c=chantiers()[chId], a=c&&(c.affectations||{})[k], e=a&&entParId(a.sstId); if(!e) return; const iv=evalAffect(a)||{};
+  evalCible={chId,k}; evalCrit=Object.assign({},iv.criteres||{}); document.getElementById('ev-titre').textContent='Noter '+e.raisonSociale;
+  document.getElementById('ev-sous').textContent=`${c.nom} · ${lotCh(a)}`; document.getElementById('ev-montant').value=iv.montant?Number(iv.montant).toLocaleString('fr-FR'):'';
+  const d=new Date(); document.getElementById('ev-date').value=iv.date||c.fin||`${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; document.getElementById('ev-com').value=iv.commentaire||'';
+  rendreEval(); document.getElementById('overlay-eval').classList.add('ouvert'); }
+function setEval(k,n){ if(evalCrit[k]===n) delete evalCrit[k]; else evalCrit[k]=n; rendreEval(); }
+function rendreEval(){ document.getElementById('ev-crit').innerHTML=CRITERES.map(([k,lib,,aide])=>`<div class="crit-ligne"><div class="crit-lib" title="${esc(aide)}">${esc(lib)}</div><div class="crit-notes">${[1,2,3,4,5].map(n=>`<button type="button" class="crit-n${evalCrit[k]===n?' on':''}" aria-label="${esc(lib)} : ${n} sur 5" onclick="setEval('${k}',${n})">${n}</button>`).join('')}</div></div>`).join('');
+  const nb=Object.keys(evalCrit).length; document.getElementById('ev-moy').innerHTML=nb?`<strong>Moyenne : ${moyCriteres(evalCrit).toFixed(1).replace('.',',')}/5</strong> · ${nb}/7 critère${nb>1?'s':''} noté${nb>1?'s':''}`:'Barème : 1 Insuffisant · 2 Passable · 3 Satisfaisant · 4 Bon · 5 Excellent'; }
+function enregistrerEval(){ if(!chEditable()||!evalCible) return; const {chId,k}=evalCible, c=chantiers()[chId], a=c&&(c.affectations||{})[k], e=a&&entParId(a.sstId); if(!e) return;
+  if(!Object.keys(evalCrit).length){ alert('Note au moins un critère.'); return; }
+  const brut=document.getElementById('ev-montant').value.trim(), mt=lireMontant(brut); if(brut&&mt==null){ alert('Montant illisible. Exemple : 85 000 ou 1,2 M'); return; }
+  const ivId=evalAffect(a)?a.ivId:'iv'+Math.random().toString(36).slice(2,9);
+  const iv={chantier:c.nom,chantierId:chId,lotId:a.lotId,date:document.getElementById('ev-date').value.trim(),commentaire:document.getElementById('ev-com').value.trim(),criteres:Object.assign({},evalCrit),note:Math.round(moyCriteres(evalCrit)*10)/10}; if(mt>0) iv.montant=mt;
+  const toutes=Object.assign({},e.interventions||{},{[ivId]:iv}), ns=Object.values(toutes).map(i=>Number(i.note)||0).filter(n=>n>0), b=e.type+'/'+e.id+'/', h=horodatage();
+  db.ref().update({[b+'interventions/'+ivId]:iv,[b+'note']:+(ns.reduce((x,y)=>x+y,0)/ns.length).toFixed(2),[b+'modifiePar']:h.modifiePar,[b+'modifieLe']:h.modifieLe,['chantiers/'+chId+'/affectations/'+k+'/ivId']:ivId})
+    .then(()=>{ fermer('overlay-eval'); toast(`Note enregistrée dans la fiche de « ${e.raisonSociale} »`); }).catch(erreurCh); }
+
+/* --- Ailleurs dans l'outil : tableau de bord, fiche entreprise, impression, assistant --- */
+function panneauChantiers(){ const l=listeChantiers().filter(c=>statutCh(c)==='encours'); if(!l.length) return '';
+  return `<div class="panneau large"><div class="panneau-titre">Chantiers en cours (${l.length})</div>${l.slice(0,8).map(c=>{ const av=avancement(c); return `<div class="d-row" onclick="ouvrirChantier('${c.id}')"><div style="min-width:0"><div class="nom">${esc(c.nom)}</div><div class="meta">${esc((c.conducteur||{}).nom||c.adresse||'')}</div></div><div class="droite"><span class="meta">${av.total?`${av.ok}/${av.total} lots attribués`:'Aucun lot'}</span></div></div>`; }).join('')}</div>`; }
+function chantiersDeHTML(e,type){ if(type==='fournisseurs') return ''; const id=e.id||Object.keys(entreprises[type]||{}).find(k=>entreprises[type][k]===e), l=id?listeChantiers().filter(c=>statutCh(c)!=='termine'&&affects(c).some(a=>a.sstId===id)):[];
+  return l.length?`<div class="f-notes-bloc"><div class="lab">Chantiers en cours et à venir</div><div class="f-grille">${l.map(c=>`<div class="f-ligne f-chantier"><div class="f-ch-info"><div class="f-ch-nom">${esc(c.nom)}</div><div class="f-ch-com">${esc(affects(c).filter(a=>a.sstId===id).map(lotCh).join(', '))}</div></div>${chipCh(c)}</div>`).join('')}</div></div>`:''; }
+function imprimerChantier(id){ const c=chantiers()[id]; if(!c) return; const cd=c.conducteur||{};
+  document.getElementById('pdf-titre').textContent='Liste des intervenants'; boutonModifierPdf(null);
+  document.getElementById('pdf-contenu').innerHTML=`<div class="feuille"><div class="f-entete"><svg class="mark" role="img" aria-label="Les Artisans Bâtisseurs"><use href="#logo-lab"/></svg><div><div class="org">Les Artisans Bâtisseurs</div><div class="svc">Liste des intervenants</div></div></div>
+    <div class="f-titre"><div><h1>${esc(c.nom)}</h1><div class="lot">${[esc(c.adresse||''),cd.nom||cd.tel?'Conducteur de travaux : '+esc([cd.nom,cd.tel].filter(Boolean).join(' – ')):''].filter(Boolean).join('<br>')}</div></div></div>
+    <div class="f-grille">${affects(c).map(a=>{ const e=entParId(a.sstId); return `<div class="f-ligne"><div class="lab" style="text-transform:none;letter-spacing:0">${esc(lotCh(a))}</div><div class="val">${a.sstId?`<b>${esc(nomAffect(a))}</b><br>${esc([a.contactNom||(e&&e.contact),a.contactTel||(e&&e.tel),e&&e.email].filter(Boolean).join(' · '))}`:'À attribuer'}</div></div>`; }).join('')||'<div class="f-ligne"><div class="val">Aucun lot renseigné.</div></div>'}</div>
+    <div class="f-pied"><span>Document interne — Les Artisans Bâtisseurs · Orgeval (78)</span><span>Édité le ${new Date().toLocaleDateString('fr-FR')}</span></div></div>`;
+  document.getElementById('overlay-pdf').classList.add('ouvert'); }
+const CH_MOTS_VIDES=new Set('chantier chantiers residence logement logements batiment avenue boulevard place chemin route allee impasse saint sainte lots neuf neuve construction rehabilitation renovation surelevation extension operation maison ecole groupe'.split(' '));
+// « qui fait la peinture à Chatou » : répond avec les entreprises du chantier dont un mot du NOM est dans la question
+function reponseChantier(q){
+  const tous=listeChantiers(); if(!tous.length) return null; const mots=motsLibelle(q);
+  const cles=c=>motsLibelle(c.nom).filter(w=>w.length>=4&&!/^\d+$/.test(w)&&!CH_MOTS_VIDES.has(w)&&!TOUS_TERMES.has(w)), vu=(w,k)=>w===k||(w.length>=6&&!TOUS_TERMES.has(w)&&motProche(w,k));
+  const s=tous.map(c=>({c,n:cles(c).filter(k=>mots.some(w=>vu(w,k))).length})).filter(x=>x.n), max=Math.max(0,...s.map(x=>x.n)); if(!max) return null;
+  const brut=analyserQuestion(q).brut; if(brut.length&&toutesAvecBE().some(e=>{ const r=scoreNom(e,brut); return r.tous&&r.exact; })) return null;
+  let top=s.filter(x=>x.n===max).map(x=>x.c); const actifs=top.filter(c=>statutCh(c)!=='termine'); if(actifs.length) top=actifs; iaContexte=null;
+  if(top.length>1) return {texte:'Plusieurs chantiers correspondent, lequel ?',exemples:top.slice(0,6).map(c=>'Chantier '+c.nom)};
+  const c=top[0], k=cles(c), nomMots=new Set(motsLibelle(c.nom)), reste=mots.filter(w=>!nomMots.has(w)&&!k.some(x=>vu(w,x))).join(' '), r=analyserQuestion(reste), cd=c.conducteur||{};
+  let l=affects(c); if(aDesLots(r)) l=l.filter(a=>r.lots.soustraitants.has(a.lotId));
+  const vus=new Set(), res=l.filter(a=>a.sstId&&!vus.has(a.sstId)&&vus.add(a.sstId)).map(a=>{ const e=entParId(a.sstId); return e&&Object.assign(e,a.contactNom||a.contactTel?{contact:a.contactNom||e.contact,contactRole:a.contactNom?'sur ce chantier':e.contactRole,tel:a.contactTel||e.tel}:{}); }).filter(Boolean);
+  const quoi=aDesLots(r)?' – '+r.metiers.slice(0,2).join(', '):'';
+  if(!res.length) return {texte:`**${c.nom}**${quoi} : aucune entreprise attribuée pour l’instant.${cd.nom||cd.tel?`\nConducteur de travaux : ${[cd.nom,cd.tel].filter(Boolean).join(' – ')}`:''}`,exemples:aDesLots(r)?['Chantier '+c.nom]:[]};
+  return {texte:`**${c.nom}**${quoi} : ${res.length} entreprise${res.length>1?'s':''}${!aDesLots(r)&&(cd.nom||cd.tel)?`\nConducteur de travaux : ${[cd.nom,cd.tel].filter(Boolean).join(' – ')}`:''}`,resultats:res}; }
+
 /* ===== EXPORT ===== */
 function exporterCSV(){
-  if(ongletActif==='dashboard'){ alert('Ouvre l\u2019onglet Fournisseurs, Sous-traitants ou Prestataires pour exporter.'); return; }
+  if(ongletActif==='dashboard'||ongletActif==='chantiers'){ alert('Ouvre l\u2019onglet Fournisseurs, Sous-traitants ou Prestataires pour exporter.'); return; }
   const source=entreprises[ongletActif]||{}, st=(ongletActif==='soustraitants'), echap=v=>`"${String(v||'').replace(/"/g,'""')}"`;
   const entete=[st?'Lots':'Lot','Raison sociale','Contact','Téléphone','Email','Site web',ongletActif!=='fournisseurs'?'Adresse':'Adresse agence référente','SIRET','Rôle contact référent','Contact 2','Rôle contact 2','Tél. contact 2','Email contact 2','Type d\'intervention',...(ongletActif==='fournisseurs'?['Achat / Location','Matériel loué','Livraison chantier','Délai location']:[]),'Statut','Motif','Modifiée le','Modifiée par',...(st?['Note moy /5','Nb chantiers',...(estAchats()?['Relation']:[]),'Service Commercial','Chantiers luxe','Taille de chantiers','Type de travaux','Milieu occupé','Études']:(aNotes(ongletActif)?['Note moy /5',estBE(ongletActif)?'Nb références':'Nb chantiers']:[])),'Favori','Notes','CA (€)','Exercice CA','Effectif'];
   const lignes=Object.values(source).map(e=>{ const lot=lotDe(ongletActif,e.lotId);
@@ -1760,7 +2113,9 @@ function rechercheGlobale(){
   const q=document.getElementById('recherche-globale').value.trim().toLowerCase(), dd=document.getElementById('dropdown-globale');
   if(!q){ dd.classList.remove('ouvert'); return; }
   const res=toutesAvecBE().filter(e=>{ const lot=lotDe(e.type,e.lotId); return [e.raisonSociale,e.contact,e.email,e.tel,e.adresse,e.siret,e.siteweb,libLots(e.type||ongletActif,e),libIntervention(e),(e.type||ongletActif)==='fournisseurs'?libOffre(e)+' '+(infosLoc(e).materiel||''):'',estEvite(e)?'à éviter eviter '+(e.motifEvite||''):'',(e.type||ongletActif)==='soustraitants'&&estAchats()?(estHabitue(e)?'partenaire habitue':'nouveau à consulter'):'',texteTailles(e.qualites),texteTravaux(e.qualites),e.contactRole,e.contact2&&e.contact2.nom,e.contact2&&e.contact2.role].filter(Boolean).join(' ').toLowerCase().includes(q); }).slice(0,8);
-  dd.innerHTML=res.length?res.map(e=>{ const lot=lotDe(e.type,e.lotId), t=libType(e.type), a=avatar(e.raisonSociale);
+  const chs=listeChantiers().filter(c=>texteCh(c).includes(norm(q))).slice(0,4);
+  const htmlCh=chs.map(c=>`<div class="dd-item" onclick="ouvrirChantier('${c.id}')"><div style="background:var(--sidebar);height:30px;width:30px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20v-5a8 8 0 0 1 16 0v5M9 8V4h6v4"/></svg></div><div><div class="dd-nom">${esc(c.nom)}</div><div class="dd-meta">Chantier · ${LIB_STATUT_CH[statutCh(c)]}</div></div></div>`).join('');
+  dd.innerHTML=(res.length||chs.length)?htmlCh+res.map(e=>{ const lot=lotDe(e.type,e.lotId), t=libType(e.type), a=avatar(e.raisonSociale);
     return `<div class="dd-item" onclick="allerVers('${e.type}','${e.id}')"><div style="background:${a.coul};height:30px;width:30px;border-radius:50%;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">${esc(a.init)}</div><div><div class="dd-nom">${esc(e.raisonSociale)}</div><div class="dd-meta">${t}${texteLots(e.type,e)?' · Lot '+esc(texteLots(e.type,e)):''}</div></div></div>`; }).join('') : '<div class="dd-vide">Aucun résultat</div>';
   dd.classList.add('ouvert');
 }
@@ -1844,6 +2199,7 @@ function feuilleHTML(e,type){
   const lot=lotDe(type,e.lotId), a=avatar(e.raisonSociale), st=(type==='soustraitants'), nt=aNotes(type), be=estBE(type);
   const typeLabel=be?'FICHE BUREAU D\u2019ÉTUDES':(estPresta(type)?'FICHE PRESTATAIRE':(st?'FICHE SOUS-TRAITANT':'FICHE FOURNISSEUR'));
   const d=new Date(), dateStr=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+  const ligneLien=(lab,val,href,mono)=> val?`<div class="f-ligne"><div class="lab">${lab}</div><div class="val ${mono?'mono':''}"><a href="${esc(href)}">${esc(val)}</a></div></div>`:'', numTel=t=>'tel:'+String(t||'').replace(/[^\d+]/g,'');
   const ligne=(lab,val,mono)=> val?`<div class="f-ligne"><div class="lab">${lab}</div><div class="val ${mono?'mono':''}">${esc(val)}</div></div>`:'';
   const moy=noteMoyenne(e), arr=interventionsArr(e);
   const ligneNote = nt?`<div class="f-ligne"><div class="lab">Note moyenne</div><div class="val">${etoiles(Math.round(moy))} <span style="color:#6b7280;font-size:13px">${moy?moy.toFixed(1)+'/5 sur '+arr.length+' chantier'+(arr.length>1?'s':''):'Non noté'}</span></div></div>`:'';
@@ -1859,7 +2215,7 @@ function feuilleHTML(e,type){
       :`<div class="txt f-histo-vide">${be?'Aucune référence chantier enregistrée pour l’instant.':'Aucun chantier enregistré avec LAB pour l’instant.'}</div>`}</div>`:'';
   return `<div class="feuille">
       <div class="f-entete">
-        <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 24 20 12l14 12" stroke="#2b82d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 31 20 19l14 12" stroke="#c7ced8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mark" role="img" aria-label="Les Artisans Bâtisseurs"><use href="#logo-lab"/></svg>
         <div><div class="org">Les Artisans Bâtisseurs</div><div class="svc">${be?'Service Études':'Service Achats &amp; Commercial'}</div></div>
         <div class="type">${typeLabel}</div>
       </div>
@@ -1867,14 +2223,15 @@ function feuilleHTML(e,type){
         <div class="f-avatar" style="background:${a.coul}">${esc(a.init)}</div>
         <div><h1>${esc(e.raisonSociale)}${e.favori?' <span style=\"color:#f2a03d;font-size:18px\">★</span>':''}</h1><div class="lot">${lotsObjs(type,e).length?(estPresta(type)?(lotsObjs(type,e).length>1?'Prestations ':'Prestation '):(lotsObjs(type,e).length>1?'Lots ':'Lot '))+lotsObjs(type,e).map(l=>esc(l.num)+' · '+esc(l.libelle)).join('<br>'):'Lot non renseigné'}</div></div>
       </div>
+      ${boutonsContact(e,'f-actions')}
       <div class="f-grille">
         ${(be||estPresta(type))?'':ligne('Type d\u2019intervention',libIntervention(e)||'Non renseigné')}
         ${type==='fournisseurs'?ligne('Achat / Location',libOffre(e))+ligne('Matériel loué',infosLoc(e).materiel)+ligne('Livraison sur chantier',texteLivraison(e))+ligne('Délai de location',infosLoc(e).delai):''}
         ${ligne('Contact référent',e.contact)}
         ${ligne('Rôle',e.contactRole)}
         ${ligneNote}
-        ${ligne('Téléphone',e.tel,true)}
-        ${ligne('Email',e.email)}
+        ${ligneLien('Téléphone',e.tel,numTel(e.tel),true)}
+        ${ligneLien('Email',e.email,'mailto:'+e.email)}
         ${ligne('Site web',e.siteweb)}
         ${ligne(type!=='fournisseurs'?'Adresse':'Agence référente',e.adresse)}
         ${estEvite(e)?`<div class="f-ligne"><div class="lab">Statut</div><div class="val" style="color:#b91c1c;font-weight:700">À éviter — ${esc(e.motifEvite||'motif non précisé')}</div></div>`:''}
@@ -1885,11 +2242,12 @@ function feuilleHTML(e,type){
         ${st?ligne('Service Commercial',e.consultAO?'Oui':'Non'):''}
         ${st?ligne('Chantiers luxe',e.chantiersLuxe?'Oui':'Non'):''}
       </div>
+      ${chantiersDeHTML(e,type)}
       ${histoHtml}
       ${(st&&e.qualites)?`<div class="f-notes-bloc"><div class="lab">Qualités</div><div class="f-grille">
         ${ligne('Taille de chantiers',texteTailles(e.qualites))}${ligne('Type de travaux',texteTravaux(e.qualites))}${ligne('Milieu occupé',texteOuiNon(e.qualites.milieuOccupe))}${ligne('Études',texteOuiNon(e.qualites.etudes))}</div></div>`:''}
       ${(e.contact2&&(e.contact2.nom||e.contact2.role||e.contact2.tel||e.contact2.email))?`<div class="f-notes-bloc"><div class="lab">Second contact</div><div class="f-grille">
-        ${ligne('Nom',e.contact2.nom)}${ligne('Rôle',e.contact2.role)}${ligne('Téléphone',e.contact2.tel,true)}${ligne('Email',e.contact2.email)}</div></div>`:''}
+        ${ligne('Nom',e.contact2.nom)}${ligne('Rôle',e.contact2.role)}${ligneLien('Téléphone',e.contact2.tel,numTel(e.contact2.tel),true)}${ligneLien('Email',e.contact2.email,'mailto:'+e.contact2.email)}</div></div>`:''}
       ${e.notes?`<div class="f-notes-bloc"><div class="lab">Notes</div><div class="txt">${esc(e.notes)}</div></div>`:''}
       <div class="f-pied"><span>Document interne — Les Artisans Bâtisseurs · Orgeval (78)</span><span>${e.modifieLe?'Modifiée le '+dateFr(e.modifieLe).split(' à')[0]+' par '+esc(e.modifiePar||'—')+' · ':''}Édité le ${dateStr}</span></div>
     </div>`;
@@ -2245,7 +2603,8 @@ function rechercheLocale(q){
   if(/^(sans les criteres|reset|recommence|nouvelle recherche|on recommence)/.test(n)){ if(iaContexte){ const c=iaContexte.c; c.f={}; c.filtres=[]; c.noteMin=0; return repondre(c); } }
   if(/^voir les .*eviter/.test(n)&&iaContexte){ const c=iaContexte.c; c.veutEvites=true; return repondre(c); }
   if(n&&n.split(/\s+/).every(w=>/^(merci|mercii+|ok|okay|okk+|super|parfait|top|nickel|genial|cool|bien|tres|beaucoup|thanks|thx|ca marche|impec|impeccable|nikel|parfait)$/.test(w))) return { texte:"Avec plaisir 👍 Autre chose ?" };
-  if(/^(aide|help|que sais tu faire|tu sais faire quoi|comment ca marche)/.test(n)) return { texte:`Tu peux me demander :\n• un métier : « un couvreur », « plaquiste »\n• un prestataire : « nettoyage de chantier », « gardiennage »\n• un nom : « numéro de Lider Sols », « mail de Serhat »\n• avec des critères : « peintre milieu occupé », « électricien 4 étoiles », « maçon grands chantiers »\n• le classement : « le meilleur carreleur »\n• un comptage : « combien de sous-traitants en peinture »\n${accesBE()?'• un bureau d’études : « BE structure », « le meilleur BE fluides », « un acousticien »\n':''}• en abrégé, comme sur le chantier : « plb », « elec », « ba13 », « loc nacelle », « num ferrailleur », « bpe dispo », « sst peint occ »\n• puis affiner : « et avec email », « et en réhab »`, exemples:["Un plombier","Le meilleur peintre"] };
+  if(/^(aide|help|que sais tu faire|tu sais faire quoi|comment ca marche)/.test(n)) return { texte:`Tu peux me demander :\n• un métier : « un couvreur », « plaquiste »\n• un prestataire : « nettoyage de chantier », « gardiennage »\n• un nom : « numéro de Lider Sols », « mail de Serhat »\n• avec des critères : « peintre milieu occupé », « électricien 4 étoiles », « maçon grands chantiers »\n• le classement : « le meilleur carreleur »\n• un chantier : « qui fait la peinture à Chatou », « chantier Chatou »\n• un comptage : « combien de sous-traitants en peinture »\n${accesBE()?'• un bureau d’études : « BE structure », « le meilleur BE fluides », « un acousticien »\n':''}• en abrégé, comme sur le chantier : « plb », « elec », « ba13 », « loc nacelle », « num ferrailleur », « bpe dispo », « sst peint occ »\n• puis affiner : « et avec email », « et en réhab »`, exemples:["Un plombier","Le meilleur peintre"] };
+  const surChantier=reponseChantier(q); if(surChantier) return surChantier;
   const c=analyserQuestion(q);
   const relance=iaContexte&&(/^(et|mais|plutot|seulement|uniquement|juste|que|parmi eux|parmi)\b/.test(n)||(!aDesLots(c)&&!c.type&&!c.tokens.length&&(Object.keys(c.f).length||c.tri||c.noteMin||c.infoVoulue)));
   if(relance){ const m=fusionner(iaContexte.c,c); if(c.infoVoulue==='email') m.f.email=true; return repondre(m); }
@@ -2271,12 +2630,63 @@ async function appelClaude(q){
 }
 
 /* ===== Tablette / téléphone ===== */
+function estTablette(){ return window.matchMedia('(max-width:1024px), (pointer:coarse)').matches; }
 function estMobile(){ return window.matchMedia('(max-width:700px)').matches; }
 function ouvrirMenu(){ document.getElementById('sidebar').classList.add('ouvert'); document.getElementById('sb-voile').classList.add('ouvert'); }
 function fermerMenu(){ document.getElementById('sidebar').classList.remove('ouvert'); document.getElementById('sb-voile').classList.remove('ouvert'); }
-document.addEventListener('click',e=>{ if(e.target.closest('.sb-item')&&estMobile()) fermerMenu(); });
+document.addEventListener('click',e=>{ if(e.target.closest('.sb-item')) fermerMenu(); });
 let _tRendu=null; function rendreDiffere(){ clearTimeout(_tRendu); _tRendu=setTimeout(rendre,estMobile()?220:120); }
-let _largeurMobile=estMobile(); window.addEventListener('resize',()=>{ const m=estMobile(); if(m!==_largeurMobile){ _largeurMobile=m; if(!m) fermerMenu(); try{ rendre(); }catch(e){} } });
+let _largeurMobile=estMobile(); window.addEventListener('resize',()=>{ if(window.innerWidth>1024) fermerMenu(); const m=estMobile(); if(m!==_largeurMobile){ _largeurMobile=m; try{ rendre(); }catch(e){} } });
+
+/* ===== APPLICATION INSTALLABLE (iPhone, iPad, Android, PC) =====
+   manifest.webmanifest = nom et icône ; sw.js = ouverture même avec un réseau faible (la version en ligne reste toujours prioritaire). */
+let _invite=null;
+function appInstallee(){ return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }
+function majInstaller(){ const b=document.getElementById('sb-installer'); if(b) b.style.display=appInstallee()?'none':''; }
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); _invite=e; });
+window.addEventListener('appinstalled',()=>{ _invite=null; majInstaller(); toast('Application installée'); });
+async function installerApp(){ if(_invite){ const i=_invite; _invite=null; i.prompt(); return; }
+  const ios=EST_IOS, android=/android/i.test(navigator.userAgent);
+  const etapes=ios?['Ouvre cette page dans <b>Safari</b>.','Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).','Choisis <b>Sur l’écran d’accueil</b>. Si <b>Ouvrir comme app web</b> est proposé, laisse-le activé.','Touche <b>Ajouter</b>, puis ouvre l’application et connecte-toi une fois : Face ID te sera proposé.']
+    :android?['Ouvre cette page dans <b>Chrome</b> (ou Samsung Internet).','Touche le menu du navigateur.','Choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.','Ouvre l’application et connecte-toi une fois.']
+    :['Ouvre cette page dans <b>Chrome</b> ou <b>Edge</b>.','Clique sur l’icône d’installation à droite de la barre d’adresse, ou cherche <b>Installer</b> dans le menu.'];
+  document.getElementById('installer-corps').innerHTML=`<ol style="padding-left:22px;display:grid;gap:10px">${etapes.map(x=>`<li>${x}</li>`).join('')}</ol><div class="mut" style="font-size:13.5px">Les mises à jour arrivent toutes seules : rien à réinstaller.</div>`;
+  document.getElementById('overlay-installer').classList.add('ouvert'); }
+majInstaller();
+if('serviceWorker' in navigator&&location.protocol==='https:') window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(err=>console.warn('sw',err)));
+
+/* ===== VERROUILLAGE Face ID / Touch ID / empreinte =====
+   Le contrôle est fait par le téléphone (WebAuthn) : l'application ne voit ni le visage ni l'empreinte.
+   C'est un verrou d'ouverture sur CET appareil ; les droits d'accès aux données restent ceux du compte (règles Firebase). */
+const CLE_VERROU='lab-verrou', VERROU_MINUTES=5; let _cacheDepuis=0, _bioDispo=false, _bioEnCours=false;
+const EST_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const NOM_BIO=/iphone/i.test(navigator.userAgent)?'Face ID':EST_IOS?'Face ID ou Touch ID':'empreinte ou visage';
+function lireLocal(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+function ecrireLocal(k,v){ try{ v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
+function verrouActif(){ const v=lireLocal(CLE_VERROU), u=auth&&auth.currentUser; return !!(v&&v.id&&u&&v.uid===u.uid); }
+function versB64(b){ return btoa(String.fromCharCode(...new Uint8Array(b))); } function deB64(t){ return Uint8Array.from(atob(t),c=>c.charCodeAt(0)); }
+function demarrer(){ document.getElementById('verrou').classList.remove('ouvert'); if(!brancheFait){ brancher(); brancheFait=true; } majVerrou();
+  if(_bioDispo&&appInstallee()&&!verrouActif()&&!lireLocal('lab-verrou-non')) proposerVerrou(); }
+function majVerrou(){ const b=document.getElementById('sb-verrou'); b.style.display=(_bioDispo&&(estTablette()||verrouActif()))?'':'none'; document.getElementById('txt-verrou').textContent=(verrouActif()?'Désactiver ':'Activer ')+NOM_BIO; }
+function afficherVerrou(essai){ document.getElementById('verrou-mail').textContent=(auth.currentUser||{}).email||''; document.getElementById('verrou-btn').textContent='Déverrouiller avec '+NOM_BIO; document.getElementById('verrou-err').textContent='';
+  document.getElementById('verrou').classList.add('ouvert'); if(essai&&document.visibilityState==='visible') deverrouiller(true); }
+async function deverrouiller(auto){ const v=lireLocal(CLE_VERROU); if(!v||_bioEnCours) return; _bioEnCours=true; const err=document.getElementById('verrou-err'); err.textContent='';
+  try{ const c=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:deB64(v.id),transports:['internal']}],userVerification:'required',timeout:60000}});
+    if(!c||!(new Uint8Array(c.response.authenticatorData)[32]&4)) throw new Error('identité non vérifiée');
+    if(!verrouActif()) return; deverrouille=true; demarrer();
+  }catch(e){ console.warn('verrou',e); if(auto!==true) err.textContent='Non reconnu. Réessaie, ou utilise ton mot de passe.'; } finally{ _bioEnCours=false; } }
+function proposerVerrou(){ document.getElementById('verrou-titre').textContent='Ouvrir l’application avec '+NOM_BIO+' ?'; document.getElementById('overlay-verrou').classList.add('ouvert'); }
+function refuserVerrou(){ ecrireLocal('lab-verrou-non',true); fermer('overlay-verrou'); }
+async function activerVerrou(){ const u=auth&&auth.currentUser; if(!u) return;
+  try{ const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Base Achats LAB'},user:{id:new TextEncoder().encode(u.uid).slice(0,64),name:u.email||'LAB',displayName:u.email||'LAB'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},attestation:'none',timeout:60000}});
+    if(!c||!ecrireLocal(CLE_VERROU,{uid:u.uid,id:versB64(c.rawId)})) throw new Error('enregistrement impossible');
+    deverrouille=true; fermer('overlay-verrou'); majVerrou(); toast('Verrouillage activé');
+  }catch(e){ console.warn('verrou',e); fermer('overlay-verrou'); toast('Activation annulée. Tu peux recommencer depuis le menu.'); } }
+function reglerVerrou(){ if(!verrouActif()) return proposerVerrou(); if(confirm('Désactiver le verrouillage sur cet appareil ?')){ ecrireLocal(CLE_VERROU,null); ecrireLocal('lab-verrou-non',true); majVerrou(); toast('Verrouillage désactivé'); } }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ _cacheDepuis=Date.now(); return; }
+  if(_cacheDepuis&&deverrouille&&verrouActif()&&Date.now()-_cacheDepuis>VERROU_MINUTES*60000){ deverrouille=false; afficherVerrou(true); } _cacheDepuis=0; });
+if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{ _bioDispo=ok; majVerrou(); if(ok&&brancheFait) demarrer(); }).catch(()=>{});
 
 /* ===== utils ===== */
 function fermer(id){ document.getElementById(id).classList.remove('ouvert'); }
