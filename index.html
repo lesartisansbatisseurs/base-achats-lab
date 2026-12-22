@@ -528,6 +528,14 @@
   .ch-prevus input { accent-color:var(--accent); margin:0; }
   .ch-vide { padding:34px 20px; text-align:center; color:var(--gris); font-size:14px; line-height:1.5; }
   .hero.masque { display:none; }
+  .pr-barre { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; } .pr-km { font-size:12.5px; font-weight:700; color:#1f5fae; background:var(--bleu-clair); border-radius:999px; padding:2px 9px; margin-left:5px; white-space:nowrap; }
+  .pr-plus { width:100%; border:none; background:none; color:var(--accent); font-weight:600; font-size:14px; font-family:inherit; padding:14px; cursor:pointer; } .pr-plus:hover { background:var(--bleu-clair); }
+  .pr-pied { font-size:12.5px; color:var(--gris); margin-top:9px; line-height:1.5; } .pr-lien { border:none; background:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; padding:0; min-height:28px; }
+  .ag-rech { display:flex; gap:8px; } .ag-rech input { flex:1; min-width:0; } .ag-rech input, .ag-champs input { padding:9px 11px; font-size:14px; border:1px solid #d1d5db; border-radius:9px; font-family:inherit; background:#fff; color:var(--ink); }
+  .ag-trouvees { flex-shrink:0; max-height:260px; overflow-y:auto; border:1px solid var(--bord); border-radius:10px; } .ag-trouvees:empty { display:none; }
+  .ag-choix { display:flex; gap:11px; padding:10px 12px; border-bottom:1px solid #f1f2f4; font-size:13.5px; line-height:1.45; cursor:pointer; } .ag-choix:last-child { border-bottom:none; } .ag-choix input { accent-color:var(--accent); width:18px; height:18px; flex-shrink:0; margin:2px 0 0; }
+  .ag-ligne { border:1px solid var(--bord); border-radius:10px; padding:10px 12px; margin-bottom:8px; } .ag-haut { display:flex; justify-content:space-between; align-items:center; font-size:14px; } .ag-adr { font-size:13px; color:var(--gris); line-height:1.4; } .ag-champs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; } .ag-champs input { min-width:0; }
+  @media (max-width:700px){ .ag-rech { flex-wrap:wrap; } .ag-rech input { flex:1 0 100%; font-size:16px; min-height:44px; } .ag-rech .btn, .ag-rech select { flex:1; justify-content:center; } .ag-champs { grid-template-columns:1fr; } .ag-champs input { font-size:16px; min-height:44px; } .pr-barre select.filtre { flex:1 0 100%; } }
   @media (max-width:700px){ .ch-lot { grid-template-columns:1fr; gap:7px; padding:14px; } .ch-act { justify-content:flex-start; margin-top:4px; } .ch-act .btn { padding:11px 14px; font-size:14px; } .ch-act .appel { flex:1; justify-content:center; } .ch-tete { padding:16px; } }
 
   /* ===== Tablette & téléphone ===== */
@@ -756,7 +764,7 @@
       <div class="sb-item" id="sb-verrou" style="display:none" onclick="reglerVerrou()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="txt-verrou">Verrouillage</span></div>
       <div class="sb-item" id="sb-installer" onclick="installerApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg><span>Installer l'application</span></div>
     </div>
-    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v45.1</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
+    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v46</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
   </aside>
 
   <div class="main">
@@ -776,7 +784,7 @@
     <div class="content">
       <div class="hero">
         <span class="coin c-tl"></span><span class="coin c-tr"></span><span class="coin c-bl"></span><span class="coin c-br"></span>
-        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v45.1</span><br>DOC. INTERNE</div>
+        <div class="filigrane">LES ARTISANS BÂTISSEURS<br>BASE ACHATS · <span class="num-version">v46</span><br>DOC. INTERNE</div>
         <div class="surtitre">PILOTAGE ACHATS</div>
         <div class="bonjour">Bonjour 👋</div>
         <div class="date" id="date-jour"></div>
@@ -906,6 +914,7 @@
       <datalist id="roles-contact"><option value="Gérant / Patron"><option value="Directeur général"><option value="Commercial(e)"><option value="Secrétaire"><option value="Assistant(e) administratif(ve)"><option value="Conducteur de travaux"><option value="Chef de chantier"><option value="Ingénieur études"><option value="Comptable"></datalist>
     </div>
     <label class="champ"><span id="lbl-adresse">Adresse</span><input id="f-adresse" onblur="this.value=formaterAdresse(this.value)" /></label>
+    <div class="champ" id="champ-agences"><span class="champ-lab">Autres agences (pour trouver la plus proche de chaque chantier)</span><button type="button" class="btn" onclick="const i=document.getElementById('f-id').value;fermer('overlay-fiche');ouvrirAgences(i)">Gérer les agences <span id="nb-agences"></span></button></div>
     <label class="champ"><span>Site web</span><input id="f-siteweb" placeholder="ex : entreprise.fr" /></label>
     <label class="champ"><span>SIRET</span><input id="f-siret" inputmode="numeric" placeholder="ex : 123 456 789 00012" onblur="this.value=formaterSiret(this.value)" /></label>
     <div class="bloc-fin" id="champ-finances"><div class="titre-bloc">Données financières</div>
@@ -994,6 +1003,21 @@
 <div class="overlay" id="overlay-verrou"><div class="modale" style="max-width:420px;height:auto;margin:auto;border-radius:16px">
   <div class="modale-corps" style="font-size:15px;line-height:1.5;padding-top:24px"><h2 style="font-size:18px" id="verrou-titre"></h2><div>L’application se déverrouillera avec la sécurité de ton téléphone. Ton mot de passe reste utilisable à tout moment.</div></div>
   <div class="modale-bas"><button class="btn" onclick="refuserVerrou()">Plus tard</button><button class="btn btn-primaire" onclick="activerVerrou()">Activer</button></div>
+</div></div>
+
+<!-- Modale agences -->
+<div class="overlay" id="overlay-agences"><div class="modale">
+  <div class="modale-haut"><div><h2 id="ag-titre">Agences</h2><div class="mut" id="ag-file" style="font-size:12.5px"></div></div><button class="ico-btn" aria-label="Fermer" onclick="_agJeton++;agFile=null;fermer('overlay-agences')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modale-corps">
+    <div class="mut" id="ag-principale" style="font-size:13px"></div>
+    <div><div class="champ-lab">Chercher dans le registre officiel des entreprises</div>
+      <div class="ag-rech"><input id="ag-nom" aria-label="Nom à chercher" onkeydown="if(event.key==='Enter'){event.preventDefault();chercherAgences()}" /><select id="ag-zone" class="filtre" aria-label="Zone"><option value="idf">Île-de-France</option><option value="fr">France</option></select><button type="button" class="btn btn-primaire" onclick="chercherAgences()">Chercher</button></div></div>
+    <div id="ag-info" role="status" style="font-size:13px;line-height:1.45"></div>
+    <div id="ag-trouvees" class="ag-trouvees"></div>
+    <div><div class="champ-lab">Ou ajouter une agence par son adresse</div><div class="ag-rech"><input id="ag-adr" aria-label="Adresse de l’agence" placeholder="N°, rue, code postal, ville" onkeydown="if(event.key==='Enter'){event.preventDefault();ajouterAgenceManuelle()}" /><button type="button" class="btn" onclick="ajouterAgenceManuelle()">Ajouter</button></div></div>
+    <div><div class="champ-lab">Agences retenues</div><div id="ag-liste"></div></div>
+  </div>
+  <div class="modale-bas"><button class="btn" id="ag-passer" style="margin-right:auto" onclick="passerAgence()">Passer</button><button class="btn btn-primaire" id="ag-ok" onclick="enregistrerAgences()">Enregistrer</button></div>
 </div></div>
 
 <!-- Modale corbeille -->
@@ -1105,7 +1129,7 @@ function estPresta(t){ return t==='prestataires'; }
 /* ===== FOURNISSEURS : ACHAT / LOCATION =====
    Champ "offre" sur la fiche fournisseur : 'achat' (défaut si absent), 'location' ou 'les2'.
    Un fournisseur 'les2' apparaît dans les deux sous-onglets. */
-const VERSION='v45.1'; // à incrémenter à chaque mise en ligne
+const VERSION='v46'; // à incrémenter à chaque mise en ligne
 let sousOngletF='achat';
 const LIB_OFFRE={achat:'Achat',location:'Location',les2:'Achat et location'};
 function offreDe(e){ return (e&&(e.offre==='location'||e.offre==='les2'))?e.offre:'achat'; }
@@ -1638,6 +1662,7 @@ function majTypeFiche(){ const t=document.getElementById('f-type').value;
   document.getElementById('champ-chantiers').style.display=aNotes(t)?'':'none';
   document.getElementById('champ-intervention').style.display=(estBE(t)||estPresta(t))?'none':'';
   document.getElementById('champ-offre').style.display=(t==='fournisseurs')?'':'none'; majChampsLocation();
+  { const i=document.getElementById('f-id').value, ef=(entreprises.fournisseurs||{})[i]; document.getElementById('champ-agences').style.display=(t==='fournisseurs'&&ef)?'':'none'; document.getElementById('nb-agences').textContent=ef&&agencesDe(ef).length?'('+agencesDe(ef).length+')':''; }
   document.querySelector('#champ-chantiers > span').textContent=estBE(t)?'Références chantiers & notes':'Chantiers réalisés & notes';
   document.querySelector('#champ-lots-multi .champ-lab').textContent=estBE(t)?"Corps d'état (plusieurs choix possibles)":(estPresta(t)?'Prestations (plusieurs choix possibles)':'Lots (plusieurs choix possibles)');
   document.getElementById('champ-qualites').style.display=(t==='soustraitants')?'':'none';
@@ -1725,6 +1750,7 @@ function enregistrerFiche(){
     else db.ref(ongletActif+'/'+id).update(fiche); }
   else { fiche.creePar=fiche.modifiePar; fiche.creeLe=fiche.modifieLe; const ref=db.ref(typeCible).push(fiche); if(typeCible==='soustraitants') majRelationApresEnreg(ref.key); }
   if(id&&typeCible==='soustraitants') majRelationApresEnreg(id);
+  if(typeCible==='fournisseurs') setTimeout(()=>localiserManquants(),800);
   // La fiche enregistrée reste visible : on bascule sur son sous-onglet si besoin
   if(typeCible==='fournisseurs'&&ongletActif==='fournisseurs'&&!dansSousOnglet(fiche)){ sousOngletF=offreDe(fiche)==='location'?'location':'achat'; rendre(); }
   fermer('overlay-fiche');
@@ -1906,7 +1932,7 @@ function lienCarte(adr){ return 'https://www.google.com/maps/search/?api=1&query
 function chEditable(){ if(!peutModifier('chantiers')){ refusLecture('chantiers'); return false; } if(!db){ alert('Firebase non connecté.'); return false; } return true; }
 function erreurCh(err){ console.warn(err); alert('Enregistrement refusé par la base : '+err.message+'\nVérifie que les nouvelles règles Firebase (chantiers) sont publiées.'); }
 
-function ouvrirChantier(id){ document.getElementById('dropdown-globale').classList.remove('ouvert'); document.getElementById('recherche-globale').value='';
+function ouvrirChantier(id){ procheLot=''; procheTout=false; document.getElementById('dropdown-globale').classList.remove('ouvert'); document.getElementById('recherche-globale').value='';
   if(ongletActif!=='chantiers') changerOnglet('chantiers'); chantierOuvert=id; rendre(); window.scrollTo(0,0); }
 function fermerChantier(){ chantierOuvert=null; rendre(); }
 
@@ -1940,7 +1966,8 @@ function ficheChantierHTML(c){
       ${c.notes?`<div class="ch-notes">${esc(c.notes)}</div>`:''}</div>
     ${fini&&aNoter&&m?`<div class="ch-bandeau">Chantier terminé : ${aNoter>1?`${aNoter} entreprises restent à noter`:'1 entreprise reste à noter'}. La note s’ajoute directement à leur historique.</div>`:''}
     <div class="ch-section">Sous-traitants${av.total?` <span class="lot-compte">${av.ok} lot${av.ok>1?'s':''} attribué${av.ok>1?'s':''} sur ${av.total}</span>`:''}${m?`<button class="btn btn-primaire" onclick="editerAffect('${c.id}')">Ajouter</button>`:''}</div>
-    <div class="ch-lots">${l.length?l.map(a=>ligneAffect(c,a,m)).join(''):`<div class="ch-vide">Aucun lot renseigné sur ce chantier.${m?'<br>Coche les lots prévus avec « Modifier », ou ajoute directement un sous-traitant.':''}</div>`}</div>`; }
+    <div class="ch-lots">${l.length?l.map(a=>ligneAffect(c,a,m)).join(''):`<div class="ch-vide">Aucun lot renseigné sur ce chantier.${m?'<br>Coche les lots prévus avec « Modifier », ou ajoute directement un sous-traitant.':''}</div>`}</div>
+    ${prochesHTML(c)}`; }
 function ligneAffect(c,a,m){
   const crayon='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>', croix='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   const retirer=m?`<button class="ico-btn suppr" title="Retirer du chantier" aria-label="Retirer du chantier" onclick="retirerAffect('${c.id}','${a.k}')">${croix}</button>`:'';
@@ -2042,11 +2069,112 @@ function reponseChantier(q){
   let top=s.filter(x=>x.n===max).map(x=>x.c); const actifs=top.filter(c=>statutCh(c)!=='termine'); if(actifs.length) top=actifs; iaContexte=null;
   if(top.length>1) return {texte:'Plusieurs chantiers correspondent, lequel ?',exemples:top.slice(0,6).map(c=>'Chantier '+c.nom)};
   const c=top[0], k=cles(c), nomMots=new Set(motsLibelle(c.nom)), reste=mots.filter(w=>!nomMots.has(w)&&!k.some(x=>vu(w,x))).join(' '), r=analyserQuestion(reste), cd=c.conducteur||{};
+  if(r.type==='fournisseurs'||(r.lots.fournisseurs.size&&!r.lots.soustraitants.size)||(r.metiers.some(m=>m.startsWith('location'))&&r.lots.fournisseurs.size)||/\b(agences?|proches?|pres|a cote|loueurs?)\b/.test(norm(q))) return reponseProche(c,r);
   let l=affects(c); if(aDesLots(r)) l=l.filter(a=>r.lots.soustraitants.has(a.lotId));
   const vus=new Set(), res=l.filter(a=>a.sstId&&!vus.has(a.sstId)&&vus.add(a.sstId)).map(a=>{ const e=entParId(a.sstId); return e&&Object.assign(e,a.contactNom||a.contactTel?{contact:a.contactNom||e.contact,contactRole:a.contactNom?'sur ce chantier':e.contactRole,tel:a.contactTel||e.tel}:{}); }).filter(Boolean);
   const quoi=aDesLots(r)?' – '+r.metiers.slice(0,2).join(', '):'';
   if(!res.length) return {texte:`**${c.nom}**${quoi} : aucune entreprise attribuée pour l’instant.${cd.nom||cd.tel?`\nConducteur de travaux : ${[cd.nom,cd.tel].filter(Boolean).join(' – ')}`:''}`,exemples:aDesLots(r)?['Chantier '+c.nom]:[]};
   return {texte:`**${c.nom}**${quoi} : ${res.length} entreprise${res.length>1?'s':''}${!aDesLots(r)&&(cd.nom||cd.tel)?`\nConducteur de travaux : ${[cd.nom,cd.tel].filter(Boolean).join(' – ')}`:''}`,resultats:res}; }
+
+/* ===== AGENCES PROCHES DES CHANTIERS (v46) =====
+   fournisseurs/{id}/agences/{k} = { nom, adresse, tel, contact, siret, lat, lon }   (en plus de l'adresse principale)
+   fournisseurs/{id}/geo et chantiers/{id}/geo = { lat, lon, adresse }               (position calculée une seule fois, puis enregistrée)
+   Positions : géocodage officiel de l'IGN (data.geopf.fr). Agences : registre officiel (recherche-entreprises.api.gouv.fr).
+   Distances à vol d'oiseau. */
+const ORGEVAL={lat:48.927341,lon:1.980585}, DEP_IDF='75,77,78,91,92,93,94,95', NAF_BUREAUX=/^(64|65|66|68|69|70|72|74|78|82|84|85|88|94)/;
+const _geoMem={}; let _geoEnCours=false, procheMode='achat', procheLot='', procheTout=false;
+let agFourn=null, agListe=[], agTrouvees=[], agFile=null, _agJeton=0;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function geoOk(g){ return !!(g&&isFinite(g.lat)&&isFinite(g.lon)&&g.lat!==null&&g.lon!==null&&g.lat!==''&&g.lon!==''); }
+async function geocoder(adr){ const cle=norm(adr).trim(); if(!cle) return null; if(cle in _geoMem) return _geoMem[cle];
+  if(/\b(pologne|belgique|espagne|portugal|italie|allemagne|luxembourg|suisse|pays-bas|roumanie|turquie|chine)$/.test(cle)) return _geoMem[cle]=null; // hors de France : pas d'agence à proximité
+  for(let i=0;i<2;i++){ try{ const r=await fetch('https://data.geopf.fr/geocodage/search?limit=1&q='+encodeURIComponent(adr.replace(/\([^)]*\)/g,' '))); if(!r.ok) throw new Error('HTTP '+r.status);
+      const x=((await r.json()).features||[])[0], cp=(adr.match(/\b(\d{5})\b/)||[])[1], pr=x&&x.properties; // le code postal doit concorder (écarte les adresses étrangères)
+      return _geoMem[cle]=(pr&&(cp?pr.score>=0.45&&String(pr.postcode||pr.citycode||'').slice(0,2)===cp.slice(0,2):pr.score>=0.75))?{lon:x.geometry.coordinates[0],lat:x.geometry.coordinates[1],adresse:adr}:null;
+    }catch(e){ console.warn('géocodage',e); await pause(700); } } return undefined; } // undefined = service injoignable, on réessaiera
+function geoDe(o){ if(!o||!o.adresse) return null; if(geoOk(o.geo)&&o.geo.adresse===o.adresse) return o.geo; const m=_geoMem[norm(o.adresse).trim()]; return m||null; }
+function distKm(a,b){ const r=Math.PI/180, x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2; return 12742*Math.asin(Math.sqrt(x)); }
+function libKm(k){ return k<1?'moins de 1 km':k<10?k.toFixed(1).replace('.',',')+' km':Math.round(k).toLocaleString('fr-FR')+' km'; }
+function communeDe(adr){ const m=String(adr||'').match(/\b\d{5}\s+([^,(]+)/); return m?m[1].replace(/\bCEDEX\b.*$/i,'').trim():''; }
+function agencesDe(e){ return Object.entries((e&&e.agences)||{}).map(([k,a])=>({k,...a})); }
+function pointsDe(e){ const p=[], g=geoDe(e); if(g) p.push({nom:communeDe(e.adresse),adresse:e.adresse,tel:e.tel,contact:e.contact,lat:g.lat,lon:g.lon}); agencesDe(e).forEach(a=>{ if(geoOk(a)) p.push(a); }); return p; }
+function agenceProche(e,geo){ return pointsDe(e).map(a=>({a,km:distKm(geo,a)})).sort((x,y)=>x.km-y.km)[0]||null; }
+function fournisseursProches(geo,mode,lots){ return Object.entries(entreprises.fournisseurs||{}).map(([id,e])=>({id,type:'fournisseurs',...e})).filter(e=>!estEvite(e)&&(!mode||dansSousOnglet(e,mode))&&(!lots||!lots.size||lotsIds(e).some(l=>lots.has(l))))
+  .map(e=>({e,p:agenceProche(e,geo)})).filter(x=>x.p).sort((x,y)=>x.p.km-y.p.km); }
+function sansAgence(mode){ return Object.entries(entreprises.fournisseurs||{}).map(([id,e])=>({id,...e})).filter(e=>!estEvite(e)&&(!mode||dansSousOnglet(e,mode))&&!pointsDe(e).length).sort(triNom); }
+/* Calcule les positions manquantes (chantier affiché + adresses principales). Enregistrées si le compte en a le droit, sinon gardées en mémoire. */
+async function localiserManquants(chId){ if(_geoEnCours) return; _geoEnCours=true; let change=false;
+  try{ const faire=async(type,id)=>{ const o=(entreprises[type]||{})[id]; if(!o||!o.adresse||(geoOk(o.geo)&&o.geo.adresse===o.adresse)||norm(o.adresse).trim() in _geoMem) return;
+      const g=await geocoder(o.adresse); if(g===undefined) return; change=true; if(g&&db&&peutModifier(type)) db.ref(type+'/'+id+'/geo').set(g).catch(e=>console.warn('geo',e)); await pause(60); };
+    if(chId) await faire('chantiers',chId); for(const id of Object.keys(entreprises.fournisseurs||{})) await faire('fournisseurs',id);
+  }finally{ _geoEnCours=false; } if(change&&ongletActif==='chantiers'&&chantierOuvert) rendre(); }
+
+/* --- Section de la fiche chantier --- */
+function prochesHTML(c){
+  const m=peutModifier('fournisseurs'), geo=geoDe(c), entete=`<div class="ch-section" style="margin-top:26px">Fournisseurs et loueurs à proximité</div>`;
+  if(!c.adresse) return entete+`<div class="ch-lots"><div class="ch-vide">Renseigne l’adresse du chantier pour voir les agences les plus proches.</div></div>`;
+  if(!geo){ const refus=norm(c.adresse).trim() in _geoMem; setTimeout(()=>localiserManquants(c.id),0);
+    return entete+`<div class="ch-lots"><div class="ch-vide">${refus?'Adresse du chantier non reconnue. Vérifie le numéro, la rue, le code postal et la ville.':'Localisation du chantier en cours…'}</div></div>`; }
+  setTimeout(()=>localiserManquants(),0);
+  const tousMode=fournisseursProches(geo,procheMode), lotsDispo=lotsTries('fournisseurs').filter(l=>tousMode.some(x=>lotsIds(x.e).includes(l.id)));
+  if(procheLot&&!lotsDispo.some(l=>l.id===procheLot)) procheLot='';
+  const liste=procheLot?tousMode.filter(x=>lotsIds(x.e).includes(procheLot)):tousMode, vus=procheTout?liste:liste.slice(0,6), manque=sansAgence(procheMode).length, nb=k=>fournisseursProches(geo,k).length;
+  return entete+`<div class="pr-barre"><div class="sous-onglets" style="margin:0;border:none">${[['achat','Achat'],['location','Location']].map(([k,l])=>`<button class="${procheMode===k?'actif':''}" onclick="reglerProche('mode','${k}')">${l}<span class="so-nb">${nb(k)}</span></button>`).join('')}</div>
+      <select class="filtre" aria-label="Famille" onchange="reglerProche('lot',this.value)"><option value="">${procheMode==='location'?'Tout le matériel':'Toutes les familles'}</option>${lotsDispo.map(l=>`<option value="${l.id}"${l.id===procheLot?' selected':''}>${esc(l.libelle)}</option>`).join('')}</select></div>
+    <div class="ch-lots">${vus.length?vus.map(x=>ligneProche(x)).join(''):`<div class="ch-vide">Aucune agence localisée pour l’instant.</div>`}
+      ${liste.length>6?`<button class="pr-plus" onclick="reglerProche('tout',${!procheTout})">${procheTout?'Réduire la liste':`Voir les ${liste.length-6} autres`}</button>`:''}</div>
+    <div class="pr-pied">Distances à vol d’oiseau.${manque?` ${manque} ${procheMode==='location'?'loueur':'fournisseur'}${manque>1?'s n’ont':' n’a'} pas encore d’agence localisée.`:''}${m&&manque?` <button class="pr-lien" onclick="completerAgences('${procheMode}')">Compléter les agences</button>`:''}</div>`; }
+function ligneProche({e,p}){ const tel=p.a.tel||e.tel||'', qui=p.a.tel?p.a.contact:e.contact, siege=!p.a.tel&&e.tel&&p.a.k;
+  return `<div class="ch-lot"><div class="lot">${esc(lotsObjs('fournisseurs',e).map(l=>l.libelle).join(', ')||'Sans famille')}</div>
+    <div><button class="ent" title="Voir la fiche" onclick="ouvrirConsultation('${e.id}','fournisseurs')">${esc(e.raisonSociale)}</button> <span class="pr-km">${libKm(p.km)}</span>
+      <div class="meta">${esc([p.a.nom,p.a.adresse].filter((x,i,t)=>x&&t.indexOf(x)===i).slice(-1)[0]||'')}</div>
+      <div class="meta">${[esc(qui||''),tel?`<span class="nb">${siege?'Contact LAB : ':''}${esc(tel)}</span>`:'',esc(procheMode==='location'?infosLoc(e).materiel||'':'')].filter(Boolean).join(' · ')||'Téléphone non renseigné'}</div></div>
+    <div class="ch-act">${tel?`<a class="btn appel" href="tel:${esc(lienTel(tel))}">Appeler</a>`:''}<a class="btn" href="${lienCarte(p.a.adresse)}" target="_blank" rel="noopener">Itinéraire</a></div></div>`; }
+function reglerProche(k,v){ if(k==='mode'){ procheMode=v==='location'?'location':'achat'; procheLot=''; procheTout=false; } else if(k==='lot'){ procheLot=v; procheTout=false; } else procheTout=!!v; rendre(); }
+
+/* --- Gérer les agences d'un fournisseur --- */
+function completerAgences(mode){ const l=sansAgence(mode).map(e=>e.id); if(!l.length){ toast('Tous les fournisseurs ont une agence localisée'); return; } agFile={ids:l,i:0}; ouvrirAgences(l[0],true); }
+function ouvrirAgences(id,file){ if(!peutModifier('fournisseurs')){ refusLecture('fournisseurs'); return; } const e=(entreprises.fournisseurs||{})[id]; if(!e) return; if(!file) agFile=null;
+  agFourn=id; _agJeton++; agListe=agencesDe(e); agTrouvees=[]; document.getElementById('ag-titre').textContent='Agences – '+e.raisonSociale;
+  document.getElementById('ag-file').textContent=agFile?`Fournisseur ${agFile.i+1} sur ${agFile.ids.length}`:''; document.getElementById('ag-passer').style.display=agFile?'':'none';
+  document.getElementById('ag-ok').textContent=agFile&&agFile.i<agFile.ids.length-1?'Enregistrer et suivant':'Enregistrer';
+  document.getElementById('ag-nom').value=e.raisonSociale||''; document.getElementById('ag-adr').value=''; document.getElementById('ag-info').textContent=''; document.getElementById('ag-principale').textContent=e.adresse?'Adresse principale : '+e.adresse:'';
+  rendreAgListe(); rendreAgTrouvees(); document.getElementById('overlay-agences').classList.add('ouvert'); }
+function passerAgence(){ if(!agFile||agFile.i>=agFile.ids.length-1){ agFile=null; fermer('overlay-agences'); return; } agFile.i++; ouvrirAgences(agFile.ids[agFile.i],true); }
+function lireAgChamps(){ document.querySelectorAll('#ag-liste [data-k]').forEach(i=>{ const a=agListe.find(x=>x.k===i.dataset.k); if(a) a[i.dataset.c]=i.value.trim(); }); }
+function rendreAgListe(){ document.getElementById('ag-liste').innerHTML=agListe.length?agListe.map(a=>`<div class="ag-ligne"><div class="ag-haut"><b>${esc(a.nom||communeDe(a.adresse)||'Agence')}</b><button type="button" class="ico-btn suppr" title="Retirer" aria-label="Retirer" onclick="retirerAgence('${a.k}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ag-adr">${esc(a.adresse)}</div><div class="ag-champs"><input data-k="${a.k}" data-c="tel" inputmode="tel" placeholder="Téléphone de l’agence" aria-label="Téléphone de l’agence" value="${esc(a.tel||'')}" /><input data-k="${a.k}" data-c="contact" placeholder="Contact" aria-label="Contact" value="${esc(a.contact||'')}" /></div></div>`).join(''):'<div class="mut" style="font-size:13px">Aucune agence enregistrée.</div>'; }
+function retirerAgence(k){ lireAgChamps(); agListe=agListe.filter(a=>a.k!==k); rendreAgListe(); rendreAgTrouvees(); }
+function ajouterAgence(o){ agListe.push(Object.assign({k:'ag'+Math.random().toString(36).slice(2,10)},o)); }
+async function ajouterAgenceManuelle(){ const z=document.getElementById('ag-adr'), adr=formaterAdresse(z.value), info=document.getElementById('ag-info'); if(!adr){ z.focus(); return; } const jeton=_agJeton; info.textContent='Localisation…';
+  const g=await geocoder(adr); if(jeton!==_agJeton) return; if(!g){ info.textContent=g===undefined?'Service de localisation injoignable. Réessaie dans un instant.':'Adresse non reconnue. Vérifie le numéro, la rue, le code postal et la ville.'; return; }
+  lireAgChamps(); ajouterAgence({nom:communeDe(adr),adresse:adr,lat:g.lat,lon:g.lon}); z.value=''; info.textContent=''; rendreAgListe(); }
+function reperes(){ const l=listeChantiers().filter(c=>statutCh(c)!=='termine').map(c=>({nom:c.nom,g:geoDe(c)})).filter(x=>x.g); return l.length?l:[{nom:'Orgeval',g:ORGEVAL}]; }
+function repereProche(p){ return reperes().map(r=>({nom:r.nom,km:distKm(r.g,p)})).sort((a,b)=>a.km-b.km)[0]; }
+async function chercherAgences(){ const nom=document.getElementById('ag-nom').value.trim(), info=document.getElementById('ag-info'), idf=document.getElementById('ag-zone').value==='idf'; if(nom.length<3){ info.textContent='Saisis au moins 3 lettres.'; return; }
+  const jeton=++_agJeton; agTrouvees=[]; rendreAgTrouvees(); info.textContent='Recherche dans le registre officiel…';
+  const u='https://recherche-entreprises.api.gouv.fr/search?q='+encodeURIComponent(nom)+(idf?'&departement='+DEP_IDF:'')+'&etat_administratif=A&per_page=10&limite_matching_etablissements=100'; let d=null;
+  for(let i=0;i<6&&!d;i++){ try{ const r=await fetch(u); if(r.ok) d=await r.json(); else if(r.status===400) break; }catch(e){ console.warn('registre',e); } if(jeton!==_agJeton) return; if(!d){ info.textContent='Le registre est très demandé, nouvel essai…'; await pause(1500+i*700); if(jeton!==_agJeton) return; } }
+  if(!d){ info.textContent='Registre injoignable pour le moment. Réessaie plus tard, ou ajoute l’agence par son adresse.'; return; }
+  const vus=new Set(); (d.results||[]).forEach(x=>(x.matching_etablissements||[]).forEach(m=>{ if(!m.siret||vus.has(m.siret)||(m.etat_administratif&&m.etat_administratif!=='A')||NAF_BUREAUX.test(m.activite_principale||'')||!m.adresse) return; vus.add(m.siret);
+    const lat=parseFloat(m.latitude), lon=parseFloat(m.longitude), g=isFinite(lat)&&isFinite(lon)?{lat,lon}:null, r=g&&repereProche(g);
+    agTrouvees.push({siret:m.siret,societe:(m.liste_enseignes||[])[0]||m.nom_commercial||x.nom_complet||'',adresse:formaterAdresse(m.adresse),...(g||{}),km:r?r.km:9999,repere:r?r.nom:''}); }));
+  agTrouvees.sort((a,b)=>a.km-b.km); info.textContent=agTrouvees.length?`${agTrouvees.length} établissement${agTrouvees.length>1?'s':''} trouvé${agTrouvees.length>1?'s':''}, les plus proches en premier. Coche les vraies agences.`:'Aucun établissement trouvé. Essaie un autre nom, ou ajoute l’agence par son adresse.'; rendreAgTrouvees(); }
+function rendreAgTrouvees(){ const pris=new Set(agListe.map(a=>a.siret).filter(Boolean)); document.getElementById('ag-trouvees').innerHTML=agTrouvees.map((a,i)=>`<label class="ag-choix"><input type="checkbox" ${pris.has(a.siret)?'checked':''} onchange="choisirAgence(${i},this.checked)" /><span><b>${esc(communeDe(a.adresse)||a.societe)}</b>${a.repere?` <span class="mut">à ${libKm(a.km)} de ${esc(a.repere)}</span>`:''}<br><span class="mut">${esc(a.societe)} · ${esc(a.adresse)}</span></span></label>`).join(''); }
+function choisirAgence(i,oui){ const a=agTrouvees[i]; if(!a) return; lireAgChamps(); if(!oui) agListe=agListe.filter(x=>x.siret!==a.siret); else if(!agListe.some(x=>x.siret===a.siret)) ajouterAgence({nom:communeDe(a.adresse),adresse:a.adresse,siret:a.siret,lat:a.lat,lon:a.lon}); rendreAgListe(); }
+async function enregistrerAgences(){ if(!peutModifier('fournisseurs')||!db||!agFourn) return; lireAgChamps(); const id=agFourn, jeton=_agJeton, info=document.getElementById('ag-info'), b=document.getElementById('ag-ok');
+  const tels=agListe.map(a=>a.tel).filter(t=>t&&!telValide(t)); if(tels.length&&!confirm(`Numéro(s) inhabituel(s) : ${tels.join(', ')}\nEnregistrer quand même ?`)) return;
+  b.disabled=true; try{ for(const a of agListe) if(!geoOk(a)){ info.textContent='Localisation des agences…'; const g=await geocoder(a.adresse); if(g){ a.lat=g.lat; a.lon=g.lon; } }
+    if(jeton!==_agJeton) return; const o={}; agListe.forEach(a=>{ o[a.k]={nom:a.nom||null,adresse:a.adresse,tel:a.tel||null,contact:a.contact||null,siret:a.siret||null,lat:geoOk(a)?a.lat:null,lon:geoOk(a)?a.lon:null}; }); const h=horodatage(), base='fournisseurs/'+id+'/';
+    await db.ref().update({[base+'agences']:agListe.length?o:null,[base+'modifiePar']:h.modifiePar,[base+'modifieLe']:h.modifieLe}); const flou=agListe.filter(a=>!geoOk(a)).length;
+    toast(flou?`Enregistré. ${flou} adresse${flou>1?'s':''} non localisée${flou>1?'s':''}`:`${agListe.length} agence${agListe.length>1?'s':''} enregistrée${agListe.length>1?'s':''}`); if(agFile) passerAgence(); else fermer('overlay-agences');
+  }catch(e){ console.warn(e); alert('Enregistrement refusé par la base : '+e.message); } finally{ b.disabled=false; } }
+function agencesHTML(e){ const l=agencesDe(e); if(!l.length) return ''; return `<div class="f-notes-bloc"><div class="lab">Agences (${l.length})</div><div class="f-grille">${l.map(a=>`<div class="f-ligne"><div class="lab" style="text-transform:none;letter-spacing:0">${esc(a.nom||'Agence')}</div><div class="val">${esc(a.adresse)}${a.tel||a.contact?`<br>${esc(a.contact||'')}${a.contact&&a.tel?' · ':''}${a.tel?`<a href="tel:${esc(lienTel(a.tel))}">${esc(a.tel)}</a>`:''}`:''}</div></div>`).join('')}</div></div>`; }
+/* « loc nacelle Chatou », « béton près des Tilleuls » : agences proches du chantier cité */
+function reponseProche(c,r){ const geo=geoDe(c); if(!geo){ localiserManquants(c.id); return {texte:`Je n’ai pas encore la position de **${c.nom}**. ${c.adresse?'Je la cherche : repose la question dans un instant.':'Il manque son adresse.'}`}; }
+  const loc=r.metiers.some(m=>/^location|échafaudage/.test(m)), l=fournisseursProches(geo,loc?'location':null,r.lots.fournisseurs), quoi=r.metiers.length?' – '+r.metiers.slice(0,2).join(', '):'';
+  if(!l.length) return {texte:`Aucune agence localisée près de **${c.nom}**${quoi}.`,exemples:['Chantier '+c.nom]};
+  return {texte:`Au plus près de **${c.nom}**${quoi} :`,resultats:l.slice(0,5).map(({e,p})=>Object.assign({},e,{contact:`${p.a.nom||'Agence'}, à ${libKm(p.km)}`,contactRole:p.a.contact||'',tel:p.a.tel||e.tel}))}; }
 
 /* ===== EXPORT ===== */
 function exporterCSV(){
@@ -2068,7 +2196,7 @@ function colonnesExcel(type){ const st=type==='soustraitants', q=e=>e.qualites||
     ['Statut',e=>estEvite(e)?'À éviter':'Actif',11],
     [st?'Lots':'Lots',e=>texteLots(type,e,'\n'),34],
     ['Type d\'intervention',e=>libIntervention(e),19],
-    ...(type==='fournisseurs'?[['Achat / Location',e=>libOffre(e),18],['Matériel loué',e=>infosLoc(e).materiel,30],['Livraison chantier',e=>texteLivraison(e),17],['Délai location',e=>infosLoc(e).delai,16]]:[]),
+    ...(type==='fournisseurs'?[['Achat / Location',e=>libOffre(e),18],['Agences',e=>agencesDe(e).map(a=>[a.nom,a.adresse,a.tel].filter(Boolean).join(' – ')).join('\n'),44],['Matériel loué',e=>infosLoc(e).materiel,30],['Livraison chantier',e=>texteLivraison(e),17],['Délai location',e=>infosLoc(e).delai,16]]:[]),
     ...(st?[['Note moy. /5',e=>noteMoyenne(e)?Math.round(noteMoyenne(e)*10)/10:'',12],['Nb chantiers',e=>nbChantiers(e)||'',12],
       ...(estAchats()?[['Relation',e=>libRelation(e),12]]:[]),['Service Commercial',e=>e.consultAO?'Oui':'Non',17],['Chantiers luxe',e=>e.chantiersLuxe?'Oui':'Non',14],
       ['Taille de chantiers',e=>listeQ(q(e).tailles).map(k=>Q_TAILLES[k]?Q_TAILLES[k][0]:'').filter(Boolean).join(', '),26],
@@ -2262,7 +2390,7 @@ function feuilleHTML(e,type){
         ${st?ligne('Service Commercial',e.consultAO?'Oui':'Non'):''}
         ${st?ligne('Chantiers luxe',e.chantiersLuxe?'Oui':'Non'):''}
       </div>
-      ${chantiersDeHTML(e,type)}
+      ${type==='fournisseurs'?agencesHTML(e):''}${chantiersDeHTML(e,type)}
       ${histoHtml}
       ${(st&&e.qualites)?`<div class="f-notes-bloc"><div class="lab">Qualités</div><div class="f-grille">
         ${ligne('Taille de chantiers',texteTailles(e.qualites))}${ligne('Type de travaux',texteTravaux(e.qualites))}${ligne('Milieu occupé',texteOuiNon(e.qualites.milieuOccupe))}${ligne('Études',texteOuiNon(e.qualites.etudes))}</div></div>`:''}
@@ -2623,7 +2751,7 @@ function rechercheLocale(q){
   if(/^(sans les criteres|reset|recommence|nouvelle recherche|on recommence)/.test(n)){ if(iaContexte){ const c=iaContexte.c; c.f={}; c.filtres=[]; c.noteMin=0; return repondre(c); } }
   if(/^voir les .*eviter/.test(n)&&iaContexte){ const c=iaContexte.c; c.veutEvites=true; return repondre(c); }
   if(n&&n.split(/\s+/).every(w=>/^(merci|mercii+|ok|okay|okk+|super|parfait|top|nickel|genial|cool|bien|tres|beaucoup|thanks|thx|ca marche|impec|impeccable|nikel|parfait)$/.test(w))) return { texte:"Avec plaisir 👍 Autre chose ?" };
-  if(/^(aide|help|que sais tu faire|tu sais faire quoi|comment ca marche)/.test(n)) return { texte:`Tu peux me demander :\n• un métier : « un couvreur », « plaquiste »\n• un prestataire : « nettoyage de chantier », « gardiennage »\n• un nom : « numéro de Lider Sols », « mail de Serhat »\n• avec des critères : « peintre milieu occupé », « électricien 4 étoiles », « maçon grands chantiers »\n• le classement : « le meilleur carreleur »\n• un chantier : « qui fait la peinture à Chatou », « chantier Chatou »\n• un comptage : « combien de sous-traitants en peinture »\n${accesBE()?'• un bureau d’études : « BE structure », « le meilleur BE fluides », « un acousticien »\n':''}• en abrégé, comme sur le chantier : « plb », « elec », « ba13 », « loc nacelle », « num ferrailleur », « bpe dispo », « sst peint occ »\n• puis affiner : « et avec email », « et en réhab »`, exemples:["Un plombier","Le meilleur peintre"] };
+  if(/^(aide|help|que sais tu faire|tu sais faire quoi|comment ca marche)/.test(n)) return { texte:`Tu peux me demander :\n• un métier : « un couvreur », « plaquiste »\n• un prestataire : « nettoyage de chantier », « gardiennage »\n• un nom : « numéro de Lider Sols », « mail de Serhat »\n• avec des critères : « peintre milieu occupé », « électricien 4 étoiles », « maçon grands chantiers »\n• le classement : « le meilleur carreleur »\n• un chantier : « qui fait la peinture à Chatou », « chantier Chatou »\n• l’agence la plus proche : « loc nacelle Chatou », « fournisseur béton Chatou »\n• un comptage : « combien de sous-traitants en peinture »\n${accesBE()?'• un bureau d’études : « BE structure », « le meilleur BE fluides », « un acousticien »\n':''}• en abrégé, comme sur le chantier : « plb », « elec », « ba13 », « loc nacelle », « num ferrailleur », « bpe dispo », « sst peint occ »\n• puis affiner : « et avec email », « et en réhab »`, exemples:["Un plombier","Le meilleur peintre"] };
   const surChantier=reponseChantier(q); if(surChantier) return surChantier;
   const c=analyserQuestion(q);
   const relance=iaContexte&&(/^(et|mais|plutot|seulement|uniquement|juste|que|parmi eux|parmi)\b/.test(n)||(!aDesLots(c)&&!c.type&&!c.tokens.length&&(Object.keys(c.f).length||c.tri||c.noteMin||c.infoVoulue)));
