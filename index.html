@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
+<!-- Le navigateur refuse tout script, envoi ou cadre vers une adresse qui n’est pas dans cette liste. Nouveau service = l’ajouter ici. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://apis.google.com https://*.firebasedatabase.app; worker-src 'self' blob:; connect-src 'self' https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://recherche-entreprises.api.gouv.fr https://data.geopf.fr; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; manifest-src 'self'; frame-src blob: https://base-achat-sst-lab.firebaseapp.com https://apis.google.com https://*.firebasedatabase.app; object-src blob:; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<script>if(window.top!==window.self){ document.documentElement.style.display="none"; } /* site affiché dans la page de quelqu’un d’autre : rien n’est montré */</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#1b2430" />
 <meta name="color-scheme" content="light" />
@@ -140,6 +144,8 @@
   .carte:hover .actions { opacity:1; }
   .ico-btn { border:none; background:none; cursor:pointer; padding:5px; border-radius:6px; color:var(--gris-clair); display:flex; }
   .ico-btn:hover { background:#f0f1f3; color:var(--accent); }
+  .ico-btn.fav svg { width:18px; height:18px; flex-shrink:0; } .ico-btn.fav:hover { background:#fff6ea; } .ico-btn.fav:hover svg path { stroke:#f2a03d; }
+  #btn-fav-fiche svg { width:16px; height:16px; flex-shrink:0; } #btn-fav-fiche[hidden] { display:none; }
   .ico-btn.suppr:hover { color:#dc2626; background:#fef2f2; }
   .infos { margin-top:13px; display:flex; flex-direction:column; gap:6px; font-size:13px; }
   .info { display:flex; align-items:flex-start; gap:8px; color:#374151; text-decoration:none; }
@@ -523,6 +529,10 @@
   .ch-act { display:flex; gap:6px; align-items:center; justify-content:flex-end; flex-wrap:wrap; } .ch-act .btn { padding:8px 12px; font-size:13px; font-family:inherit; text-decoration:none; white-space:nowrap; }
   .ch-act .appel { background:#15803d; border-color:#15803d; color:#fff; } .ch-act .appel:hover { background:#166534; }
   .ch-bandeau { background:#fff7ed; border:1px solid #fed7aa; color:#92400e; border-radius:11px; padding:11px 15px; font-size:13.5px; margin-bottom:14px; line-height:1.45; }
+  .bandeau-reseau { display:none; position:sticky; top:0; z-index:40; background:#fff4e0; color:#7a4a00; border-bottom:1px solid #f2d9a8; font-size:13.5px; font-weight:500; line-height:1.4; padding:calc(10px + env(safe-area-inset-top,0px)) 30px 10px; } .bandeau-reseau.ouvert { display:block; } @media (max-width:700px){ .bandeau-reseau { padding-left:14px; padding-right:14px; } }
+  .sauv-ligne { display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap; padding:12px 0; border-top:1px solid #f1f2f4; font-size:14px; } .sauv-ligne b::first-letter { text-transform:uppercase; } .sauv-ligne b { display:inline-block; } .sauv-ligne .mut { font-size:13px; margin-top:2px; } .sauv-act { display:flex; gap:8px; }
+  .ch-montant { font-weight:700; color:#15803d; } .ch-lot .vendu { font-size:13px; font-weight:600; color:#15803d; margin-top:3px; font-variant-numeric:tabular-nums; } .ch-lot .marge { font-size:12.5px; color:#374151; margin-top:2px; font-variant-numeric:tabular-nums; } .ch-lot .marge.ko { color:#b42318; font-weight:600; } .ch-lot .meta.signe { color:#374151; font-weight:600; } .ch-bilan { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:13.5px; margin:-3px 0 11px; line-height:1.45; } .ch-bilan .ko { color:#b42318; font-weight:600; }
+  .ch-ventes { display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; } .ch-ventes label { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; } .ch-ventes label span { min-width:0; overflow-wrap:anywhere; } .ch-ventes input { width:120px; flex-shrink:0; text-align:right; padding:8px 10px; border:1px solid #d1d5db; border-radius:8px; font:inherit; } @media (max-width:700px){ .ch-ventes { grid-template-columns:1fr; } .ch-ventes input { width:145px; min-height:44px; font-size:16px; } }
   .ch-prevus { display:flex; flex-wrap:wrap; gap:7px; max-height:220px; overflow-y:auto; }
   .ch-prevus label { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; padding:6px 11px; border:1px solid var(--bord); border-radius:8px; cursor:pointer; background:#fff; }
   .ch-prevus input { accent-color:var(--accent); margin:0; }
@@ -785,10 +795,11 @@
       <div class="sb-item" id="sb-verrou" style="display:none" onclick="reglerVerrou()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="txt-verrou">Verrouillage</span></div>
       <div class="sb-item" id="sb-installer" onclick="installerApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg><span>Installer l'application</span></div>
     </div>
-    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v46</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
+    <div class="sb-foot"><div id="user-mail" style="color:#c7d2de;margin-bottom:4px;word-break:break-all;font-size:11px"></div><div class="badge-lecture" title="Tu peux consulter ces fiches mais pas les modifier">Lecture seule</div>Entreprise générale · TCE — Orgeval (78)<br><span title="Version de l'outil — recharge la page (Ctrl+F5) si ce numéro n'est pas le dernier" style="font-size:11px;opacity:.75">Version <span class="num-version">v46</span></span><br><button class="sb-logout" onclick="exporterBase()" title="Télécharger une sauvegarde complète de la base (JSON)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Exporter la base</button><br><button class="sb-logout" id="sb-sauv" style="margin-top:6px" onclick="ouvrirSauvegardes()" title="Sauvegardes automatiques de la base"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Sauvegardes</button><br><button class="sb-logout" style="margin-top:6px" onclick="seDeconnecter()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Se déconnecter</button></div>
   </aside>
 
   <div class="main">
+    <div class="bandeau-reseau" id="bandeau-reseau" role="status"></div>
     <div class="topbar">
       <button class="burger" type="button" onclick="ouvrirMenu()" title="Menu" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <div class="titres"><h1 id="titre-section">Fournisseurs</h1><div class="st" id="soustitre-section">Répertoire achats classé par lot</div></div>
@@ -988,8 +999,10 @@
       <label class="champ"><span>Téléphone du conducteur</span><input id="ch-conduc-tel" inputmode="tel" /></label></div>
     <div class="duo"><label class="champ"><span>Début</span><input id="ch-debut" placeholder="Ex : 01/2027" /></label>
       <label class="champ"><span>Fin prévue</span><input id="ch-fin" placeholder="Ex : 12/2027" /></label></div>
-    <div class="champ"><span class="champ-lab">Lots sous-traités sur ce chantier</span><div class="ch-prevus" id="ch-prevus"></div>
+    <label class="champ zone-ventes"><span>Montant vendu du projet (€ HT)</span><input id="ch-vente" inputmode="decimal" placeholder="Ex : 1 250 000 ou 1,25 M" /></label>
+    <div class="champ"><span class="champ-lab">Lots sous-traités sur ce chantier</span><div class="ch-prevus" id="ch-prevus" onchange="rendreVentesForm()"></div>
       <div class="mut" style="font-size:12px;margin-top:7px">Coche les lots prévus : ils s’affichent « à attribuer » tant qu’aucune entreprise n’est choisie. Un lot déjà attribué se retire depuis la fiche du chantier.</div></div>
+    <div class="champ zone-ventes"><span class="champ-lab">Montant vendu par LAB pour chaque lot (€ HT)</span><div class="ch-ventes" id="ch-ventes"></div></div>
     <label class="champ"><span>Notes</span><textarea id="ch-notes" rows="3" placeholder="Accès, horaires, code portail…"></textarea></label>
   </div>
   <div class="modale-bas"><button class="btn" onclick="fermer('overlay-chantier')">Annuler</button><button class="btn btn-primaire" onclick="enregistrerChantier()">Enregistrer</button></div>
@@ -999,11 +1012,14 @@
 <div class="overlay" id="overlay-affect"><div class="modale">
   <div class="modale-haut"><h2 id="af-titre">Ajouter un sous-traitant</h2><button class="ico-btn" onclick="fermer('overlay-affect')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="modale-corps">
-    <label class="champ"><span>Lot *</span><select id="af-lot" onchange="remplirAffectSst()"></select></label>
-    <label class="champ"><span>Entreprise</span><select id="af-sst"></select></label>
+    <label class="champ"><span>Lot *</span><select id="af-lot" onchange="remplirAffectSst();remplirAffectVente()"></select></label>
+    <label class="champ"><span>Entreprise</span><select id="af-sst" onchange="remplirAffectMarche()"></select></label>
     <div class="duo"><label class="champ"><span>Contact sur ce chantier (facultatif)</span><input id="af-contact" placeholder="Ex : chef d’équipe" /></label>
       <label class="champ"><span>Son téléphone</span><input id="af-tel" inputmode="tel" /></label></div>
     <div class="mut" style="font-size:12px;margin-top:-6px">Laissé vide, c’est le contact de la fiche entreprise qui s’affiche.</div>
+    <label class="champ zone-ventes"><span>Montant vendu par LAB pour ce lot (€ HT)</span><input id="af-vente" oninput="apercuMarge()" inputmode="decimal" placeholder="Ex : 185 000" /></label>
+    <label class="champ" id="zone-marche"><span>Montant signé avec ce sous-traitant (€ HT)</span><input id="af-marche" inputmode="decimal" placeholder="Ex : 160 000" oninput="apercuMarge()" /></label>
+    <div class="mut" id="af-marge" style="font-size:13px"></div>
     <label class="champ"><span>Remarque</span><input id="af-rem" placeholder="Ex : bâtiment A seulement" /></label>
   </div>
   <div class="modale-bas"><button class="btn" onclick="fermer('overlay-affect')">Annuler</button><button class="btn btn-primaire" onclick="enregistrerAffect()">Enregistrer</button></div>
@@ -1064,6 +1080,16 @@
   <div class="modale-bas"><button class="btn" id="tar-suppr" style="margin-right:auto" onclick="supprimerTarif()">Supprimer</button><button class="btn" onclick="fermer('overlay-tarif')">Annuler</button><button class="btn btn-primaire" id="tar-ok" onclick="enregistrerTarif()">Enregistrer</button></div>
 </div></div>
 
+<!-- Modale sauvegardes -->
+<div class="overlay" id="overlay-sauv"><div class="modale">
+  <div class="modale-haut"><h2>Sauvegardes</h2><button class="ico-btn" aria-label="Fermer" onclick="fermer('overlay-sauv')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modale-corps">
+    <div class="mut" style="font-size:13px;line-height:1.5">Une sauvegarde se fait chaque jour où un compte Achats ouvre le site. On garde les 30 derniers jours, puis une par mois pendant un an. Personne ne peut effacer une sauvegarde de moins de 30 jours, même un compte Achats. Les PDF de tarifs n’y sont pas.</div>
+    <div id="sauv-liste"></div>
+  </div>
+  <div class="modale-bas"><button class="btn" onclick="fermer('overlay-sauv')">Fermer</button><button class="btn btn-primaire" onclick="sauvegarderMaintenant(this)">Sauvegarder maintenant</button></div>
+</div></div>
+
 <!-- Modale corbeille -->
 <div class="overlay" id="overlay-corbeille"><div class="modale">
   <div class="modale-haut"><h2>Corbeille</h2><button class="ico-btn" onclick="fermer('overlay-corbeille')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1089,7 +1115,8 @@
 <div class="overlay" id="overlay-pdf"><div class="modale-pdf">
   <div class="pdf-bar">
     <span class="titre" id="pdf-titre">Aperçu de la fiche contact</span>
-    <button class="btn" style="margin-left:auto" onclick="fermer('overlay-pdf')">Fermer</button>
+    <button class="btn" id="btn-fav-fiche" style="margin-left:auto" onclick="favoriFiche()" hidden></button>
+    <button class="btn" id="btn-fermer-fiche" onclick="fermer('overlay-pdf')">Fermer</button>
     <button class="btn btn-primaire" onclick="imprimerFiche()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer / PDF</button>
   </div>
   <div class="pdf-scroll" id="pdf-contenu"></div>
@@ -1106,9 +1133,9 @@
   <div class="ia-saisie"><button type="button" class="micro" id="ia-micro" title="Dicter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button><input id="ia-input" placeholder="Ex : un peintre en milieu occupé…" enterkeyhint="search" autocomplete="off" onkeydown="if(event.key==='Enter')envoyerIA()" /><button onclick="envoyerIA()" title="Envoyer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script>
 /* ===== CONFIG ===== */
 /* Base Achats & Commercial de LAB — projet Firebase dédié base-achat-sst-lab (indépendant du CRM). */
@@ -1118,7 +1145,6 @@ const firebaseConfig = {
   projectId:"base-achat-sst-lab", storageBucket:"base-achat-sst-lab.firebasestorage.app",
   messagingSenderId:"708989725802", appId:"1:708989725802:web:3bc720a9c6678bcb62ae13"
 };
-const IA_CONFIG = { cleApi:"", modele:"claude-sonnet-4-6" };
 
 /* Listes de lots DIFFÉRENTES selon le type */
 const LOTS_FOURNISSEURS = [
@@ -1173,7 +1199,7 @@ function estPresta(t){ return t==='prestataires'; }
 /* ===== FOURNISSEURS : ACHAT / LOCATION =====
    Champ "offre" sur la fiche fournisseur : 'achat' (défaut si absent), 'location' ou 'les2'.
    Un fournisseur 'les2' apparaît dans les deux sous-onglets. */
-const VERSION='v48'; // à incrémenter à chaque mise en ligne
+const VERSION='v49'; // à incrémenter à chaque mise en ligne
 let sousOngletF='achat';
 const LIB_OFFRE={achat:'Achat',location:'Location',les2:'Achat et location'};
 function offreDe(e){ return (e&&(e.offre==='location'||e.offre==='les2'))?e.offre:'achat'; }
@@ -1214,12 +1240,13 @@ try {
     if(u){
       document.getElementById('login-overlay').style.display='none';
       document.getElementById('user-mail').textContent=u.email||'';
+      { const vu=Number(lireLocal('lab-vu'))||0; if(!connexionManuelle&&vu&&Date.now()-vu>30*86400000){ ecrireLocal('lab-vu',null); auth.signOut(); return; } ecrireLocal('lab-vu',Date.now()); }
       if(connexionManuelle){ connexionManuelle=false; deverrouille=true; }
       if(verrouActif()&&!deverrouille){ afficherVerrou(true); return; } // aucune donnée n'est chargée avant le déverrouillage
       demarrer();
     } else {
       deverrouille=false; document.getElementById('verrou').classList.remove('ouvert');
-      debrancher();
+      effacerCopie(); debrancher();
       document.getElementById('login-overlay').style.display='flex';
     }
   });
@@ -1248,17 +1275,19 @@ function seDeconnecter(){ if(auth) auth.signOut(); }
 let accesRefuse=false;
 function refusAcces(err){ console.warn('Accès refusé',err); if(accesRefuse) return; accesRefuse=true; debrancher(); if(auth) auth.signOut();
   setTimeout(()=>{ document.getElementById('login-err').textContent='Ce compte n\u2019est pas autorisé à accéder à la base. Contacte l\u2019administrateur.'; },50); }
-function debrancher(){ if(!db) return; ['lots','fournisseurs','soustraitants','prestataires','bureauxetudes','chantiers','achats/relation'].forEach(k=>db.ref(k).off()); document.getElementById('sb-be').style.display='none'; brancheFait=false; relations={};
+function debrancher(){ if(!db) return; ['lots','fournisseurs','soustraitants','prestataires','bureauxetudes','chantiers','achats/relation','ventes','marches','.info/connected'].forEach(k=>db.ref(k).off()); vivant.clear(); clearTimeout(_minReseau); horsReseau=false; copieLe=null; document.getElementById('bandeau-reseau').classList.remove('ouvert'); document.getElementById('sb-be').style.display='none'; brancheFait=false; relations={}; ventes={}; marches={};
   entreprises={fournisseurs:{},soustraitants:{},prestataires:{},bureauxetudes:{}}; corbeille={fournisseurs:{},soustraitants:{},prestataires:{},bureauxetudes:{}}; lots={fournisseurs:{},soustraitants:{},prestataires:{},bureauxetudes:{}}; try{ rendre(); majKpis(); }catch(e){} }
 function brancher(){
-  relations={}; majVisibiliteAchats();
+  relations={}; vivant.clear(); suivreReseau(); majVisibiliteAchats();
   document.getElementById('sb-be').style.display=accesBE()?'':'none';
   if(accesBE()) db.ref('bureauxetudes').on('value',s=>{ repartirCorbeille('bureauxetudes',s.val()); majKpis(); rendre(); },err=>console.warn('bureauxetudes',err));
-  if(estAchats()) db.ref('achats/relation').on('value',s=>{ relations=s.val()||{}; rendre(); },err=>console.warn('achats/relation',err));
+  ventes={}; if(voitVentes()) db.ref('ventes').on('value',s=>{ ventes=s.val()||{}; donneeArrivee('ventes'); if(ongletActif==='chantiers') rendre(); },err=>console.warn('ventes',err));
+  marches={}; if(voitMarches()) db.ref('marches').on('value',s=>{ marches=s.val()||{}; donneeArrivee('marches'); if(ongletActif==='chantiers') rendre(); },err=>console.warn('marches',err));
+  if(estAchats()) db.ref('achats/relation').on('value',s=>{ relations=s.val()||{}; donneeArrivee('relation'); rendre(); },err=>console.warn('achats/relation',err));
   // Chantiers : erreur de lecture = simple avertissement (règles pas encore publiées)
   db.ref('chantiers').on('value',s=>{ repartirCorbeille('chantiers',s.val()); majKpis(); rendre(); },err=>{ console.warn('chantiers',err); toast('Chantiers : accès refusé par Firebase — publie les nouvelles règles.'); });
   db.ref('lots').on('value',s=>{
-    lots=s.val()||{}; lots.fournisseurs=lots.fournisseurs||{}; lots.soustraitants=lots.soustraitants||{}; lots.prestataires=lots.prestataires||{}; lots.bureauxetudes=lots.bureauxetudes||{};
+    donneeArrivee('lots'); lots=s.val()||{}; lots.fournisseurs=lots.fournisseurs||{}; lots.soustraitants=lots.soustraitants||{}; lots.prestataires=lots.prestataires||{}; lots.bureauxetudes=lots.bureauxetudes||{};
     if(!Object.keys(lots.fournisseurs).length) semer('fournisseurs',LOTS_FOURNISSEURS);
     if(!Object.keys(lots.soustraitants).length) semer('soustraitants',LOTS_SOUSTRAITANTS);
     if(!Object.keys(lots.prestataires).length) semer('prestataires',LOTS_PRESTATAIRES);
@@ -1338,9 +1367,9 @@ function avatar(nom){ const p=String(nom||'?').trim().split(/\s+/); const init=(
   const h=[...String(nom||'')].reduce((a,c)=>a+c.charCodeAt(0),0); return {init:init.toUpperCase(),coul:COULEURS[h%COULEURS.length]}; }
 
 /* ===== NOTES / ÉTOILES ===== */
-function etoileSVG(plein){ return plein
+function etoileSVG(plein,contour){ return plein
   ? '<svg viewBox="0 0 24 24" fill="#f2a03d"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>'
-  : '<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.6"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>'; }
+  : '<svg viewBox="0 0 24 24" fill="none" stroke="'+(contour||'#cbd5e1')+'" stroke-width="1.8"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>'; }
 function etoiles(note){ note=Number(note)||0; let s='<span class="note-etoiles">'; for(let i=1;i<=5;i++) s+=etoileSVG(i<=note); return s+'</span>'; }
 let interventionsForm=[];
 // ===== Statut, traçabilité, doublons, contrôles de saisie =====
@@ -1353,7 +1382,7 @@ const CAPACITE_SEUILS={ aise:0.25, vigilance:0.50 }; // ≤ 25 % : à l'aise · 
 const TRANCHES_EFFECTIF={NN:'Non renseigné','00':'0 salarié','01':'1 ou 2 salariés','02':'3 à 5 salariés','03':'6 à 9 salariés','11':'10 à 19 salariés','12':'20 à 49 salariés','21':'50 à 99 salariés','22':'100 à 199 salariés','31':'200 à 249 salariés','32':'250 à 499 salariés','41':'500 à 999 salariés','42':'1 000 à 1 999 salariés','51':'2 000 à 4 999 salariés','52':'5 000 à 9 999 salariés','53':'10 000 salariés et plus'};
 function lireMontant(v){ let s=String(v==null?'':v).trim().toLowerCase().replace(/€|eur|euros?|ht/g,'').replace(/\s| | /g,''); if(!s) return null;
   let mult=1; if(/(m|millions?|mio)$/.test(s)){ mult=1e6; s=s.replace(/(m|millions?|mio)$/,''); } else if(/(k|ke|milliers?)$/.test(s)){ mult=1e3; s=s.replace(/(k|ke|milliers?)$/,''); }
-  s=s.replace(/,/g,'.'); if((s.match(/\./g)||[]).length>1) s=s.replace(/\./g,''); const n=parseFloat(s); return isFinite(n)?Math.round(n*mult):null; }
+  s=s.replace(/,/g,'.'); if((s.match(/\./g)||[]).length>1) s=s.replace(/\./g,''); if(mult===1&&/^\d{1,3}\.\d{3}$/.test(s)) s=s.replace('.',''); const n=parseFloat(s); return isFinite(n)?Math.round(n*mult):null; }
 function fmtMontant(n){ if(n==null||!isFinite(n)) return ''; const a=Math.abs(n), sg=n<0?'-':'';
   if(a>=1e6) return sg+(a/1e6).toLocaleString('fr-FR',{maximumFractionDigits:a>=1e7?1:2})+' M€';
   if(a>=1e3) return sg+Math.round(a/1e3).toLocaleString('fr-FR')+' k€'; return sg+Math.round(a).toLocaleString('fr-FR')+' €'; }
@@ -1395,16 +1424,16 @@ const FOURNISSEURS_EMAILS=['amouchel@aborgeval.fr','solsen@aborgeval.fr'];
 function estRefFournisseurs(){ const m=(auth&&auth.currentUser&&auth.currentUser.email||'').toLowerCase(); return FOURNISSEURS_EMAILS.includes(m); }
 function estEtudes(){ const m=(auth&&auth.currentUser&&auth.currentUser.email||'').toLowerCase(); return ETUDES_EMAILS.includes(m); }
 function accesBE(){ return !!(auth&&auth.currentUser); } // tous les comptes voient les bureaux d'études (lecture seule sauf Études + responsables)
-function estAchats(){ const m=(auth&&auth.currentUser&&auth.currentUser.email||'').toLowerCase(); return ACHATS_EMAILS.includes(m); }
+function estAchats(){ if(copieLe&&!vivant.has('relation')) return false; /* copie hors réseau : statuts et montants inconnus, donc masqués */ const m=(auth&&auth.currentUser&&auth.currentUser.email||'').toLowerCase(); return ACHATS_EMAILS.includes(m); }
 function idSst(e){ if(!e) return ''; if(e.id) return e.id; const s=entreprises.soustraitants||{}; return Object.keys(s).find(k=>s[k]===e)||''; }
 function relation(e){ return relations[idSst(e)]==='nouveau'?'nouveau':'habitue'; }
-function peutModifier(type){ type=type||ongletActif;
+function peutModifier(type){ type=type||ongletActif; if(horsReseau) return false;
   if(type==='dashboard') return TYPES.some(t=>peutModifier(t));
   if(estAchats()) return true;
   if(estBE(type)) return estEtudes();
   if(type==='fournisseurs') return estRefFournisseurs();
   return false; }
-function majVisibiliteAchats(){ const a=estAchats(), st=(ongletActif==='soustraitants'); document.body.classList.toggle('lecture-seule',!peutModifier());
+function majVisibiliteAchats(){ document.getElementById('sb-sauv').style.display=estAchats()?'':'none'; const a=estAchats(), st=(ongletActif==='soustraitants'); document.body.classList.toggle('lecture-seule',!peutModifier());
   document.getElementById('btn-consult').style.display=(a&&st)?'':'none';
   const fr=document.getElementById('filtre-rel'); fr.style.display=(a&&st)?'':'none'; if(!(a&&st)){ fr.value='tous'; fr.classList.remove('actif'); } }
 function estHabitue(e){ return relation(e)==='habitue'; }
@@ -1483,18 +1512,71 @@ function formaterSiret(v){ const brut=String(v||'').trim(), d=brut.replace(/\D/g
 function emailValide(v){ return !v||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v); }
 function telValide(v){ if(!v) return true; const d=v.replace(/[\s.\-()]/g,''); return /^(0[1-9]\d{8}|\+33[1-9]\d{8}|0033[1-9]\d{8})$/.test(d); }
 // ===== Export complet de la base (sauvegarde) =====
-async function exporterBase(){
-  let tarifs={}; try{ tarifs=await tousTarifs(); }catch(e){ console.warn('tarifs',e); }
-  const data={ exporteLe:new Date().toISOString(), exportePar:utilisateurCourant(), lots, tarifs, fournisseurs:Object.assign({},entreprises.fournisseurs,corbeille.fournisseurs), soustraitants:Object.assign({},entreprises.soustraitants,corbeille.soustraitants) };
-  data.prestataires=Object.assign({},entreprises.prestataires,corbeille.prestataires);
-  data.chantiers=Object.assign({},entreprises.chantiers,corbeille.chantiers);
-  if(accesBE()) data.bureauxetudes=Object.assign({},entreprises.bureauxetudes,corbeille.bureauxetudes);
-  const nb=Object.keys(data.fournisseurs||{}).length+Object.keys(data.soustraitants||{}).length+Object.keys(data.prestataires||{}).length+Object.keys(data.bureauxetudes||{}).length;
-  if(!nb&&!confirm('La base semble vide. Exporter quand même ?')) return;
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}), a=document.createElement('a'), d=new Date();
-  a.href=URL.createObjectURL(blob); a.download=`sauvegarde-base-achats-LAB_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
-}
+/* ===== HORS RÉSEAU =====
+   Dernière liste de contacts chargée, gardée sur l'appareil (localStorage). Jamais de prix, de montants ni d'infos réservées aux Achats dedans.
+   Effacée à la déconnexion, si le compte change ou n'a plus accès, et ignorée après 30 jours. Hors réseau, tout est en lecture seule. */
+const CLE_COPIE='lab-copie', JOURS_COPIE=30;
+let horsReseau=false, copieLe=null, _minCopie=null, _minReseau=null;
+const vivant=new Set();
+function effacerCopie(){ clearTimeout(_minCopie); try{ localStorage.removeItem(CLE_COPIE); }catch(e){} }
+function donneeArrivee(k){ vivant.add(k); if(TYPES.concat('chantiers').every(t=>vivant.has(t))&&copieLe){ copieLe=null; majReseau(); } clearTimeout(_minCopie); _minCopie=setTimeout(()=>{ garderCopie(); sauvegardeAuto(); },4000); }
+function garderCopie(){ const u=auth&&auth.currentUser; if(!u||!['lots','fournisseurs','soustraitants'].every(k=>vivant.has(k))) return;
+  const e={}; Object.keys(entreprises).forEach(t=>{ if(vivant.has(t)) e[t]=entreprises[t]; });
+  try{ localStorage.setItem(CLE_COPIE,JSON.stringify({qui:u.uid||u.email,le:Date.now(),lots,entreprises:e})); }catch(x){ console.warn('copie hors réseau',x); effacerCopie(); } }
+function chargerCopie(){ const u=auth&&auth.currentUser; if(!u) return; let c=null; try{ c=JSON.parse(localStorage.getItem(CLE_COPIE)||'null'); }catch(e){}
+  if(!c) return; if(c.qui!==(u.uid||u.email)||Date.now()-c.le>JOURS_COPIE*86400000){ effacerCopie(); return; }
+  let mis=false; if(!vivant.has('lots')){ lots=Object.assign({fournisseurs:{},soustraitants:{},prestataires:{},bureauxetudes:{}},c.lots); mis=true; }
+  Object.entries(c.entreprises||{}).forEach(([t,v])=>{ if(!vivant.has(t)){ entreprises[t]=v||{}; mis=true; } });
+  if(mis){ copieLe=c.le; remplirFiltreLot(); majKpis(); } }
+function suivreReseau(){ db.ref('.info/connected').on('value',s=>{ clearTimeout(_minReseau); if(s.val()){ if(horsReseau){ horsReseau=false; majReseau(); } }
+  else _minReseau=setTimeout(()=>{ if(!auth.currentUser) return; horsReseau=true; chargerCopie(); majReseau(); },navigator.onLine===false?300:5000); }); }
+function majReseau(){ const b=document.getElementById('bandeau-reseau'); b.classList.toggle('ouvert',horsReseau); if(horsReseau){ const d=copieLe?new Date(copieLe):null, vide=!Object.keys(entreprises.soustraitants||{}).length&&!Object.keys(entreprises.fournisseurs||{}).length;
+    b.textContent=vide?'Pas de réseau. Aucune liste n’est enregistrée sur cet appareil : ouvre le site une fois avec du réseau.':`Pas de réseau. ${d?`Contacts enregistrés le ${d.toLocaleDateString('fr-FR')} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':','h')}. `:''}Tu peux chercher et appeler, mais pas modifier.`; }
+  majVisibiliteAchats(); majBadgeCorbeille(); rendre(); }
+
+/* ===== SAUVEGARDES AUTOMATIQUES =====
+   Une par jour, dès qu'un compte Achats ouvre le site : sauvegardes/{clé} = { json, le } et sauvegardesIndex/{clé} = { le, par, nb, taille }.
+   On garde les 30 derniers jours, puis une par mois pendant un an. Les PDF de tarifs n'y sont pas. */
+let _sauvJour='', _sauvEnCours=false;
+function peutSauver(){ return !!db&&estAchats()&&!horsReseau; }
+function baseComplete(){ return ['lots','fournisseurs','soustraitants','prestataires','bureauxetudes','chantiers','relation','ventes','marches'].every(k=>vivant.has(k)); }
+async function donneesBase(){ const o=t=>Object.assign({},entreprises[t],corbeille[t]), tarifs=await tousTarifs();
+  const d={ exporteLe:new Date().toISOString(), exportePar:utilisateurCourant(), lots, tarifs, fournisseurs:o('fournisseurs'), soustraitants:o('soustraitants'), prestataires:o('prestataires'), chantiers:o('chantiers') };
+  if(accesBE()) d.bureauxetudes=o('bureauxetudes'); if(voitVentes()) d.ventes=ventes; if(voitMarches()) d.marches=marches; if(estAchats()) d.relations=relations; return d; }
+function nbFiches(d){ return ['fournisseurs','soustraitants','prestataires','bureauxetudes'].reduce((n,t)=>n+Object.values(d[t]||{}).filter(e=>e&&!e.supprime).length,0); }
+async function lireIndexSauv(){ return (await db.ref('sauvegardesIndex').once('value')).val()||{}; }
+async function sauvegardeAuto(){ const j=jourLocal(); if(_sauvEnCours||_sauvJour===j||!peutSauver()||!baseComplete()) return; _sauvEnCours=true;
+  try{ const ix=await lireIndexSauv(); if(!ix[j]){ await ecrireSauvegarde(j); ix[j]={}; const v=sauvegardesATrier(Object.keys(ix),j); if(v.length){ const m={}; v.forEach(k=>{ m['sauvegardes/'+k]=null; m['sauvegardesIndex/'+k]=null; }); await db.ref().update(m); } } _sauvJour=j; }catch(e){ console.warn('sauvegarde',e); if(/permission|denied/i.test(e.message||'')) _sauvJour=j; } _sauvEnCours=false; }
+async function ecrireSauvegarde(cle){ if(!baseComplete()) throw new Error('la base n’est pas entièrement chargée'); _tousTarifs=null; const d=await donneesBase(), nb=nbFiches(d); if(!nb) throw new Error('la base semble vide'); const json=JSON.stringify(d);
+  await db.ref().update({['sauvegardes/'+cle]:{json,le:d.exporteLe,t:firebase.database.ServerValue.TIMESTAMP},['sauvegardesIndex/'+cle]:{le:d.exporteLe,par:d.exportePar,nb,taille:json.length,t:firebase.database.ServerValue.TIMESTAMP}}); }
+// Clés à effacer : au-delà de 30 jours on ne garde que la première de chaque mois, et rien au-delà d'un an
+function sauvegardesATrier(cles,j){ const age=k=>Math.round((Date.parse(j)-Date.parse(k.slice(0,10)))/86400000), mois=new Set(); return cles.sort().filter(k=>{ const a=age(k); if(a<=31) return false; if(a>366) return true; const m=k.slice(0,7); if(mois.has(m)) return true; mois.add(m); return false; }); }
+function ouvrirSauvegardes(){ document.getElementById('overlay-sauv').classList.add('ouvert'); rendreSauvegardes(); }
+async function rendreSauvegardes(){ const z=document.getElementById('sauv-liste'); if(horsReseau){ z.innerHTML='<div class="mut">Disponible avec du réseau.</div>'; return; } z.innerHTML='<div class="mut">Chargement…</div>';
+  try{ const l=Object.entries(await lireIndexSauv()).sort((a,b)=>String(b[1].le).localeCompare(String(a[1].le))); z.innerHTML=l.length?l.map(([k,s])=>{ const d=new Date(s.le); return `<div class="sauv-ligne"><div><b>${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':','h')}</b><div class="mut">${Number(s.nb)||0} fiches${/avant/.test(k)?', juste avant une restauration':''}</div></div><div class="sauv-act"><button class="btn" onclick="telechargerSauvegarde('${esc(k)}')">Télécharger</button><button class="btn" onclick="restaurerSauvegarde('${esc(k)}')">Restaurer</button></div></div>`; }).join(''):'<div class="mut">Aucune sauvegarde pour l’instant. La première se fait toute seule quelques secondes après l’ouverture du site.</div>'; }
+  catch(e){ console.warn(e); z.innerHTML='<div class="mut">Sauvegardes indisponibles : les nouvelles règles Firebase (sauvegardes) doivent être publiées.</div>'; } }
+async function sauvegarderMaintenant(b){ if(!peutSauver()) return; b.disabled=true; try{ const h=new Date(); await ecrireSauvegarde(jourLocal()+'-'+String(h.getHours()).padStart(2,'0')+String(h.getMinutes()).padStart(2,'0')); toast('Sauvegarde enregistrée'); }catch(e){ alert('Sauvegarde impossible : '+e.message); } b.disabled=false; rendreSauvegardes(); }
+async function lireSauvegarde(k){ const s=(await db.ref('sauvegardes/'+k).once('value')).val(); if(!s||!s.json) throw new Error('sauvegarde introuvable'); return JSON.parse(s.json); }
+function telechargerJson(data,jour){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); a.download=`sauvegarde-base-achats-LAB_${jour}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); }
+async function telechargerSauvegarde(k){ try{ telechargerJson(await lireSauvegarde(k),k); }catch(e){ alert('Téléchargement impossible : '+e.message); } }
+function stable(v){ return v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+stable(v[k])).join(',')+'}':JSON.stringify(v===undefined?null:v); }
+// Écarts entre une sauvegarde et la base : ce qui a changé ou disparu revient, ce qui a été ajouté depuis reste
+async function ecartsSauvegarde(s){ const a=await donneesBase(), m={}, noms=[]; const comp=(chemin,vieux,neuf,nom)=>Object.entries(vieux||{}).forEach(([id,v])=>{ if(v!=null&&stable(v)!==stable((neuf||{})[id])){ m[chemin+'/'+id]=v; noms.push(nom(id,v)); } });
+  ['fournisseurs','soustraitants','prestataires','bureauxetudes','chantiers'].forEach(t=>comp(t,s[t],a[t],(id,v)=>nomDe(v)));
+  Object.keys(s.lots||{}).forEach(t=>comp('lots/'+t,s.lots[t],(a.lots||{})[t],(id,v)=>'lot '+v.libelle));
+  const nomCh=(s.chantiers||{}); comp('ventes',s.ventes,a.ventes,id=>'montants vendus '+nomDe(nomCh[id])); comp('marches',s.marches,a.marches,id=>'montants signés '+nomDe(nomCh[id]));
+  ['fournisseurs','soustraitants'].forEach(t=>comp('tarifs/'+t,(s.tarifs||{})[t],(a.tarifs||{})[t],id=>'tarif '+nomDe((s[t]||{})[id])));
+  const r=s.relations; if(r) Object.keys(s.soustraitants||{}).forEach(id=>{ if((r[id]||null)!==(relations[id]||null)){ m['achats/relation/'+id]=r[id]||null; noms.push('statut '+nomDe(s.soustraitants[id])); } });
+  return {m,noms}; }
+async function restaurerSauvegarde(k){ if(!peutSauver()){ refusLecture(ongletActif); return; }
+  try{ _tousTarifs=null; const s=await lireSauvegarde(k), {m,noms}=await ecartsSauvegarde(s), n=noms.length; if(!n){ alert('Rien à restaurer : tout ce que contient cette sauvegarde est identique dans la base.'); return; }
+    if(!confirm(`${n} élément${n>1?'s':''} ${n>1?'vont revenir':'va revenir'} à ${n>1?'leur':'son'} état du ${new Date(s.exporteLe).toLocaleDateString('fr-FR')} :\n\n${noms.slice(0,10).map(x=>'• '+x).join('\n')}${n>10?`\n… et ${n-10} de plus`:''}\n\nLes modifications faites depuis sur ces éléments seront perdues. Ce qui a été ajouté depuis est conservé.\nUne sauvegarde de l’état actuel est faite juste avant.\n\nContinuer ?`)) return;
+    const h=new Date(); await ecrireSauvegarde(jourLocal()+'-avant-'+String(h.getHours()).padStart(2,'0')+String(h.getMinutes()).padStart(2,'0')+String(h.getSeconds()).padStart(2,'0')); await db.ref().update(m); _tousTarifs=null; toast(`${n} élément${n>1?'s':''} restauré${n>1?'s':''}`); rendreSauvegardes();
+  }catch(e){ console.warn(e); alert('Restauration impossible, rien n’a été changé : '+e.message); } }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') sauvegardeAuto(); });
+
+async function exporterBase(){ if(horsReseau){ alert('Pas de réseau : l’export doit partir de la base à jour.'); return; }
+  try{ const data=await donneesBase(); if(!nbFiches(data)&&!confirm('La base semble vide. Exporter quand même ?')) return; telechargerJson(data,jourLocal()); }catch(e){ console.warn(e); alert('Export impossible : '+e.message); } }
 // ===== Critères d'évaluation (fiche de fin de chantier) =====
 const CRITERES=[
   ['prix','Prix du marché','Prix',"Cohérence du prix avec le marché, respect du devis, maîtrise des travaux supplémentaires."],
@@ -1665,7 +1747,7 @@ function carte(e){
       <div class="carte-id"><h3>${esc(e.raisonSociale)}</h3><span class="chip ${cls}">${label}</span>${ongletActif==='fournisseurs'?' '+chipOffre(e):''}${estEvite(e)?' '+badgeStatut(e):''}${libIntervention(e)?' '+(ongletActif==='fournisseurs'?chipRelF(e):chipIntervention(e)):''}
         ${nt?`<div class="note-ligne">${etoiles(Math.round(noteMoyenne(e)))}<span class="note-txt">${noteMoyenne(e)?noteMoyenne(e).toFixed(1)+'/5':'Non noté'}${nbChantiers(e)?' · '+nbChantiers(e)+(estBE(ongletActif)?' référence':' chantier')+(nbChantiers(e)>1?'s':''):''}</span></div>`:''}</div>
       <div class="carte-outils">
-      <button class="ico-btn fav" title="Favori" onclick="toggleFavori('${e.id}')">${etoileSVG(!!e.favori)}</button>
+      <button class="ico-btn fav" title="${e.favori?'Retirer des favoris':'Mettre en favori'}" aria-label="${e.favori?'Retirer des favoris':'Mettre en favori'}" aria-pressed="${!!e.favori}" onclick="toggleFavori('${e.id}')">${etoileSVG(!!e.favori,'#7b8794')}</button>
       <div class="actions"><button class="ico-btn" title="Fiche PDF" onclick="ouvrirFichePDF('${e.id}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
         ${peutDeplacer(ongletActif)?`<button class="ico-btn depl" title="Déplacer vers un autre onglet" onclick="event.stopPropagation();menuDeplacer(this,'${e.id}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>`:''}<button class="ico-btn" title="Modifier" onclick='ouvrirFiche(${JSON.stringify({id:e.id})})'><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
         <button class="ico-btn suppr" onclick="supprimer('${e.id}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></div></div></div>
@@ -1675,7 +1757,7 @@ function carte(e){
       ${e.email?`<a class="info" href="mailto:${esc(e.email)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>${esc(e.email)}</a>`:''}
       ${libCA(e)?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>CA <span class="ca-info">${esc(libCA(e))}</span></span></div>`:''}
       ${e.adresse?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${esc(e.adresse)}</div>`:''}
-      ${e.siteweb?`<a class="info" href="${lienWeb(e.siteweb)}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>${esc(e.siteweb)}</a>`:''}
+      ${e.siteweb?`<a class="info" href="${esc(lienWeb(e.siteweb))}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>${esc(e.siteweb)}</a>`:''}
       ${ongletActif==='fournisseurs'&&(infosLoc(e).materiel||texteLivraison(e)||infosLoc(e).delai)?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>${esc([infosLoc(e).materiel?'Loue : '+infosLoc(e).materiel:'',texteLivraison(e)?'Livraison chantier : '+texteLivraison(e).toLowerCase():'',infosLoc(e).delai?'Délai : '+infosLoc(e).delai:''].filter(Boolean).join(' · '))}</span></div>`:''}
       ${e.notes?`<div class="note">${esc(e.notes)}</div>`:''}
     </div>
@@ -1703,7 +1785,7 @@ function rendreTableau(liste){
       <td>${libCA(e)?`<span class="ca-info" style="white-space:nowrap">${esc(fmtMontant(finDe(e).ca))}</span>${finDe(e).annee?`<div class="mut" style="font-size:11.5px">${esc(finDe(e).annee)}</div>`:''}`:'<span class="mut">—</span>'}</td>
       ${st?`${estAchats()?`<td>${pastilleRel(e)}</td>`:''}<td>${caseAO(e,false)}</td><td>${caseLuxe(e,false)}</td>`:`<td>${e.adresse?`<span class="tbl-adr">${esc(e.adresse)}</span>`:'<span class="mut">—</span>'}</td>`}
       ${nt?`<td>${noteMoyenne(e)?etoiles(Math.round(noteMoyenne(e)))+' <span class="tbl-mono">'+noteMoyenne(e).toFixed(1)+'</span>'+(nbChantiers(e)?' <span class="mut">('+nbChantiers(e)+')</span>':''):'<span class="mut">—</span>'}</td>`:''}
-      <td><div class="tbl-actions"><button class="ico-btn fav" title="Favori" onclick="toggleFavori('${e.id}')">${etoileSVG(!!e.favori)}</button>
+      <td><div class="tbl-actions"><button class="ico-btn fav" title="${e.favori?'Retirer des favoris':'Mettre en favori'}" aria-label="${e.favori?'Retirer des favoris':'Mettre en favori'}" aria-pressed="${!!e.favori}" onclick="toggleFavori('${e.id}')">${etoileSVG(!!e.favori,'#7b8794')}</button>
         ${peutDeplacer(ongletActif)?`<button class="ico-btn depl" title="Déplacer vers un autre onglet" onclick="event.stopPropagation();menuDeplacer(this,'${e.id}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>`:''}<button class="ico-btn" title="Modifier" onclick='ouvrirFiche(${JSON.stringify({id:e.id})})'><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
         <button class="ico-btn suppr" onclick="supprimer('${e.id}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></div></td></tr>`;
   }).join('');
@@ -1729,10 +1811,15 @@ function majTypeFiche(){ const t=document.getElementById('f-type').value;
   selI.value=[...selI.options].some(o=>o.value===valI)?valI:'';
   document.getElementById('lbl-adresse').textContent=(t!=='fournisseurs')?'Adresse':'Adresse de l\u2019agence référente';
   remplirSelectLotsForm(t); ivCriteres={}; document.getElementById('iv-crit-det').open=false; rendreIvNote(); rendreIvCriteres(); rendreInterventionsForm(); }
+// Fiche modifiée par quelqu'un d'autre pendant qu'elle était ouverte : on demande avant d'écraser
+let versionOuverte='';
+function memeVersion(actuelle){ if(!actuelle){ alert('Cette fiche vient d’être supprimée par quelqu’un d’autre. Elle est peut-être dans la corbeille.'); return false; }
+  if(String(actuelle.modifieLe||'')===versionOuverte) return true; return confirm(`${actuelle.modifiePar||'Quelqu’un'} a modifié cette fiche pendant que tu l’avais ouverte.\n\nSi tu continues, tes informations remplacent les siennes. Continuer ?`); }
 function ouvrirFiche(arg){
   const modif=arg&&arg.id;
   let e={type:ongletActif, lotId:document.getElementById('filtre-lot').value!=='tous'?document.getElementById('filtre-lot').value:''};
   if(modif) e={id:arg.id, type:ongletActif, ...entreprises[ongletActif][arg.id]};
+  versionOuverte=modif?String(e.modifieLe||''):'';
   document.getElementById('fiche-titre').textContent=modif?'Modifier l\u2019entreprise':'Nouvelle entreprise';
   document.getElementById('f-type').innerHTML=estBE(ongletActif)?'<option value="bureauxetudes">Bureau d\u2019études</option>':((peutModifier('fournisseurs')?'<option value="fournisseurs">Fournisseur</option>':'')+(peutModifier('soustraitants')?'<option value="soustraitants">Sous-traitant</option>':'')+(peutModifier('prestataires')?'<option value="prestataires">Prestataire</option>':''));
   document.getElementById('f-id').value=modif?arg.id:''; document.getElementById('f-type').value=e.type||ongletActif;
@@ -1761,11 +1848,13 @@ function ouvrirFiche(arg){
 }
 function majRelationApresEnreg(id){ if(!estAchats()||!id||!db) return; const n=document.getElementById('f-nouveau').checked;
   if((relations[id]==='nouveau')!==n) db.ref('achats/relation/'+id).set(n?'nouveau':null).catch(erreurAchats); }
+function ficheRefusee(e){ console.warn(e); alert('La base a refusé l’enregistrement, rien n’a été modifié.\n'+e.message); document.getElementById('overlay-fiche').classList.add('ouvert'); }
 function enregistrerFiche(){
   if(!db){ alert('Firebase non connecté. Complète la config en haut du fichier.'); return; }
   const raison=document.getElementById('f-raison').value.trim(); if(!raison){ alert('La raison sociale est obligatoire.'); return; }
   const id=document.getElementById('f-id').value, typeCible=document.getElementById('f-type').value;
   if(!peutModifier(typeCible)){ refusLecture(typeCible); return; }
+  if(id&&!memeVersion((entreprises[ongletActif]||{})[id])) return;
   // Contrôles de saisie
   const statut=document.getElementById('f-statut').value, motif=document.getElementById('f-motif').value.trim();
   if(statut==='eviter'&&!motif){ alert('Indique le motif pour lequel cette entreprise est « À éviter ».'); document.getElementById('f-motif').focus(); return; }
@@ -1804,8 +1893,8 @@ function enregistrerFiche(){
   Object.assign(fiche,horodatage());
   if(id){ if(typeCible!==ongletActif){ const ancien=entreprises[ongletActif][id]||{}; // même identifiant : les chantiers et le statut « nouveau » restent rattachés à la fiche
       db.ref().update({[ongletActif+'/'+id]:null,[typeCible+'/'+id]:Object.assign({},ancien,fiche,{consultAO:typeCible==='soustraitants'?(ancien.consultAO||null):null,chantiersLuxe:typeCible==='soustraitants'?(ancien.chantiersLuxe||null):null})}).catch(err=>{ console.warn(err); alert('Changement de type refusé par la base : '+err.message); }); }
-    else db.ref(ongletActif+'/'+id).update(fiche); }
-  else { fiche.creePar=fiche.modifiePar; fiche.creeLe=fiche.modifieLe; const ref=db.ref(typeCible).push(fiche); if(typeCible==='soustraitants') majRelationApresEnreg(ref.key); }
+    else db.ref(ongletActif+'/'+id).update(fiche).catch(ficheRefusee); }
+  else { fiche.creePar=fiche.modifiePar; fiche.creeLe=fiche.modifieLe; const ref=db.ref(typeCible).push(fiche); if(ref.catch) ref.catch(ficheRefusee); if(typeCible==='soustraitants') majRelationApresEnreg(ref.key); }
   if(id&&typeCible==='soustraitants') majRelationApresEnreg(id);
   if(typeCible==='fournisseurs') setTimeout(()=>localiserManquants(),800);
   // La fiche enregistrée reste visible : on bascule sur son sous-onglet si besoin
@@ -1860,7 +1949,7 @@ function deposer(ev,t){ ev.preventDefault(); const g=_glisse; finGlisser(); if(g
    Une entreprise supprimée n'est pas effacée : elle est marquée "supprime" dans son propre nœud Firebase
    (aucune nouvelle règle de sécurité nécessaire) et n'apparaît plus nulle part, sauf dans la Corbeille. */
 const CORBEILLE_JOURS=30, _purgeFaite=new Set();
-function repartirCorbeille(type,val){ const actifs={}, corb={}; Object.entries(val||{}).forEach(([id,e])=>{ if(e&&e.supprime) corb[id]=e; else actifs[id]=e; });
+function repartirCorbeille(type,val){ donneeArrivee(type); const actifs={}, corb={}; Object.entries(val||{}).forEach(([id,e])=>{ if(e&&e.supprime) corb[id]=e; else actifs[id]=e; });
   entreprises[type]=actifs; corbeille[type]=corb; purgerCorbeille(type); majBadgeCorbeille();
   if(document.getElementById('overlay-corbeille').classList.contains('ouvert')) rendreCorbeille(); }
 function joursRestants(e){ const t=Date.parse(e.supprimeLe||''); if(isNaN(t)) return CORBEILLE_JOURS; return Math.ceil(CORBEILLE_JOURS-(Date.now()-t)/86400000); }
@@ -1880,7 +1969,7 @@ function restaurer(type,id){ if(!db) return; const e=corbeille[type]&&corbeille[
 function supprimerDefinitivement(type,id){ const e=corbeille[type]&&corbeille[type][id]; if(!e||!db) return;
   if(!confirm(`Supprimer DÉFINITIVEMENT « ${nomDe(e)} » ?\n\nCette action est irréversible.`)) return;
   db.ref(type+'/'+id).remove(); oublierTarifs(type,[id]); }
-function oublierTarifs(t,ids){ if(!modifieTarifs(t)||!ids.length) return; const m={}; ids.forEach(id=>{ m[`tarifs/${t}/${id}`]=null; m[`tarifsPdf/${t}/${id}`]=null; }); db.ref().update(m).catch(e=>console.warn('tarifs',e)); }
+function oublierTarifs(t,ids){ if(t==='chantiers'&&voitVentes()&&ids.length){ const v={}; ids.forEach(id=>{ v['ventes/'+id]=null; v['marches/'+id]=null; }); db.ref().update(v).catch(e=>console.warn('ventes',e)); return; } if(!modifieTarifs(t)||!ids.length) return; const m={}; ids.forEach(id=>{ m[`tarifs/${t}/${id}`]=null; m[`tarifsPdf/${t}/${id}`]=null; }); db.ref().update(m).catch(e=>console.warn('tarifs',e)); }
 function viderCorbeille(){ const n=nbCorbeille(); if(!n||!db) return;
   if(!confirm(`Supprimer DÉFINITIVEMENT les ${n} fiche${n>1?'s':''} de la corbeille ?\n\nCette action est irréversible.`)) return;
   typesModifiables().forEach(t=>{ const m={}; Object.keys(corbeille[t]||{}).forEach(id=>m[id]=null); if(Object.keys(m).length){ db.ref(t).update(m); oublierTarifs(t,Object.keys(m)); } }); }
@@ -1973,6 +2062,28 @@ function supprimerLot(id){ if(!confirm('Supprimer ce lot ? Les entreprises ratta
    ivId = évaluation enregistrée dans l'historique de l'entreprise (interventions/{ivId}).
    Modifiable par le service Achats uniquement (cf. règles Firebase), visible par tous. */
 const LIB_STATUT_CH={encours:'En cours',avenir:'À venir',termine:'Terminé'}, ORDRE_CH=['encours','avenir','termine'];
+/* Montants vendus par LAB : rangés à part dans ventes/{chantierId} = { total, lots:{ lotId: montant } }.
+   Visibles par tous les comptes, modifiables par les Achats seulement (doublé par les règles Firebase). */
+let ventes={}, ventesForm={};
+function voitVentes(){ return !!(auth&&auth.currentUser); }
+/* Montant signé avec chaque sous-traitant : marches/{chantierId}/{cléAffectation}. Réservé aux comptes Achats, comme la marge qui en découle. */
+let marches={};
+function voitMarches(){ return estAchats(); }
+function marcheDe(id,k){ const n=voitMarches()?(marches[id]||{})[k]:null; return n==null?null:Number(n); }
+// Marge d'un lot : seulement si le vendu est connu et si tous ses sous-traitants ont un montant signé
+function margeLot(c,lotId){ if(!voitMarches()) return null; const v=venteLot(c.id,lotId), l=affects(c).filter(a=>a.lotId===lotId); if(v==null||!l.length||l.some(a=>!a.sstId||marcheDe(c.id,a.k)==null)) return null; const signe=l.reduce((t,a)=>t+marcheDe(c.id,a.k),0); return {vendu:v,signe,marge:v-signe}; }
+function texteMarge(m){ return `${m.marge<0?'−':''}${fmtVente(Math.abs(m.marge))}${m.vendu?` (${m.marge<0?'−':''}${(Math.abs(m.marge)/m.vendu*100).toLocaleString('fr-FR',{maximumFractionDigits:1})} %)`:''}`; }
+function venteDe(id){ return (voitVentes()&&ventes[id])||{}; }
+function venteLot(id,lotId){ const n=(venteDe(id).lots||{})[lotId]; return n==null?null:Number(n); }
+function fmtVente(n){ return Math.round(n).toLocaleString('fr-FR')+' € HT'; }
+function saisieVente(n){ return n==null?'':Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' '); }
+function lireVente(id,quoi){ const i=document.getElementById(id)||id, b=i.value.trim(), n=b?lireMontant(b):null; if(b&&(n==null||n<0)){ alert('Montant illisible ('+quoi+'). Exemple : 185 000 ou 1,2 M'); i.focus(); return undefined; } return n; }
+function erreurVente(x){ console.warn('ventes',x); alert('Le reste est enregistré, mais les montants vendus ont été refusés par la base.\nLes nouvelles règles Firebase (ventes) doivent être publiées.'); }
+function bilanVentes(c){ const v=venteDe(c.id), ids=[...new Set(affects(c).map(a=>a.lotId))], ok=ids.filter(i=>venteLot(c.id,i)!=null), somme=ok.reduce((t,i)=>t+venteLot(c.id,i),0); return {total:v.total==null?null:Number(v.total),somme,ok:ok.length,manque:ids.length-ok.length}; }
+function bilanVentesHTML(c){ if(!voitVentes()) return ''; const b=bilanVentes(c); if(!b.ok) return ''; const trop=b.total!=null&&b.somme>b.total;
+  return `<div class="ch-bilan"><span>Vendu sur les lots sous-traités <b>${fmtVente(b.somme)}</b>${b.total&&!trop?`, soit ${Math.round(b.somme/b.total*100)} % du projet`:''}</span>${trop?`<span class="ko">Dépasse le montant du projet de ${fmtVente(b.somme-b.total)}</span>`:''}${(()=>{ const ms=[...new Set(affects(c).map(a=>a.lotId))].map(i=>margeLot(c,i)).filter(Boolean); if(!ms.length) return ''; const t=ms.reduce((x,y)=>({vendu:x.vendu+y.vendu,signe:x.signe+y.signe,marge:x.marge+y.marge}),{vendu:0,signe:0,marge:0}); return `<span class="${t.marge<0?'ko':''}">Marge sur ${ms.length>1?'les '+ms.length+' lots signés':'le lot signé'} <b>${texteMarge(t)}</b></span>`; })()}${b.manque?`<span class="mut">${b.manque} lot${b.manque>1?'s':''} sans montant</span>`:''}</div>`; }
+function rendreVentesForm(){ const z=document.getElementById('ch-ventes'); if(!voitVentes()) return; z.querySelectorAll('input').forEach(i=>ventesForm[i.dataset.lot]=i.value);
+  const l=[...document.querySelectorAll('#ch-prevus input:checked')]; z.innerHTML=l.length?l.map(i=>`<label><span>${esc(i.parentElement.textContent)}</span><input data-lot="${i.value}" inputmode="decimal" placeholder="€ HT" value="${esc(ventesForm[i.value]||'')}" /></label>`).join(''):'<div class="mut" style="font-size:12.5px">Coche d’abord les lots ci-dessus.</div>'; }
 let chantierOuvert=null, evalCible=null, evalCrit={}, affectCle=null;
 function chantiers(){ return entreprises.chantiers||{}; }
 function statutCh(c){ return LIB_STATUT_CH[c&&c.statut]?c.statut:'encours'; }
@@ -2008,7 +2119,7 @@ function carteChantier(c){ const av=avancement(c), cd=c.conducteur||{};
   return `<div class="carte cliquable ch-carte" onclick="if(!event.target.closest('a'))ouvrirChantier('${c.id}')">
     <div class="ch-haut"><h3>${esc(c.nom)}</h3>${chipCh(c)}</div>
     <div class="infos">${c.adresse?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${esc(c.adresse)}</div>`:''}
-      ${cd.nom?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>${esc(cd.nom)}</div>`:''}</div>
+      ${cd.nom?`<div class="info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>${esc(cd.nom)}</div>`:''}${venteDe(c.id).total!=null?`<div class="info ch-montant">Vendu ${fmtVente(venteDe(c.id).total)}</div>`:''}</div>
     <div class="ch-avance">${av.total?`${av.ok} lot${av.ok>1?'s':''} attribué${av.ok>1?'s':''} sur ${av.total}<div class="ch-piste${av.ok===av.total?' complet':''}"><div style="width:${av.ok/av.total*100}%"></div></div>`:'Aucun lot renseigné'}</div></div>`; }
 
 function ficheChantierHTML(c){
@@ -2020,20 +2131,20 @@ function ficheChantierHTML(c){
     <div class="ch-tete"><div class="ch-haut"><h2>${esc(c.nom)}</h2>${chipCh(c)}</div>
       <div class="ch-infos">${info('Adresse',c.adresse?`${esc(c.adresse)}<br><a href="${lienCarte(c.adresse)}" target="_blank" rel="noopener">Voir sur la carte</a>`:'')}
         ${info('Conducteur de travaux',cd.nom||cd.tel?`${esc(cd.nom||'')}${cd.tel?`${cd.nom?'<br>':''}<a href="tel:${esc(lienTel(cd.tel))}">${esc(cd.tel)}</a>`:''}`:'')}
-        ${info('Dates',[c.debut?'Début '+esc(c.debut):'',c.fin?'Fin '+esc(c.fin):''].filter(Boolean).join('<br>'))}${info('Logements',esc(c.logements||''))}</div>
+        ${info('Dates',[c.debut?'Début '+esc(c.debut):'',c.fin?'Fin '+esc(c.fin):''].filter(Boolean).join('<br>'))}${info('Logements',esc(c.logements||''))}${venteDe(c.id).total!=null?info('Montant vendu',`<b class="ch-montant">${fmtVente(venteDe(c.id).total)}</b>`):''}</div>
       ${c.notes?`<div class="ch-notes">${esc(c.notes)}</div>`:''}</div>
     ${fini&&aNoter&&m?`<div class="ch-bandeau">Chantier terminé : ${aNoter>1?`${aNoter} entreprises restent à noter`:'1 entreprise reste à noter'}. La note s’ajoute directement à leur historique.</div>`:''}
     <div class="ch-section">Sous-traitants${av.total?` <span class="lot-compte">${av.ok} lot${av.ok>1?'s':''} attribué${av.ok>1?'s':''} sur ${av.total}</span>`:''}${m?`<button class="btn btn-primaire" onclick="editerAffect('${c.id}')">Ajouter</button>`:''}</div>
-    <div class="ch-lots">${l.length?l.map(a=>ligneAffect(c,a,m)).join(''):`<div class="ch-vide">Aucun lot renseigné sur ce chantier.${m?'<br>Coche les lots prévus avec « Modifier », ou ajoute directement un sous-traitant.':''}</div>`}</div>
+    ${bilanVentesHTML(c)}<div class="ch-lots">${l.length?l.map((a,i)=>ligneAffect(c,a,m,i>0&&l[i-1].lotId===a.lotId)).join(''):`<div class="ch-vide">Aucun lot renseigné sur ce chantier.${m?'<br>Coche les lots prévus avec « Modifier », ou ajoute directement un sous-traitant.':''}</div>`}</div>
     ${prochesHTML(c)}`; }
-function ligneAffect(c,a,m){
+function ligneAffect(c,a,m,suite){ const mv=suite?null:venteLot(c.id,a.lotId), vendu=mv==null?'':`<div class="vendu">Vendu ${fmtVente(mv)}</div>`+(mg=>mg?`<div class="marge${mg.marge<0?' ko':''}">Marge ${texteMarge(mg)}</div>`:'')(margeLot(c,a.lotId)), signe=marcheDe(c.id,a.k);
   const crayon='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>', croix='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   const retirer=m?`<button class="ico-btn suppr" title="Retirer du chantier" aria-label="Retirer du chantier" onclick="retirerAffect('${c.id}','${a.k}')">${croix}</button>`:'';
-  if(!a.sstId) return `<div class="ch-lot vacant"><div class="lot">${esc(lotCh(a))}</div><div><div class="rien">À attribuer</div>${a.remarque?`<div class="meta">${esc(a.remarque)}</div>`:''}</div><div class="ch-act">${m?`<button class="btn" onclick="editerAffect('${c.id}','${a.k}')">Choisir l’entreprise</button>`:''}${retirer}</div></div>`;
+  if(!a.sstId) return `<div class="ch-lot vacant"><div class="lot">${esc(lotCh(a))}${vendu}</div><div><div class="rien">À attribuer</div>${a.remarque?`<div class="meta">${esc(a.remarque)}</div>`:''}</div><div class="ch-act">${m?`<button class="btn" onclick="editerAffect('${c.id}','${a.k}')">Choisir l’entreprise</button>`:''}${retirer}</div></div>`;
   const e=entParId(a.sstId), iv=evalAffect(a), tel=a.contactTel||(a.contactNom?'':(e&&e.tel))||'', nom=a.contactNom||(e&&e.contact)||'', telSoc=a.contactNom&&!a.contactTel&&e&&e.tel;
-  return `<div class="ch-lot"><div class="lot">${esc(lotCh(a))}</div>
+  return `<div class="ch-lot"><div class="lot">${esc(lotCh(a))}${vendu}</div>
     <div>${e?`<button class="ent" title="Voir la fiche" onclick="ouvrirConsultation('${e.id}','${e.type}')">${esc(e.raisonSociale)}</button> ${badgeStatut(e)}`:`<span class="ent" style="cursor:default">${esc(a.sstNom||'Entreprise')}</span> <span class="mut" style="font-size:12px">(fiche supprimée)</span>`}
-      <div class="meta">${[esc(nom),tel||telSoc?`<span class="nb">${esc(tel||'Société : '+e.tel)}</span>`:'',esc(a.remarque||'')].filter(Boolean).join(' · ')||'Pas de contact renseigné'}</div>
+      <div class="meta">${[esc(nom),tel||telSoc?`<span class="nb">${esc(tel||'Société : '+e.tel)}</span>`:'',esc(a.remarque||'')].filter(Boolean).join(' · ')||'Pas de contact renseigné'}</div>${signe!=null?`<div class="meta signe">Signé ${fmtVente(signe)}</div>`:''}
       ${iv?`<div class="meta">${etoiles(Math.round(iv.note))} ${iv.note?String(iv.note).replace('.',',')+'/5 sur ce chantier':''}</div>`:''}</div>
     <div class="ch-act">${tel||telSoc?`<a class="btn appel" href="tel:${esc(lienTel(tel||telSoc))}">Appeler</a>`:''}${e&&e.email?`<a class="btn" href="mailto:${esc(e.email)}?subject=${encodeURIComponent('Chantier '+c.nom+' – '+lotCh(a))}">Mail</a>`:''}
       ${m?`${e&&aNotes(e.type)&&statutCh(c)!=='avenir'?`<button class="btn" onclick="noterAffect('${c.id}','${a.k}')">${iv?'Revoir la note':'Noter'}</button>`:''}<button class="ico-btn" title="Modifier" aria-label="Modifier" onclick="editerAffect('${c.id}','${a.k}')">${crayon}</button>${retirer}`:''}</div></div>`; }
@@ -2041,14 +2152,18 @@ function ligneAffect(c,a,m){
 /* --- Création / modification --- */
 function editerChantier(id){ if(!chEditable()) return; const c=id?chantiers()[id]:{}; if(!c) return; const cd=c.conducteur||{}, v=(k,x)=>document.getElementById(k).value=x||'';
   document.getElementById('ch-titre').textContent=id?'Modifier le chantier':'Nouveau chantier';
-  v('ch-id',id); v('ch-nom',c.nom); v('ch-adresse',c.adresse); v('ch-statut',statutCh(c)); v('ch-logements',c.logements); v('ch-conduc',cd.nom); v('ch-conduc-tel',cd.tel); v('ch-debut',c.debut); v('ch-fin',c.fin); v('ch-notes',c.notes);
+  versionOuverte=id?String(c.modifieLe||''):''; v('ch-id',id); v('ch-nom',c.nom); v('ch-adresse',c.adresse); v('ch-statut',statutCh(c)); v('ch-logements',c.logements); v('ch-conduc',cd.nom); v('ch-conduc-tel',cd.tel); v('ch-debut',c.debut); v('ch-fin',c.fin); v('ch-notes',c.notes);
   const l=affects(c), pris=new Set(l.filter(a=>a.sstId).map(a=>a.lotId)), prevus=new Set(l.map(a=>a.lotId));
   document.getElementById('ch-prevus').innerHTML=lotsTries('soustraitants').map(x=>`<label${pris.has(x.id)?' title="Déjà attribué"':''}><input type="checkbox" value="${x.id}"${prevus.has(x.id)?' checked':''}${pris.has(x.id)?' disabled':''} />${esc(x.libelle)}</label>`).join('');
+  document.querySelectorAll('.zone-ventes').forEach(z=>z.style.display=voitVentes()?'':'none'); const vt=venteDe(id); v('ch-vente',saisieVente(vt.total)); ventesForm={}; Object.entries(vt.lots||{}).forEach(([k,n])=>ventesForm[k]=saisieVente(n)); document.getElementById('ch-ventes').innerHTML=''; rendreVentesForm();
   document.getElementById('overlay-chantier').classList.add('ouvert'); if(!id) document.getElementById('ch-nom').focus(); }
 function enregistrerChantier(){ if(!chEditable()) return; const g=k=>document.getElementById(k).value.trim(), id=g('ch-id'), nom=g('ch-nom');
+  if(id&&!memeVersion(chantiers()[id])) return;
   if(!nom){ alert('Le nom du chantier est obligatoire.'); document.getElementById('ch-nom').focus(); return; }
   if(!telValide(g('ch-conduc-tel'))&&!confirm(`Numéro inhabituel : ${g('ch-conduc-tel')}\nEnregistrer quand même ?`)) return;
   const double=listeChantiers().find(c=>c.id!==id&&normNom(c.nom)===normNom(nom)); if(double&&!confirm(`Le chantier « ${double.nom} » existe déjà.\nEnregistrer quand même ?`)) return;
+  let vente=null; if(voitVentes()){ const t=lireVente('ch-vente','projet'); if(t===undefined) return; const lo={}; for(const i of document.querySelectorAll('#ch-ventes input')){ const n=lireVente(i,i.previousElementSibling.textContent); if(n===undefined) return; if(n!=null) lo[i.dataset.lot]=n; }
+    const vide=t==null&&!Object.keys(lo).length, av=venteDe(id), memeLots=JSON.stringify(Object.entries(av.lots||{}).sort())===JSON.stringify(Object.entries(lo).sort()); if(!(memeLots&&(av.total==null?null:av.total)===t)) vente={v:vide?null:{total:t,lots:Object.keys(lo).length?lo:null,majPar:utilisateurCourant(),majLe:new Date().toISOString()}}; }
   const cle=id||db.ref('chantiers').push().key, avant=id?(chantiers()[id]||{}):{}, b='chantiers/'+cle+'/', m={}, h=horodatage();
   const f={ nom, adresse:formaterAdresse(g('ch-adresse'))||null, statut:g('ch-statut'), logements:g('ch-logements')||null, conducteur:(g('ch-conduc')||g('ch-conduc-tel'))?{nom:g('ch-conduc')||null,tel:g('ch-conduc-tel')||null}:null, debut:g('ch-debut')||null, fin:g('ch-fin')||null, notes:g('ch-notes')||null, ...h };
   if(!id){ f.creePar=h.modifiePar; f.creeLe=h.modifieLe; }
@@ -2056,7 +2171,7 @@ function enregistrerChantier(){ if(!chEditable()) return; const g=k=>document.ge
   const l=affects(avant), coches=new Set([...document.querySelectorAll('#ch-prevus input:checked')].map(i=>i.value));
   coches.forEach(lotId=>{ if(!l.some(a=>a.lotId===lotId)) m[b+'affectations/'+db.ref('chantiers').push().key]={lotId,lotNom:lotCh({lotId})}; });
   const connus=new Set(lotsTries('soustraitants').map(x=>x.id)); l.forEach(a=>{ if(!a.sstId&&connus.has(a.lotId)&&!coches.has(a.lotId)) m[b+'affectations/'+a.k]=null; });
-  db.ref().update(m).then(()=>{ fermer('overlay-chantier'); toast(`« ${nom} » enregistré`); ouvrirChantier(cle); }).catch(erreurCh); }
+  db.ref().update(m).then(()=>vente&&db.ref('ventes/'+cle).set(vente.v).catch(erreurVente)).then(()=>{ fermer('overlay-chantier'); toast(`« ${nom} » enregistré`); ouvrirChantier(cle); }).catch(erreurCh); }
 function supprimerChantier(id){ if(!chEditable()) return; const c=chantiers()[id]; if(!c) return;
   if(!confirm(`Mettre le chantier « ${c.nom} » à la corbeille ?\n\nTu pourras le restaurer pendant ${CORBEILLE_JOURS} jours. Les notes déjà données aux entreprises sont conservées.`)) return;
   db.ref('chantiers/'+id).update({supprime:true,supprimeLe:new Date().toISOString(),supprimePar:utilisateurCourant()}).then(()=>{ chantierOuvert=null; rendre(); toast(`« ${c.nom} » mis à la corbeille`,'Annuler',()=>restaurer('chantiers',id)); }).catch(erreurCh); }
@@ -2068,7 +2183,13 @@ function editerAffect(chId,k){ if(!chEditable()) return; const c=chantiers()[chI
   document.getElementById('af-lot').innerHTML='<option value="">— Choisir un lot —</option>'+lotsTries('soustraitants').map(l=>`<option value="${l.id}">${esc(l.libelle)}</option>`).join('');
   document.getElementById('af-lot').value=lotDe('soustraitants',a.lotId)?a.lotId:''; remplirAffectSst(a.sstId||'');
   document.getElementById('af-contact').value=a.contactNom||''; document.getElementById('af-tel').value=a.contactTel||''; document.getElementById('af-rem').value=a.remarque||'';
+  document.querySelectorAll('.zone-ventes').forEach(z=>z.style.display=voitVentes()?'':'none'); remplirAffectVente(); remplirAffectMarche();
   document.getElementById('overlay-affect').classList.add('ouvert'); }
+function remplirAffectVente(){ const n=venteLot(affectChantier,document.getElementById('af-lot').value); document.getElementById('af-vente').value=saisieVente(n); apercuMarge(); }
+// Changer d'entreprise vide le montant signé : c'est celui de l'ancienne
+function remplirAffectMarche(){ const s=document.getElementById('af-sst').value, a=affectCle&&((chantiers()[affectChantier]||{}).affectations||{})[affectCle]; document.getElementById('zone-marche').style.display=voitMarches()&&s?'':'none'; document.getElementById('af-marche').value=a&&a.sstId===s?saisieVente(marcheDe(affectChantier,affectCle)):''; apercuMarge(); }
+function apercuMarge(){ const z=document.getElementById('af-marge'), lot=document.getElementById('af-lot').value, s=document.getElementById('af-sst').value, v=lireMontant(document.getElementById('af-vente').value), n=lireMontant(document.getElementById('af-marche').value); z.innerHTML=''; if(!voitMarches()||!s||v==null||n==null) return;
+  const autres=affects(chantiers()[affectChantier]).filter(a=>a.k!==affectCle&&a.lotId===lot&&a.sstId); if(autres.some(a=>marcheDe(affectChantier,a.k)==null)) return; const m={vendu:v,marge:v-n-autres.reduce((t,a)=>t+marcheDe(affectChantier,a.k),0)}; z.innerHTML=`Marge du lot : <b style="color:${m.marge<0?'#b42318':'#15803d'}">${texteMarge(m)}</b>`; }
 function remplirAffectSst(val){ const s=document.getElementById('af-sst'), lot=document.getElementById('af-lot').value, garde=val!==undefined?val:s.value;
   const l=Object.entries(entreprises.soustraitants||{}).map(([id,e])=>({id,...e})).sort(triNom), o=e=>`<option value="${e.id}">${esc(e.raisonSociale)}${estEvite(e)?' (à éviter)':''}</option>`;
   const du=l.filter(e=>lot&&lotsIds(e).includes(lot)), autres=l.filter(e=>!du.includes(e)), ext=garde&&!l.some(e=>e.id===garde)?entParId(garde):null;
@@ -2079,13 +2200,16 @@ function enregistrerAffect(){ if(!chEditable()) return; const g=k=>document.getE
   if(sstId&&l.some(a=>a.k!==affectCle&&a.lotId===lotId&&a.sstId===sstId)){ alert('Cette entreprise est déjà sur ce lot.'); return; }
   if(e&&estEvite(e)&&sstId!==avant.sstId&&!confirm(`« ${e.raisonSociale} » est marquée « à éviter »${e.motifEvite?' ('+e.motifEvite+')':''}.\nL’ajouter quand même ?`)) return;
   if(!telValide(g('af-tel'))&&!confirm(`Numéro inhabituel : ${g('af-tel')}\nEnregistrer quand même ?`)) return;
+  const mv={}; if(voitVentes()){ const n=lireVente('af-vente','lot'); if(n===undefined) return; if(n!==venteLot(affectChantier,lotId)){ const vb='ventes/'+affectChantier+'/'; mv[vb+'lots/'+lotId]=n; mv[vb+'majPar']=utilisateurCourant(); mv[vb+'majLe']=new Date().toISOString(); } }
+  let signe=null; if(voitMarches()&&sstId){ signe=lireVente('af-marche','montant signé'); if(signe===undefined) return; }
   // Un lot « à attribuer » est rempli plutôt que doublé
   const libre=!affectCle&&l.find(a=>a.lotId===lotId&&!a.sstId), cle=affectCle||(libre&&libre.k)||db.ref('chantiers').push().key, b='chantiers/'+affectChantier+'/', h=horodatage();
+  if(voitMarches()&&signe!==marcheDe(affectChantier,cle)) mv['marches/'+affectChantier+'/'+cle]=signe;
   const a={lotId,lotNom:lotCh({lotId}),sstId:sstId||null,sstNom:e?e.raisonSociale:null,contactNom:g('af-contact')||null,contactTel:g('af-tel')||null,remarque:g('af-rem')||null,ivId:(sstId&&sstId===avant.sstId&&lotId===avant.lotId)?(avant.ivId||null):null};
-  db.ref().update({[b+'affectations/'+cle]:a,[b+'modifiePar']:h.modifiePar,[b+'modifieLe']:h.modifieLe}).then(()=>fermer('overlay-affect')).catch(erreurCh); }
+  db.ref().update({[b+'affectations/'+cle]:a,[b+'modifiePar']:h.modifiePar,[b+'modifieLe']:h.modifieLe}).then(()=>Object.keys(mv).length&&db.ref().update(mv).catch(erreurVente)).then(()=>fermer('overlay-affect')).catch(erreurCh); }
 function retirerAffect(chId,k){ if(!chEditable()) return; const c=chantiers()[chId], a=c&&(c.affectations||{})[k]; if(!a) return;
   if(!confirm(a.sstId?`Retirer « ${nomAffect(a)} » de ce chantier (${lotCh(a)}) ?\n\nSa fiche et ses notes sont conservées.`:`Retirer le lot « ${lotCh(a)} » de ce chantier ?`)) return;
-  const copie=JSON.parse(JSON.stringify(a)), ref=db.ref('chantiers/'+chId+'/affectations/'+k); ref.remove().then(()=>toast('Retiré du chantier','Annuler',()=>ref.set(copie).catch(erreurCh))).catch(erreurCh); }
+  const copie=JSON.parse(JSON.stringify(a)), ref=db.ref('chantiers/'+chId+'/affectations/'+k), sg=marcheDe(chId,k), rm=db.ref('marches/'+chId+'/'+k); ref.remove().then(()=>sg!=null&&rm.set(null).catch(erreurVente)).then(()=>toast('Retiré du chantier','Annuler',()=>ref.set(copie).then(()=>sg!=null&&rm.set(sg)).catch(erreurCh))).catch(erreurCh); }
 
 /* --- Note de fin de chantier : écrite dans l'historique de l'entreprise --- */
 function noterAffect(chId,k){ if(!chEditable()) return; const c=chantiers()[chId], a=c&&(c.affectations||{})[k], e=a&&entParId(a.sstId); if(!e) return; const iv=evalAffect(a)||{};
@@ -2292,7 +2416,7 @@ function lirePrix(v){ let s=String(v==null?'':v).replace(/€|eur(os?)?|\bht\b/g
   const c=s.lastIndexOf(','), p=s.lastIndexOf('.'); if(c>-1&&p>-1) s=c>p?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,''); else if(c>-1) s=s.replace(',','.'); else if((s.match(/\./g)||[]).length>1) s=s.replace(/\./g,''); const n=Number(s); return isFinite(n)?n:null; }
 function colsTarif(t){ return t==='soustraitants'?[['pp','Pose'],['pf','Fourniture + pose']]:[['p','Prix HT']]; }
 let tarifVu={type:'',id:'',data:null,an:''};
-async function chargerTarifs(type,id){ const z=document.getElementById('tarif-zone'); if(!z) return; if(!voitTarifs(type)||!id||!db){ z.innerHTML=''; return; }
+async function chargerTarifs(type,id){ const z=document.getElementById('tarif-zone'); if(!z) return; if(!voitTarifs(type)||!id||!db){ z.innerHTML=''; return; } if(horsReseau){ tarifVu={type,id,data:null,an:''}; z.innerHTML='<div class="f-notes-bloc no-print"><div class="lab">Tarifs négociés</div><div class="txt mut">Disponibles avec du réseau.</div></div>'; return; }
   tarifVu={type,id,data:null,an:''}; const moi=tarifVu; z.innerHTML='<div class="f-notes-bloc"><div class="lab">Tarifs négociés</div><div class="txt mut">Chargement…</div></div>';
   try{ moi.data=(await db.ref(`tarifs/${type}/${id}`).once('value')).val()||{}; }catch(e){ console.warn('tarifs',e); if(moi===tarifVu) z.innerHTML='<div class="f-notes-bloc"><div class="lab">Tarifs négociés</div><div class="txt">Accès refusé par Firebase : les nouvelles règles ne sont pas encore publiées.</div></div>'; return; }
   if(moi!==tarifVu) return; const ans=Object.keys(moi.data).sort().reverse(); moi.an=ans.find(k=>etatTarif(moi.data[k]).cls==='ok')||ans[0]||''; rendreTarifs(); }
@@ -2388,7 +2512,7 @@ async function supprimerTarif(){ const f=tarF; if(!f||!f.cle||!confirm(`Supprime
 let _tousTarifs=null;
 async function tousTarifs(){ if(!_tousTarifs||Date.now()-_tousTarifs.t>120000){ const v={fournisseurs:(await db.ref('tarifs/fournisseurs').once('value')).val()||{},soustraitants:{}}; if(voitTarifs('soustraitants')) v.soustraitants=(await db.ref('tarifs/soustraitants').once('value')).val()||{}; _tousTarifs={t:Date.now(),v}; } return _tousTarifs.v; }
 const RE_PRIX=/\b(prix|tarifs?|combien (?:coute|ca coute|vaut)|coute|cout)\b/;
-function questionPrix(q){ const n=norm(q); if(!db||!RE_PRIX.test(n)) return null; const mots=motsPrix(n.replace(RE_PRIX,' ')).filter(w=>!IA_STOP.has(w)&&!/^(pose|fourniture|fournisseur|ht|unitaire|moyen|meilleur|moin|cher|annee|negocie|combien)$/.test(w)); return mots.length?mots:null; }
+function questionPrix(q){ const n=norm(q); if(!db||horsReseau||!RE_PRIX.test(n)) return null; const mots=motsPrix(n.replace(RE_PRIX,' ')).filter(w=>!IA_STOP.has(w)&&!/^(pose|fourniture|fournisseur|ht|unitaire|moyen|meilleur|moin|cher|annee|negocie|combien)$/.test(w)); return mots.length?mots:null; }
 async function repondrePrix(mots,q){ const v=await tousTarifs(), l=[]; ['fournisseurs','soustraitants'].forEach(ty=>Object.entries(v[ty]).forEach(([id,ans])=>{ const e=entreprises[ty]&&entreprises[ty][id]; if(!e) return; Object.values(ans).filter(t=>etatTarif(t).cls==='ok').forEach(t=>lignesDe(t).forEach(x=>{ if(ligneContient(x,mots)) l.push({e:{id,type:ty,...e},x,an:t.annee}); })); }));
   if(!l.length){ const r=rechercheLocale(q.replace(/\b(prix|tarifs?|combien|co[uû]te?)\b/gi,' ')); r.texte='Aucun tarif en cours pour ça. Voici qui contacter :\n'+(r.texte||''); return r; }
   const val=o=>o.x.p!=null?o.x.p:o.x.pf!=null?o.x.pf:o.x.pp; l.sort((a,b)=>val(a)-val(b)); return {texte:`${l.length} prix trouvé${l.length>1?'s':''}${l.length>10?', les 10 premiers':''} (HT, vérifie l’unité avant de comparer) :`,prix:l.slice(0,10)}; }
@@ -2397,7 +2521,7 @@ function prixHTML(l){ return `<div class="ia-prix">${l.map(({e,x,an})=>`<button 
 /* ===== EXPORT ===== */
 function exporterCSV(){
   if(ongletActif==='dashboard'||ongletActif==='chantiers'){ alert('Ouvre l\u2019onglet Fournisseurs, Sous-traitants ou Prestataires pour exporter.'); return; }
-  const source=entreprises[ongletActif]||{}, st=(ongletActif==='soustraitants'), echap=v=>`"${String(v||'').replace(/"/g,'""')}"`;
+  const source=entreprises[ongletActif]||{}, st=(ongletActif==='soustraitants'), echap=v=>{ let t=String(v||''); if(/^[=@\t\r]/.test(t)||(/^[+\-]/.test(t)&&!/^[+\-][\d\s().]+$/.test(t))) t="'"+t; return `"${t.replace(/"/g,'""')}"`; };
   const entete=[st?'Lots':'Lot','Raison sociale','Contact','Téléphone','Email','Site web',ongletActif!=='fournisseurs'?'Adresse':'Adresse agence référente','SIRET','Rôle contact référent','Contact 2','Rôle contact 2','Tél. contact 2','Email contact 2',ongletActif==='fournisseurs'?'Relation':'Type d\'intervention',...(ongletActif==='fournisseurs'?['Achat / Location','Matériel loué','Livraison chantier','Délai location']:[]),'Statut','Motif','Modifiée le','Modifiée par',...(st?['Note moy /5','Nb chantiers',...(estAchats()?['Relation']:[]),'Service Commercial','Chantiers luxe','Taille de chantiers','Type de travaux','Milieu occupé','Études']:(aNotes(ongletActif)?['Note moy /5',estBE(ongletActif)?'Nb références':'Nb chantiers']:[])),'Favori','Notes','CA (€)','Exercice CA','Effectif'];
   const lignes=Object.values(source).map(e=>{ const lot=lotDe(ongletActif,e.lotId);
     return [texteLots(ongletActif,e,' / ')||'Sans lot',e.raisonSociale,e.contact,e.tel,e.email,e.siteweb,e.adresse,e.siret,e.contactRole,...(c=>[c.nom,c.role,c.tel,c.email])(e.contact2||{}),ongletActif==='fournisseurs'?(RELATIONS_F[e.relationF]||''):libIntervention(e),...(ongletActif==='fournisseurs'?[libOffre(e),infosLoc(e).materiel,texteLivraison(e),infosLoc(e).delai]:[]),estEvite(e)?'À éviter':'Actif',e.motifEvite||'',dateFr(e.modifieLe),e.modifiePar||'',...(st?[noteMoyenne(e)?noteMoyenne(e).toFixed(2):'',nbChantiers(e),...(estAchats()?[libRelation(e)]:[]),e.consultAO?'Oui':'Non',e.chantiersLuxe?'Oui':'Non',texteTailles(e.qualites),texteTravaux(e.qualites),texteOuiNon(e.qualites&&e.qualites.milieuOccupe),texteOuiNon(e.qualites&&e.qualites.etudes)]:(aNotes(ongletActif)?[noteMoyenne(e)?noteMoyenne(e).toFixed(2):'',nbChantiers(e)]:[])),e.favori?'Oui':'',e.notes,...(f=>[f.ca!=null?f.ca:'',f.annee||'',f.effectif||''])(finDe(e)||{})].map(echap).join(';'); });
@@ -2406,7 +2530,7 @@ function exporterCSV(){
 
 /* ===== EXPORT EXCEL (.xlsx) — toute la base, mis en forme ===== */
 function chargerExcelJS(){ return new Promise((ok,ko)=>{ if(window.ExcelJS) return ok();
-  const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+  const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; sc.integrity='sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz'; sc.crossOrigin='anonymous';
   sc.onload=()=>ok(); sc.onerror=()=>ko(new Error('chargement')); document.head.appendChild(sc); }); }
 function colonnesExcel(type){ const st=type==='soustraitants', q=e=>e.qualites||{};
   return [
@@ -2501,7 +2625,9 @@ function lienWeb(u){ u=String(u||'').trim(); if(!u) return '#'; return /^https?:
 function clicFiche(ev,id){ if(ev.target.closest('button,a,label,input,select')) return; ouvrirConsultation(id); }
 let ficheConsultee=null, ficheConsulteeType=null;
 // Fiche consultée = lecture seule : la modification se fait UNIQUEMENT via le stylo
-function boutonModifierPdf(id,type){ ficheConsultee=id||null; ficheConsulteeType=type||ongletActif; }
+function boutonModifierPdf(id,type){ ficheConsultee=id||null; ficheConsulteeType=type||ongletActif; majFavoriFiche(); }
+function majFavoriFiche(){ const b=document.getElementById('btn-fav-fiche'), t=ficheConsulteeType, e=ficheConsultee&&entreprises[t]&&entreprises[t][ficheConsultee], v=!!(e&&peutModifier(t)); b.hidden=!v; document.getElementById('btn-fermer-fiche').style.marginLeft=v?'':'auto'; if(v){ b.innerHTML=etoileSVG(!!e.favori,'#7b8794')+(e.favori?'En favori':innerWidth<=700?'Favori':'Mettre en favori'); b.setAttribute('aria-pressed',!!e.favori); } }
+function favoriFiche(){ basculerFavori(ficheConsultee,ficheConsulteeType); }
 function ouvrirConsultation(id,type){
   type=type||ongletActif; const e=entreprises[type]&&entreprises[type][id]; if(!e) return;
   document.getElementById('pdf-titre').textContent='Fiche — '+(e.raisonSociale||'');
@@ -2557,7 +2683,7 @@ function celluleRelF(e){ return peutModifier('fournisseurs')?`<select class="rf-
 function changerRelF(id,v){ if(!db||!peutModifier('fournisseurs')) return; db.ref('fournisseurs/'+id).update(Object.assign({relationF:RELATIONS_F[v]?v:null},horodatage())).catch(err=>{ console.warn(err); alert('Enregistrement refusé par la base : '+err.message); }); }
 function rangRelF(e){ return {cadre:0,partenaire:0.05,ponctuel:0.15,secours:5}[e.relationF]??0.1; }
 function libIntervention(e){ return TYPES_INTERV[e.typeIntervention]||''; }
-function chipIntervention(e){ const l=libIntervention(e); return l?`<span class="chip ${e.typeIntervention}">${l}</span>`:''; }
+function chipIntervention(e){ const l=libIntervention(e); return l?`<span class="chip ${esc(e.typeIntervention)}">${l}</span>`:''; }
 function caseAO(e,avecLibelle){ const c=!!e.consultAO;
   return `<label class="ao-case${c?' oui':''}" title="À consulter par le service commercial en phase d'appel d'offres"><input type="checkbox" ${c?'checked':''} onchange="toggleAO('${e.id}',this.checked)" />${avecLibelle?'Service Commercial':''}</label>`; }
 function caseLuxe(e,avecLibelle){ const c=!!e.chantiersLuxe;
@@ -2566,8 +2692,10 @@ function toggleCase(id,champ,val){ const e=entreprises.soustraitants&&entreprise
   if(db){ db.ref('soustraitants/'+id).update(Object.assign({[champ]:!!val},horodatage())); } else { e[champ]=!!val; rendre(); } }
 function toggleAO(id,val){ const e=entreprises.soustraitants&&entreprises.soustraitants[id]; if(!e) return;
   if(db){ db.ref('soustraitants/'+id).update(Object.assign({consultAO:!!val},horodatage())); } else { e.consultAO=!!val; rendre(); } }
-function toggleFavori(id){ const e=entreprises[ongletActif]&&entreprises[ongletActif][id]; if(!e) return; const val=!e.favori;
-  if(db){ db.ref(ongletActif+'/'+id+'/favori').set(val); } else { e.favori=val; rendre(); } }
+function toggleFavori(id){ basculerFavori(id,ongletActif); }
+function basculerFavori(id,type){ const e=entreprises[type]&&entreprises[type][id]; if(!e) return; if(!peutModifier(type)){ refusLecture(type); return; } const val=!e.favori;
+  const fini=()=>{ toast(val?(e.raisonSociale||'Fiche')+' ajouté aux favoris':'Retiré des favoris'); if(ficheConsultee===id&&document.getElementById('overlay-pdf').classList.contains('ouvert')){ majFavoriFiche(); const h=document.querySelector('#pdf-contenu h1'); if(h) h.innerHTML=esc(e.raisonSociale)+(val?' <span style="color:#f2a03d;font-size:18px">★</span>':''); } };
+  if(db){ db.ref(type+'/'+id+'/favori').set(val).then(()=>{ e.favori=val; fini(); }).catch(x=>{ console.warn('favori',x); toast('Favori non enregistré. Vérifie ta connexion et réessaie.'); }); } else { e.favori=val; rendre(); fini(); } }
 function feuilleHTML(e,type){
   const lot=lotDe(type,e.lotId), a=avatar(e.raisonSociale), st=(type==='soustraitants'), nt=aNotes(type), be=estBE(type);
   const typeLabel=be?'FICHE BUREAU D\u2019ÉTUDES':(estPresta(type)?'FICHE PRESTATAIRE':(st?'FICHE SOUS-TRAITANT':'FICHE FOURNISSEUR'));
@@ -2679,7 +2807,7 @@ function basculerIA(){
   const ouvert=p.classList.toggle('ouvert'); b.style.display=ouvert?'none':'flex';
   if(ouvert && !document.getElementById('ia-msgs').dataset.init){ msgBot(accueilIA()); document.getElementById('ia-msgs').dataset.init='1'; }
   if(ouvert && window.matchMedia('(min-width:601px)').matches) setTimeout(()=>document.getElementById('ia-input').focus(),50);
-  document.getElementById('ia-mode').textContent=IA_CONFIG.cleApi?'IA Claude connectée':'Trouve un contact en 2 secondes';
+  document.getElementById('ia-mode').textContent='Trouve un contact en 2 secondes';
 }
 function accueilIA(){ const u=auth&&auth.currentUser, prenom=u&&u.displayName?' '+u.displayName.split(' ')[0]:'';
   return { texte:`Salut${prenom} 👋 Dis-moi ce qu'il te faut, comme tu le dirais à un collègue. Tu peux aussi parler avec le micro 🎤`,
@@ -2727,7 +2855,7 @@ function msgBot(o){
   ajoutMsg(d);
 }
 async function envoyerIA(){ const input=document.getElementById('ia-input'), q=input.value.trim(); if(!q) return; msgMoi(q); input.value='';
-  if(IA_CONFIG.cleApi){ msgBot(await appelClaude(q)); } else { const mp=questionPrix(q); if(mp){ try{ msgBot(await repondrePrix(mp,q)); return; }catch(e){ console.warn('prix',e); } } msgBot(rechercheLocale(q)); } }
+  { const mp=questionPrix(q); if(mp){ try{ msgBot(await repondrePrix(mp,q)); return; }catch(e){ console.warn('prix',e); } } msgBot(rechercheLocale(q)); } }
 
 /* --- Compréhension de la question --- */
 function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/[’']/g,' '); }
@@ -2842,7 +2970,7 @@ const MOTS_PLUS={
 'CVC (chauffage / clim)':'chauffagiste|chauff|genie clim|genie climatique|installateur clim|installateur pac|chauffage central|chauffage collectif|chauffage gaz|chauffage electrique|chauffage au sol|plancher chauffant hydraulique|chaufferie|chaufferie collective|sous station|sous-station|chauffage urbain|cpcu|gazier|gaz|installation gaz|reseau gaz|conduite de gaz|qualigaz|desembouage|equilibrage|regulation|regul|gtb|gtc|fluide frigorigene|froid|frigo pro|pose de clim|entretien clim|ramonage|fumisterie|fumiste|tubage cheminee|conduit de fumee|geothermie|solaire thermique|desenfumage mecanique|aeraulique|gainiste // climatiseur|clim reversible|clim split|clim gainable|unite interieure|unite exterieure|groupe exterieur|pompe a chaleur air eau|pompe a chaleur air air|pac air eau|vrv|vrf|ventilo convecteur|ventiloconvecteur|cassette clim|chaudiere gaz|chaudiere a condensation|chaudiere murale|chaudiere bois|bruleur|vase d expansion|circulateur|robinet thermostatique|tete thermostatique|te de reglage|purgeur|collecteur chauffage|radiateur eau chaude|radiateur acier|radiateur fonte|seche serviette|convecteur|aerotherme|rideau d air chaud|centrale de traitement d air|recuperateur de chaleur|echangeur|echangeur a plaques|module thermique d appartement|mta|thermostat|sonde|tube acier noir|poele|poele a granules|poele a bois|insert|cheminee|atlantic|daikin|mitsubishi clim|saunier duval|viessmann|de dietrich|frisquet|panneau rayonnant plafond',
 'VMC / ventilation':'ventilation mecanique|ventilation mecanique controlee|aeration|ventil|entretien vmc|nettoyage de gaine|ventilation parking|extraction parking|ramonage vmc // bouche d extraction|bouche extraction|bouche d aeration|grille d aeration|grille de ventilation|grille de transfert|grille transfert|entree d air|entrees d air|extracteur|extracteur d air|caisson d extraction|caisson de ventilation|tourelle d extraction|tourelle|ventilateur|ventilo|gaine souple|gaine galva|gaine spiralee|gaine rigide|conduit galva|clapet coupe feu|ccf|volet de desenfumage|silencieux|chapeau de toiture vmc|vmc double flux|vmc simple flux|vmc hygroreglable|manchette vmc|atec vmc|registre de gaine|bouche vmc|gaine vmc|caisson vmc',
 'électricité':'electricien batiment|elec courant faible|courants forts|courants faibles|cfo cfa|cfo/cfa|electricien courant faible|mise en conformite electrique|mise aux normes electriques|tirage de cable|tireur de cable|branchement electrique|raccordement electrique|raccordement enedis|enedis|edf|consignation electrique|consignation|colonne montante|colonne electrique|coffret de chantier|armoire de chantier|installation electrique provisoire|electricite provisoire|elec provisoire|domotique|knx|irve|recharge vehicule|panneau solaire|panneaux photovoltaiques|photovoltaique|pv solaire|solaire|paratonnerre|mise a la terre|prise de terre|terre electrique|videosurveillance|video surveillance|camera de surveillance|camera|cctv|anti intrusion|alarme intrusion|visiophone|visio phone|fibre optique|fibreur|teledistribution|antenne|antenne tv|antenne collective|telecom|telecoms|telephonie|informatique|reseau informatique|baie informatique|brassage|depannage electrique|depannage elec // appareillage|appareillage electrique|appareillage elec|prise de courant|prise rj45|rj45|prise tv|prise 16a|prise etanche|bouton poussoir|va et vient|telerupteur|minuterie|detecteur de mouvement|detecteur de presence|detecteur presence|boite d encastrement|boite encastrement|boite de derivation|boite derivation|boite placo elec|pot de reservation|plexo|goulotte|plinthe electrique|moulure electrique|chemin de cable|chemins de cables|dalle marine|cablofil|icta|gaine icta|gaine electrique|gaine elec|fil electrique|fil elec|cable electrique|cable r2v|r2v|u1000|cable reseau|cable rj45|cable cat 6|cat6|cable alu|differentiel|interrupteur differentiel|parafoudre|contacteur|fusible|coffret electrique|coffret edf|tableau elec|tableau divisionnaire|td elec|gtl|etel|armoire electrique|compteur electrique|linky|lampe|ampoule|ampoule led|led|ruban led|bandeau led|reglette|reglette led|hublot|plafonnier|applique|downlight|projecteur led|pave led|dalle led|dalles led|luminaire encastre|lampadaire|candelabre|borne lumineuse|borne exterieure|domino|wago|bornier|legrand|schneider|hager|abb|philips eclairage|sarlam|urmet|comelit|aiphone|intratone|badge|lecteur de badge|badgeuse|vigik|digicode|clavier a code|platine de rue|combine|ventouse electromagnetique|gache electrique|serrure electronique|controle acces|borne de recharge|onduleur|transfo|transformateur|rallonge|enrouleur|multiprise|grille pain elec|grille-pain|radiateur electrique|panneau rayonnant|pack salle de bain electrique|bloc autonome',
-'peinture':'peintre en batiment|peintre interieur|peintre exterieur|peinture interieure|peinture exterieure|peinture sol|peinture de sol|peinture parking|peinture parties communes|peinture cage escalier|peinture boiserie|peinture ferronnerie|mise en peinture|rechampissage|ratissage|enduisage|enduiseur lisseur|enduit pelliculaire|projection peinture|airless|pistolet a peinture|peinture intumescente|laquage|laqueur|thermolaquage peinture|ponçage|poncage|poncer|decapage|raccord peinture|retouche|retouche peinture|reprise peinture|deco|decoration|decorateur|patine|beton cire|resine epoxy|epoxy|sol coule|resine de sol|marquage au sol|marquage parking|tracage parking|marquage // pot de peinture|bidon de peinture|laque|glycero|acrylique|acrylic|mate|satine|velours|primaire|primaire d accroche|fixateur|anti rouille|antirouille|rouleau de peinture|manchon peinture|pinceau|brosse a peinture|bac a peinture|bache de protection|bache plastique|polyane|film de protection|adhesif de masquage|ruban de masquage|scotch|scotch orange|papier de verre|abrasif|toile emeri|enduit de lissage|enduit de rebouchage|enduit de finition|enduit garnissant|rebouchage|mastic acrylique|white spirit|diluant|solvant|decapant|zolpan|tollens|seigneurie|sikkens|dulux|unikalo|ppg|theodore|nuancier|ral|toupret|semin enduit',
+'peinture':'peinture blanche|peinture noire|peinture grise|peinture beige|peinture de couleur|peinture mate|peinture satinee|peinture satin|peinture velours|peinture brillante|peinture glycero|peinture acrylique|peinture alkyde|peinture epoxy|peinture anti humidite|peinture antirouille|peinture anti rouille|peinture routiere|peinture en pot|peinture en bidon|peinture en seau|pot de peinture|pots de peinture|bidon de peinture|seau de peinture|litres de peinture|peintre en batiment|peintre interieur|peintre exterieur|peinture interieure|peinture exterieure|peinture sol|peinture de sol|peinture parking|peinture parties communes|peinture cage escalier|peinture boiserie|peinture ferronnerie|mise en peinture|rechampissage|ratissage|enduisage|enduiseur lisseur|enduit pelliculaire|projection peinture|airless|pistolet a peinture|peinture intumescente|laquage|laqueur|thermolaquage peinture|ponçage|poncage|poncer|decapage|raccord peinture|retouche|retouche peinture|reprise peinture|deco|decoration|decorateur|patine|beton cire|resine epoxy|epoxy|sol coule|resine de sol|marquage au sol|marquage parking|tracage parking|marquage // pot de peinture|bidon de peinture|laque|glycero|acrylique|acrylic|mate|satine|velours|primaire|primaire d accroche|fixateur|anti rouille|antirouille|rouleau de peinture|manchon peinture|pinceau|brosse a peinture|bac a peinture|bache de protection|bache plastique|polyane|film de protection|adhesif de masquage|ruban de masquage|scotch|scotch orange|papier de verre|abrasif|toile emeri|enduit de lissage|enduit de rebouchage|enduit de finition|enduit garnissant|rebouchage|mastic acrylique|white spirit|diluant|solvant|decapant|zolpan|tollens|seigneurie|sikkens|dulux|unikalo|ppg|theodore|nuancier|ral|toupret|semin enduit',
 'papier peint / revêtements muraux':'papier paint|poseur papier peint|pose papier peint|toile murale|tissu mural|vinyle mural|revetement vinyle|panoramique mural|frise murale|tapisser // intisse|toile de verre a peindre|tdv|colle a tapisserie|colle papier peint|fibre de verre murale',
 'gros œuvre':'masson|mason|maçonerie|masonnerie|maçon|macon boiseur|bancheur|coffreur bancheur|boiseur|ouverture de mur|ouverture mur porteur|ouverture dans mur porteur|mur porteur|percement|reprise en sous oeuvre|reprise sous oeuvre|rso|sous oeuvre|renfort de plancher|renforcement plancher|renforcement de structure|fibre de carbone|carbone|tfc|plancher beton|plancher collaborant|plancher hourdis|plancher|predalle|pre dalle|predalles|premur|prefa|prefabrique|prefabrication|beton arme|ba|beton banche|voile beton|voile ba|refend|dallage beton|dalle beton|dalle portee|dalle industrielle|beton desactive dalle|beton quartz|helicoptere beton|lissage beton|elevation|elevation de mur|mur en parpaing|mur de soutenement|soutenement|muret|longrine|longrines|tete de pieu|massif beton|massif de grue|fosse d ascenseur|cuve beton|escalier beton|escalier ba|linteau|appui beton|seuil beton|seuil|acrotere beton|rebouchage beton|rebouchage de tremie|tremie|reservation|scellement chimique beton|calfeutrement|calfeutrement beton|bouchement|ragreage beton|reparation beton|beton projete|gunitage|gunite|surelevation|extension maconnerie|enduit ciment|enduiseur ciment|chaux chanvre // agglo creux|agglo plein|agglo a bancher|bloc a bancher|parpaing plein|parpaing creux|stepoc|moellon|brique creuse|brique pleine|brique monomur|brique platriere|porotherm|beton cellulaire|siporex|ytong|carreau de ciment brut|sac de ciment|sac ciment|sac de beton|sac de mortier|big bag ciment|ciment prompt|prompt|ciment gris|ciment blanc|cem|chaux hydraulique|mortier colle batir|mortier de montage|mortier de reparation|mortier de calage|mortier sans retrait|grout|sika|sikagrout|mapei mortier|lankorep|adjuvant|hydrofuge|accelerateur de prise|retardateur de prise|huile de coffrage|huile de decoffrage|decoffrant|produit de cure|desactivant|hourdis|entrevous|poutrelle hourdis|poutrelle beton|linteau prefa|appui de fenetre prefa|rupteur|rupteur de pont thermique|rupteur thermique|schock|schoeck|planelle|about de dalle|mannequin de reservation|joint hydrogonflant|joint waterstop|waterstop|joint de dilatation|boite d attente|boite attente|cale beton|cale a beton|cale distanciel|distanciel|cone de banche|tige de banche|tige filetee banche|ecrou papillon banche|contreplaque coffrant|ctbx|planche de coffrage|bastaing|bastaings|basting|etresillon|serre joint macon|polystyrene coffrage|delta ms|materiaux|materiau|materiaux de construction|materiaux gros oeuvre|negoce materiaux|joint creux beton|parpin|parpain|perpaing|parping',
 'pieux / micro-pieux':'pieux secants|pieux battus|pieux fores|pieu fore|pieu tariere|tariere creuse|paroi moulee|paroi berlinoise|berlinoise|parisienne paroi|palplanche|palplanches|injection de sol|injection resine|injection de resine|jet grouting|colonne ballastee|clouage de sol|tirant d ancrage|tirant|forage|foreur|puits|puits blinde|fondations speciales|fondation speciale|recepage|recepage de pieux',
@@ -2975,7 +3103,7 @@ function presDeMoi(){ const c=iaContexte&&iaContexte.c; if(!c) return; if(!navig
 /* Mots de tous les jours : jamais « corrigés » en métier (mais cherchés dans les noms d'entreprises) */
 const MOTS_COURANTS=new Set('remplacer remplace remplacement changer change changement reparer repare reparation refaire refait installer installe poser pose monter montage enlever enleve mettre met tirer passer passe casser casse cassee cassees fuit panne hs abime abimee probleme petit petite petits grand grande grands gros grosse nouveau nouvelle quelques besoins metres metre avant apres pres loin entre autour cote chaque semaine mois jour jours matin soir lundi mardi mercredi jeudi vendredi samedi dimanche possible prix devis tarif cher chere moins combien marque modele taille meilleur sympa vraiment jamais toujours agence agences proche proches prochain prochaine depot depots magasin magasins cote coin route distance adresse accepte accepter prend prendre viens venir vient passe arrive arriver livre rendez vous reunion chose choses travail travaux boulot client clients monde matinee aprem semaines annee retard heure heures minute minutes premier premiere dernier derniere second autre autres meme memes sinon sauf voir savoir dire parler faire vouloir pouvoir devoir aller aide aider question reponse liste nom noms ville region france ile proximite disponibilite habitue habitues partenaire partenaires serieuse pourquoi comment quand combien beaucoup assez trop peu tellement mieux pire super parfait merci madame monsieur gens equipe ouvrier ouvriers interimaire interim bonjour maman ecole maison soleil manger dormir rapide lentement argent facture paiement contrat signature document dossier fichier mail message photo video personne homme femme enfant adulte jeune vieux ancien nouveau rouge vert jaune noir gauche droite dessus dessous dedans dehors devant derriere penser croire esperer demander repondre envoyer recevoir ecrire lire compter payer acheter vendre donner garder perdre gagner commencer finir continuer arreter attendre entendre comprendre apprendre oublier tomber sortir entrer rentrer partir rester devenir tenir suivre vivre mourir naitre courir marcher jouer rire pleurer aimer detester preferer choisir essayer reussir rater important necessaire utile difficile facile simple complique normal special different pareil certain sur sure vrai faux juste presque environ surtout seulement ensemble plutot souvent parfois encore deja bientot hier histoire probleme solution projet idee exemple raison besoin envie peur colere joie calme bruyant propre sale plein vide ouvert ferme libre occupe pret pres loin ici partout nulle entre contre selon malgre pendant depuis jusque commande devis facturation urgence planning reunion bureau telephone numero conducteur chef patron directeur responsable commercial secretaire assistant stagiaire collegue ami voisin locataire proprietaire immeuble appartement etage logement residence copro syndic rapidement semaine prochaine dispo aujourd service qualite moyenne avis recommande connaissance deplacement kilometre secteur zone departement yvelines hauts seine essonne oise marne'.split(' '));
 const PETITS_MOTS=new Set('de du des d la le l les a au aux en et pour sur un une'.split(' '));
-const PRODUITS_BASE=new Set('ba13|ba 13|ba18|ba 18|placoplatre|parpaing|agglo|brique|bloc beton|ciment|mortier|treillis|treillis soude|sable|gravier|gravillon|gnt|ballast|visserie|vis|cheville|boulon|colle|silicone|mastic|casque|gants|chaussures de securite|gilet|harnais|ffp3|robinetterie|robinet|mitigeur|chauffe eau|cumulus|lavabo|douche|baignoire|bouche vmc|bouches vmc|rail|rails|etai|evier|radiateur|chaudiere|luminaire|spot|prise|interrupteur|disjoncteur|cable|gaine|tgbt|laine de verre|laine de roche|laine minerale|polystyrene|polyurethane|isolant|fenetre|velux|vitrage|bloc porte|plinthe|huisserie|tuile|ardoise|zinc|gouttiere|epdm|bitume|gerflor|tarkett|lino|moquette|extincteur|baes|outil|outils|epi|hea|heb|ipe|ipn|upn|fer a beton|toupie|bpe|beton pret|tuyau|fourreau|tpc|regard|bordure|enrobe|quinc|quincaillerie|beton|placo|platre|carreau de platre|cuivre|per|multicouche|videophone|interphone|visiophone|visio phone|tableau electrique|ddr|camera|vernis|lasure|enduit|sous couche|toile de verre|toile a peindre|linteau|predalle|pre dalle|premur|hourdis|store|volet|volet roulant|vr|chassis|double vitrage|porte fenetre|baie vitree|porte|bp|porte paliere|trappe|trappe de visite|carreau|carreaux de ciment|gres|gres cerame|plinthe carrelage|mosaique|linoleum|sol pvc|pvc sol|lvt|dalles plombantes|stratifie|chevron|solive|bois|clt|grillage|panneau rigide|grille|membrane|pave|caniveau|avaloir|gazon|gazon en rouleau|brique de parement|briquette|plaquette de parement|parement|panneau sandwich|panneau composite|dalle de plafond|armstrong|ecophon|pare vapeur|ldv|ldr|pse|isolant phonique|solin|panneau solaire|antenne|arbre|jardiniere|banc|corbeille|meuble|ballon|adoucisseur|seuil|barreau|carrel'.split('|').map(t=>cleExpr(t)));
+const PRODUITS_BASE=new Set('peinture blanche|peinture noire|peinture grise|peinture beige|peinture de couleur|peinture mate|peinture satinee|peinture satin|peinture velours|peinture brillante|peinture glycero|peinture acrylique|peinture alkyde|peinture epoxy|peinture anti humidite|peinture antirouille|peinture anti rouille|peinture routiere|peinture en pot|peinture en bidon|peinture en seau|pot de peinture|pots de peinture|bidon de peinture|seau de peinture|litres de peinture|ba13|ba 13|ba18|ba 18|placoplatre|parpaing|agglo|brique|bloc beton|ciment|mortier|treillis|treillis soude|sable|gravier|gravillon|gnt|ballast|visserie|vis|cheville|boulon|colle|silicone|mastic|casque|gants|chaussures de securite|gilet|harnais|ffp3|robinetterie|robinet|mitigeur|chauffe eau|cumulus|lavabo|douche|baignoire|bouche vmc|bouches vmc|rail|rails|etai|evier|radiateur|chaudiere|luminaire|spot|prise|interrupteur|disjoncteur|cable|gaine|tgbt|laine de verre|laine de roche|laine minerale|polystyrene|polyurethane|isolant|fenetre|velux|vitrage|bloc porte|plinthe|huisserie|tuile|ardoise|zinc|gouttiere|epdm|bitume|gerflor|tarkett|lino|moquette|extincteur|baes|outil|outils|epi|hea|heb|ipe|ipn|upn|fer a beton|toupie|bpe|beton pret|tuyau|fourreau|tpc|regard|bordure|enrobe|quinc|quincaillerie|beton|placo|platre|carreau de platre|cuivre|per|multicouche|videophone|interphone|visiophone|visio phone|tableau electrique|ddr|camera|vernis|lasure|enduit|sous couche|toile de verre|toile a peindre|linteau|predalle|pre dalle|premur|hourdis|store|volet|volet roulant|vr|chassis|double vitrage|porte fenetre|baie vitree|porte|bp|porte paliere|trappe|trappe de visite|carreau|carreaux de ciment|gres|gres cerame|plinthe carrelage|mosaique|linoleum|sol pvc|pvc sol|lvt|dalles plombantes|stratifie|chevron|solive|bois|clt|grillage|panneau rigide|grille|membrane|pave|caniveau|avaloir|gazon|gazon en rouleau|brique de parement|briquette|plaquette de parement|parement|panneau sandwich|panneau composite|dalle de plafond|armstrong|ecophon|pare vapeur|ldv|ldr|pse|isolant phonique|solin|panneau solaire|antenne|arbre|jardiniere|banc|corbeille|meuble|ballon|adoucisseur|seuil|barreau|carrel'.split('|').map(t=>cleExpr(t)));
 function cleMot(w){ if(w.length>4) w=w.replace(/[sx]$/,'').replace(/al$/,'au'); else if(w.length===4) w=w.replace(/s$/,''); return w; }
 function cleExpr(t){ return norm(t).split(/[^a-z0-9]+/).filter(w=>w&&!PETITS_MOTS.has(w)).map(cleMot).join(' '); }
 function phon(w){ return norm(w).replace(/ph/g,'f').replace(/[ck]h/g,m=>m==='ch'?'#':'k').replace(/qu|q|ck/g,'k').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k').replace(/g(?=[eiy])/g,'j').replace(/eau|au/g,'o').replace(/ai|ei|ay|ey/g,'e').replace(/y/g,'i').replace(/[ae][nm](?![aeiou])/g,'an').replace(/i[nm](?![aeiou])/g,'in').replace(/o[nm](?![aeiou])/g,'on').replace(/z/g,'s').replace(/h/g,'').replace(/(.)\1+/g,'$1').replace(/(er|ez|et|es|e|s|t|d|x)$/,''); }
@@ -3198,15 +3326,6 @@ function initMicro(){ const SR=window.SpeechRecognition||window.webkitSpeechReco
     r.start(); }; }
 initMicro();
 
-/* --- Mode Claude API (optionnel) — ⚠️ ne JAMAIS mettre de clé dans ce fichier publié sur GitHub Pages --- */
-async function appelClaude(q){
-  const contexte=toutesAvecBE().map(e=>`${libType(e.type).toUpperCase()} | ${e.raisonSociale} | Lot(s): ${texteLots(e.type,e)||'—'}${aNotes(e.type)?' | Note moy: '+noteMoyenne(e).toFixed(1)+'/5 sur '+nbChantiers(e)+' chantiers':''} | Contact: ${e.contact||'—'} | Tel: ${e.tel||'—'} | Email: ${e.email||'—'} | Adresse: ${e.adresse||'—'}${estEvite(e)?' | À ÉVITER: '+(e.motifEvite||''):''}`).join('\n');
-  try { const r=await fetch('https://api.anthropic.com/v1/messages',{ method:'POST', headers:{'Content-Type':'application/json','x-api-key':IA_CONFIG.cleApi,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({ model:IA_CONFIG.modele, max_tokens:600, system:"Tu es l'assistant de recherche de la base achats & commercial de l'entreprise BTP LAB, utilisé par des conducteurs de travaux pressés sur chantier. Réponds en français, très brièvement, en t'appuyant UNIQUEMENT sur la liste fournie. Donne toujours le téléphone. Signale les entreprises à éviter.", messages:[{role:'user',content:`Base :\n${contexte}\n\nQuestion : ${q}`}] }) });
-    const d=await r.json(); const txt=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n'); return { texte: txt || "Réponse indisponible." };
-  } catch(err){ console.warn(err); return rechercheLocale(q); }
-}
-
 /* ===== Tablette / téléphone ===== */
 function estTablette(){ return window.matchMedia('(max-width:1024px), (pointer:coarse)').matches; }
 function estMobile(){ return window.matchMedia('(max-width:700px)').matches; }
@@ -3273,7 +3392,7 @@ document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{
 /* ===== LECTURE SEULE =====
    Fournisseurs / sous-traitants : seuls les comptes Achats modifient. Bureaux d'études : seuls les comptes Études.
    (doublé par les règles Firebase : les écritures des autres comptes sont refusées côté serveur) */
-function refusLecture(type){ toast('Lecture seule : tu n\u2019as pas les droits pour modifier '+(estBE(type)?'les bureaux d\u2019études.':type==='fournisseurs'?'les fournisseurs.':type==='soustraitants'?'les sous-traitants.':'ces fiches.')); }
+function refusLecture(type){ if(horsReseau){ toast('Pas de réseau : attends que la connexion revienne pour modifier.'); return; } toast('Lecture seule : tu n\u2019as pas les droits pour modifier '+(estBE(type)?'les bureaux d\u2019études.':type==='fournisseurs'?'les fournisseurs.':type==='soustraitants'?'les sous-traitants.':'ces fiches.')); }
 // Fonctions qui agissent sur l'onglet affiché
 ['ouvrirFiche','enregistrerFiche','supprimer','toggleFavori','toggleCase','toggleAO','ouvrirLots','ajouterLot','renommerLot','supprimerLot','ajouterLotDepuisFiche','basculerRelation'].forEach(n=>{
   const f=window[n]; if(typeof f!=='function') return;
